@@ -5,7 +5,7 @@
  *
  * A static demo has no tokens, so one fictional GitHub account is configured
  * ("octo-demo") with three repositories, a small issue set and a file tree;
- * the other three platforms stay as unconfigured virtual accounts, exactly how
+ * the other eight platforms stay as unconfigured virtual accounts, exactly how
  * a fresh install lists them. Read paths replay local data; every write that
  * would hit a real forge (create MR, clone, auth test) answers demo-only.
  *

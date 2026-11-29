@@ -447,5 +447,477 @@
       "paste": "#{id} {type} {title}\n{description}",
       "ai": "#{id} {type} {title}\n{description}"
     }
+  },
+  {
+    "id": "coding",
+    "label": "CODING",
+    "contract": 1,
+    "capabilities": {
+      "workItems": {
+        "scope": "project",
+        "comments": true,
+        "filters": [
+          {
+            "key": "keyword",
+            "kind": "text",
+            "label": "Keyword / ID"
+          },
+          {
+            "key": "type",
+            "kind": "multi",
+            "label": "Work item type",
+            "options": [
+              {
+                "value": "ALL",
+                "label": "All"
+              },
+              {
+                "value": "REQUIREMENT",
+                "label": "Requirement"
+              },
+              {
+                "value": "DEFECT",
+                "label": "Defect"
+              },
+              {
+                "value": "MISSION",
+                "label": "Task"
+              },
+              {
+                "value": "EPIC",
+                "label": "Epic"
+              }
+            ]
+          },
+          {
+            "key": "status",
+            "kind": "multi",
+            "label": "Status stage",
+            "options": [
+              {
+                "value": "TODO",
+                "label": "Not started"
+              },
+              {
+                "value": "PROCESSING",
+                "label": "In progress"
+              },
+              {
+                "value": "COMPLETED",
+                "label": "Completed"
+              }
+            ]
+          },
+          {
+            "key": "assignee",
+            "kind": "user",
+            "label": "Assignee"
+          },
+          {
+            "key": "excludeTerminal",
+            "kind": "bool",
+            "label": "Exclude completed / cancelled"
+          }
+        ]
+      },
+      "code": {
+        "namespaces": true,
+        "repos": true,
+        "branches": true,
+        "mergeRequests": "write"
+      },
+      "auth": [
+        "pat"
+      ],
+      "clone": [
+        "ssh",
+        "https"
+      ]
+    },
+    "auth": {
+      "pat": {
+        "fields": [
+          {
+            "key": "token",
+            "label": "Token",
+            "kind": "password",
+            "required": true,
+            "helpUrl": "https://coding.net/help/docs/member/tokens.html",
+            "helpText": "See the platform token page; read scopes for repositories, issues and merge requests."
+          }
+        ]
+      }
+    },
+    "defaultBaseUrl": "https://e.coding.net/open-api",
+    "defaults": {
+      "branch": "{type}_{id}",
+      "paste": "#{id} {type} {title}\n{description}",
+      "ai": "#{id} {type} {title}\n{description}"
+    }
+  },
+  {
+    "id": "atomgit",
+    "label": "AtomGit | GitCode",
+    "contract": 1,
+    "capabilities": {
+      "workItems": {
+        "scope": "repo",
+        "comments": true,
+        "filters": [
+          {
+            "key": "keyword",
+            "kind": "text",
+            "label": "Keyword / ID"
+          },
+          {
+            "key": "state",
+            "kind": "multi",
+            "label": "State",
+            "options": [
+              {
+                "value": "open",
+                "label": "open"
+              },
+              {
+                "value": "closed",
+                "label": "closed"
+              },
+              {
+                "value": "all",
+                "label": "all"
+              }
+            ]
+          },
+          {
+            "key": "labels",
+            "kind": "tags",
+            "label": "Labels"
+          },
+          {
+            "key": "assignee",
+            "kind": "user",
+            "label": "Assignee"
+          }
+        ]
+      },
+      "code": {
+        "namespaces": true,
+        "repos": true,
+        "branches": true,
+        "mergeRequests": false,
+        "views": {
+          "forks": true,
+          "starred": true,
+          "search": true
+        }
+      },
+      "auth": [
+        "pat"
+      ],
+      "clone": [
+        "ssh",
+        "https"
+      ]
+    },
+    "auth": {
+      "pat": {
+        "fields": [
+          {
+            "key": "baseUrl",
+            "label": "API base (optional)",
+            "kind": "url",
+            "placeholder": "https://api.atomgit.com/api/v5 (GitCode mirror: https://api.gitcode.com/api/v5)"
+          },
+          {
+            "key": "token",
+            "label": "Token",
+            "kind": "password",
+            "required": true,
+            "helpUrl": "https://atomgit.com/setting/token-classic",
+            "helpText": "Token page: atomgit.com or gitcode.com (shared accounts). Leave the API base empty for api.atomgit.com, or set https://api.gitcode.com/api/v5."
+          }
+        ]
+      }
+    },
+    "defaultBaseUrl": "https://api.atomgit.com/api/v5",
+    "defaults": {
+      "branch": "{type}_{id}",
+      "paste": "#{id} {type} {title}\n{description}",
+      "ai": "#{id} {type} {title}\n{description}"
+    }
+  },
+  {
+    "id": "cnb",
+    "label": "CNB",
+    "contract": 1,
+    "capabilities": {
+      "workItems": {
+        "scope": "repo",
+        "comments": true,
+        "filters": [
+          {
+            "key": "keyword",
+            "kind": "text",
+            "label": "Keyword / ID"
+          },
+          {
+            "key": "state",
+            "kind": "multi",
+            "label": "State",
+            "options": [
+              {
+                "value": "open",
+                "label": "open"
+              },
+              {
+                "value": "closed",
+                "label": "closed"
+              }
+            ]
+          },
+          {
+            "key": "labels",
+            "kind": "tags",
+            "label": "Labels"
+          },
+          {
+            "key": "assignee",
+            "kind": "user",
+            "label": "Assignee"
+          },
+          {
+            "key": "excludeTerminal",
+            "kind": "bool",
+            "label": "Exclude closed"
+          }
+        ]
+      },
+      "code": {
+        "namespaces": true,
+        "repos": true,
+        "branches": true,
+        "mergeRequests": false,
+        "views": {
+          "forks": true,
+          "starred": true,
+          "search": true
+        }
+      },
+      "auth": [
+        "pat"
+      ],
+      "clone": [
+        "ssh",
+        "https"
+      ]
+    },
+    "auth": {
+      "pat": {
+        "fields": [
+          {
+            "key": "token",
+            "label": "Token",
+            "kind": "password",
+            "required": true,
+            "helpUrl": "https://cnb.cool/profile/token",
+            "helpText": "Scopes: account-profile:r, account-engage:r, repo-basic-info:r, repo-code:r, issue:r."
+          }
+        ]
+      }
+    },
+    "defaultBaseUrl": "https://api.cnb.cool",
+    "defaults": {
+      "branch": "{type}_{id}",
+      "paste": "#{id} {type} {title}\n{description}",
+      "ai": "#{id} {type} {title}\n{description}"
+    }
+  },
+  {
+    "id": "gitea",
+    "label": "Gitea / Forgejo",
+    "contract": 1,
+    "capabilities": {
+      "workItems": {
+        "scope": "repo",
+        "comments": true,
+        "filters": [
+          {
+            "key": "keyword",
+            "kind": "text",
+            "label": "Keyword / ID"
+          },
+          {
+            "key": "state",
+            "kind": "multi",
+            "label": "State",
+            "options": [
+              {
+                "value": "open",
+                "label": "open"
+              },
+              {
+                "value": "closed",
+                "label": "closed"
+              },
+              {
+                "value": "all",
+                "label": "all"
+              }
+            ]
+          },
+          {
+            "key": "labels",
+            "kind": "tags",
+            "label": "Labels"
+          },
+          {
+            "key": "assignee",
+            "kind": "user",
+            "label": "Assignee"
+          },
+          {
+            "key": "excludeTerminal",
+            "kind": "bool",
+            "label": "Exclude closed"
+          }
+        ]
+      },
+      "code": {
+        "namespaces": true,
+        "repos": true,
+        "branches": true,
+        "mergeRequests": false,
+        "views": {
+          "forks": true,
+          "starred": true,
+          "search": true
+        }
+      },
+      "auth": [
+        "pat"
+      ],
+      "clone": [
+        "ssh",
+        "https"
+      ]
+    },
+    "auth": {
+      "pat": {
+        "fields": [
+          {
+            "key": "baseUrl",
+            "label": "Instance URL",
+            "kind": "url",
+            "required": true,
+            "placeholder": "https://codeberg.org or https://git.example.com",
+            "helpText": "Any Gitea/Forgejo instance; /api/v1 is appended automatically."
+          },
+          {
+            "key": "token",
+            "label": "Access token",
+            "kind": "password",
+            "required": true,
+            "helpText": "Settings → Applications → Generate token. Scopes: repository (read), issue (read)."
+          }
+        ]
+      }
+    },
+    "defaultBaseUrl": "",
+    "defaults": {
+      "branch": "{type}_{id}",
+      "paste": "#{id} {type} {title}\n{description}",
+      "ai": "#{id} {type} {title}\n{description}"
+    }
+  },
+  {
+    "id": "bitbucket",
+    "label": "Bitbucket",
+    "contract": 1,
+    "capabilities": {
+      "workItems": {
+        "scope": "repo",
+        "comments": true,
+        "filters": [
+          {
+            "key": "keyword",
+            "kind": "text",
+            "label": "Keyword / ID"
+          },
+          {
+            "key": "state",
+            "kind": "multi",
+            "label": "State",
+            "options": [
+              {
+                "value": "open",
+                "label": "open"
+              },
+              {
+                "value": "closed",
+                "label": "closed"
+              }
+            ]
+          },
+          {
+            "key": "labels",
+            "kind": "tags",
+            "label": "Kind / Labels"
+          },
+          {
+            "key": "assignee",
+            "kind": "user",
+            "label": "Assignee"
+          },
+          {
+            "key": "excludeTerminal",
+            "kind": "bool",
+            "label": "Exclude closed"
+          }
+        ]
+      },
+      "code": {
+        "namespaces": true,
+        "repos": true,
+        "branches": true,
+        "mergeRequests": false,
+        "views": {
+          "search": true
+        }
+      },
+      "auth": [
+        "pat"
+      ],
+      "clone": [
+        "ssh",
+        "https"
+      ]
+    },
+    "auth": {
+      "pat": {
+        "fields": [
+          {
+            "key": "username",
+            "label": "Atlassian account",
+            "kind": "text",
+            "required": true,
+            "helpText": "Email (or username) of the Atlassian account that owns the API token."
+          },
+          {
+            "key": "token",
+            "label": "API token",
+            "kind": "password",
+            "required": true,
+            "helpUrl": "https://id.atlassian.com/manage-profile/security/api-tokens",
+            "helpText": "App passwords were retired on 2025-09-09; create an API token. Read scopes: repositories, issues."
+          }
+        ]
+      }
+    },
+    "defaultBaseUrl": "https://api.bitbucket.org/2.0",
+    "defaults": {
+      "branch": "{type}_{id}",
+      "paste": "#{id} {type} {title}\n{description}",
+      "ai": "#{id} {type} {title}\n{description}"
+    }
   }
 ]
