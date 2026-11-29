@@ -24,6 +24,8 @@ import { procTreeRoute } from "./proc-tree";
 import { containersRoute } from "./containers";
 import { secretVaultRoute } from "./secret-vault";
 import { codehubRoute } from "./codehub";
+import { modelGatewayRoute } from "./model-gateway";
+import { updaterRoute } from "./updater";
 
 let demoCounter = 0;
 
@@ -138,6 +140,8 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
   if (action === "aiti-containers") return containersRoute(request);
   if (action === "aiti-secret-vault") return secretVaultRoute(request);
   if (action === "aiti-codehub") return codehubRoute(request);
+  if (action === "aiti-model-gateway") return modelGatewayRoute(request);
+  if (action === "aiti-updater") return updaterRoute(request);
   // The reference "demo" extension's self-check API (it is a real extension
   // bundle in the curated tier; its server hooks are replayed from constants).
   if (action === "demo") {
