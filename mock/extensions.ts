@@ -20,6 +20,10 @@ import { msgShareRoute } from "./msg-share";
 import { modelCheckRoute } from "./model-check";
 import { extmanRoute } from "./extman";
 import { providerUsageRoute } from "./provider-usage";
+import { procTreeRoute } from "./proc-tree";
+import { containersRoute } from "./containers";
+import { secretVaultRoute } from "./secret-vault";
+import { codehubRoute } from "./codehub";
 
 let demoCounter = 0;
 
@@ -62,8 +66,8 @@ function statusPayload(manifest: ExtensionManifest) {
 
 /**
  * Manifest with ui.i18n narrowed to the current UI locale (first-load chunk
- * governance B2): the full manifest carries both locale tables for all 68
- * extensions (~626KB of its ~906KB raw); the host's translateExtItemText looks
+ * governance B2): the full manifest carries both locale tables for every
+ * extension (~626KB of its ~906KB raw); the host's translateExtItemText looks
  * up the current locale with a same-family fallback, so shipping one table per
  * extension halves the boot-time manifest. The generated file stays complete
  * (build artifact); the narrowing happens per request and is cached per locale.
@@ -130,6 +134,10 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
   if (action === "aiti-model-wizard") return modelWizardRoute(request);
   if (action === "aiti-extman") return extmanRoute(request);
   if (action === "aiti-provider-usage") return providerUsageRoute(request);
+  if (action === "aiti-proc-tree") return procTreeRoute(request);
+  if (action === "aiti-containers") return containersRoute(request);
+  if (action === "aiti-secret-vault") return secretVaultRoute(request);
+  if (action === "aiti-codehub") return codehubRoute(request);
   // The reference "demo" extension's self-check API (it is a real extension
   // bundle in the curated tier; its server hooks are replayed from constants).
   if (action === "demo") {
