@@ -228,6 +228,15 @@ try {
     // Panels are closed between checks: two full-screen floats at once can
     // leave the second one docked/hidden, which says nothing about the data.
     await go(base);
+    // This repo's catalog can be ahead of the aiti-ai ref CI checks out (a new
+    // extension promoted in a newer ref): its row stays catalog-only there, with
+    // no client to materialize. Only assert panels whose client exists.
+    const clientIds = await page.evaluate(async () => {
+      const res = await fetch("/api/extensions/manifest");
+      const manifest = await res.json();
+      return (manifest.extensions || []).filter((e) => e.clientUrl).map((e) => e.id);
+    });
+    const hasClient = (id) => clientIds.includes(id);
     const closeFloats = async () => {
       await page.evaluate(() => {
         for (const el of [...document.querySelectorAll("[data-ext-float]")].reverse()) {
@@ -275,8 +284,16 @@ try {
     await openAndWait("toolbar", "aiti-proc-tree:aiti-proc-tree-open", "pi-web server");
     // 0.19.1 train: the model gateway (lazy client, mocked admin API) and the
     // host upgrade panel (app-update + preflight over the static demo).
-    await openAndWait("toolbar", "aiti-model-gateway:gw-toolbar", "Base URL for external agents");
-    await openAndWait("toolbar", "aiti-updater:aiti-updater-open", "Check again");
+    if (hasClient("aiti-model-gateway")) {
+      await openAndWait("toolbar", "aiti-model-gateway:gw-toolbar", "Base URL for external agents");
+    } else {
+      console.log("[tour] skip aiti-model-gateway panel (catalog-only in this tier)");
+    }
+    if (hasClient("aiti-updater")) {
+      await openAndWait("toolbar", "aiti-updater:aiti-updater-open", "Check again");
+    } else {
+      console.log("[tour] skip aiti-updater panel (catalog-only in this tier)");
+    }
   });
 } finally {
   await browser.close();
