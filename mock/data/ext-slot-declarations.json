@@ -29,24 +29,28 @@
     "aiti-testagent-native",
     "aiti-ui-env",
     "service-tunnels",
-    "session-manager"
+    "session-manager",
+    "aiti-codehub",
+    "aiti-containers",
+    "aiti-proc-tree",
+    "aiti-secret-vault"
   ],
   "sidebarExplorerDock": [
     "aiti-acp-agent",
     "aiti-ai-schedule",
-    "aiti-channels",
     "aiti-editor",
     "aiti-git-trace",
     "aiti-model-check",
     "aiti-prompts",
     "aiti-subagents",
-    "aiti-sysmon"
+    "aiti-sysmon",
+    "aiti-codehub",
+    "aiti-proc-tree"
   ],
   "rightFileDock": [
     "aiti-acp-agent",
     "aiti-ai-input",
     "aiti-ai-schedule",
-    "aiti-channels",
     "aiti-doc-center",
     "aiti-editor",
     "aiti-git-review",
@@ -59,7 +63,8 @@
     "aiti-testagent",
     "aiti-testagent-native",
     "aiti-ui-env",
-    "service-tunnels"
+    "service-tunnels",
+    "aiti-codehub"
   ],
   "dialogs": [
     "aiti-acp-agent",
@@ -87,7 +92,10 @@
     "aiti-testagent-native",
     "aiti-ui-env",
     "service-tunnels",
-    "session-manager"
+    "session-manager",
+    "aiti-codehub",
+    "aiti-containers",
+    "aiti-secret-vault"
   ],
   "newSessionBackendOptions": [
     "aiti-acp-agent"
@@ -131,7 +139,8 @@
   ],
   "commands": [
     "aiti-folder",
-    "aiti-msg-share"
+    "aiti-msg-share",
+    "aiti-containers"
   ],
   "banners": [
     "aiti-git-trace",
