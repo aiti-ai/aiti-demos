@@ -219,6 +219,61 @@ try {
       { timeout: 60_000 },
     );
   });
+
+  await check("new-panels", async () => {
+    // The four surfaces added with the 0.19 sync (containers, secret vault,
+    // work items, child-process tree): open each through the registered
+    // toolbar/command entry — the same path a user click takes — and assert the
+    // mocked data actually rendered instead of an empty/errored panel.
+    // Panels are closed between checks: two full-screen floats at once can
+    // leave the second one docked/hidden, which says nothing about the data.
+    await go(base);
+    const closeFloats = async () => {
+      await page.evaluate(() => {
+        for (const el of [...document.querySelectorAll("[data-ext-float]")].reverse()) {
+          const btn = [...el.querySelectorAll("button")].find((b) => /^(✕|×)$/.test((b.innerText || "").trim()));
+          if (btn) { btn.click(); return; }
+        }
+      });
+      await page.waitForTimeout(250);
+    };
+    const openAndWait = async (kind, id, needle) => {
+      await page.evaluate(
+        ({ kind, id }) => {
+          // Lazy extensions (codehub) may not have materialized yet: fall back to
+          // the manifest static item, whose click forwarder materializes the
+          // client and then forwards the click.
+          const store = globalThis.__piWebExtUI ?? {};
+          const registered = kind === "command" ? store.items?.commands : store.items?.toolbar;
+          const statics = store.staticItems?.toolbar ?? [];
+          const item = (registered ?? []).find((it) => it.id === id)
+            ?? (kind === "toolbar" ? statics.find((it) => it.id === id) : undefined);
+          item?.meta?.onClick?.();
+        },
+        { kind, id },
+      );
+      // textContent (not innerText): a panel that opened docked/hidden still
+      // proves the mock answered — the assertion is about data, not placement.
+      await page.waitForFunction(
+        (text) => document.body.textContent.includes(text),
+        needle,
+        { timeout: 30_000 },
+      ).catch(async (error) => {
+        const info = await page.evaluate(() => ({
+          floats: [...document.querySelectorAll("[data-ext-float]")].map((el) => el.innerText.slice(0, 120)),
+          panels: [...document.querySelectorAll("[data-ext-item]")]
+            .map((el) => ({ id: el.getAttribute("data-ext-item"), visible: el.getBoundingClientRect().height > 0 })),
+          body: document.body.innerText.slice(0, 160).replace(/\n+/g, " | "),
+        }));
+        throw new Error(`${id}: ${String(error).split("\n")[0]} :: ${JSON.stringify(info)}`);
+      });
+      await closeFloats();
+    };
+    await openAndWait("command", "aiti-containers:containers-command", "demo-stack-web-1");
+    await openAndWait("toolbar", "aiti-secret-vault:aiti-secret-vault-open", "demo-openai-key");
+    await openAndWait("toolbar", "aiti-codehub:open-workitems", "#1041");
+    await openAndWait("toolbar", "aiti-proc-tree:aiti-proc-tree-open", "pi-web server");
+  });
 } finally {
   await browser.close();
   staticServer?.close();
