@@ -330,8 +330,29 @@ async function localExtensions() {
  *    taker's entry: preloaded from `<head>` so the takeover assets download in
  *    parallel with the app shell instead of starting after it settles.
  */
-function writeHostSeeds(manifest) {
-  const SLOT_META_KEYS = new Set(["i18n", "provides", "clientDependsOn", "clientImmediately"]);
+/**
+ * Drop icon references whose asset is absent from the tier. The catalog can be
+ * ahead of the aiti-ai ref being built (a newer ref promoted an extension), and
+ * a leftover path in `ui` would make the host request an asset that is not
+ * there. Emoji / data-URI icons are left alone — only path-shaped values are
+ * checked against the assets directory.
+ */
+function stripMissingIconRefs(node, assetsDir) {
+  if (Array.isArray(node)) {
+    for (const item of node) stripMissingIconRefs(item, assetsDir);
+    return;
+  }
+  if (!node || typeof node !== "object") return;
+  for (const [key, value] of Object.entries(node)) {
+    if (key === "icon" && typeof value === "string" && /\.(svg|png|webp|jpe?g)$/i.test(value)) {
+      if (!existsSync(join(assetsDir, value.replace(/^\.?\//, "")))) delete node[key];
+      continue;
+    }
+    if (value && typeof value === "object") stripMissingIconRefs(value, assetsDir);
+  }
+}
+
+function writeHostSeeds(manifest) {  const SLOT_META_KEYS = new Set(["i18n", "provides", "clientDependsOn", "clientImmediately"]);
   const declarations = {};
   for (const ext of manifest.extensions) {
     for (const [key, value] of Object.entries(ext.ui ?? {})) {
@@ -561,7 +582,14 @@ if (fullMode) {
     const path = ext.clientUrl?.replace(/\?.*$/, "");
     const relative = path?.replace(`/api/extensions/${ext.id}/assets/`, "") ?? "";
     const exists = path && relative && existsSync(join(publicReady, ext.id, "assets", relative));
-    return { ...ext, clientUrl: exists && !skipClients.has(ext.id) ? ext.clientUrl : null };
+    // A row can outlive its assets when this repo's catalog is ahead of the
+    // aiti-ai ref CI checks out (a new extension promoted in a newer ref): the
+    // client is dropped above, and leftover icon paths would still make the
+    // host request assets that are not there. Only advertise what exists.
+    const ui = ext.ui ? JSON.parse(JSON.stringify(ext.ui)) : null;
+    if (ui) stripMissingIconRefs(ui, join(publicReady, ext.id, "assets"));
+    const icon = ext.icon && existsSync(join(publicReady, ext.id, "assets", String(ext.icon))) ? ext.icon : null;
+    return { ...ext, ui, icon, clientUrl: exists && !skipClients.has(ext.id) ? ext.clientUrl : null };
   }).filter((ext) => !skipIds.has(ext.id));
   const available = new Set(extensions.filter((e) => e.clientUrl).map((e) => e.id));
   // [first-load chunk governance] The office viewer extensions are lazy upstream
