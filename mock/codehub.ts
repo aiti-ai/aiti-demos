@@ -1,0 +1,833 @@
+/**
+ * aiti-codehub mock: the research hub's work-item and repository docks read
+ * /providers (platform catalogue), /config (accounts + global defaults),
+ * /state (favorites / recents / usage), /workitems/* and /code/*.
+ *
+ * A static demo has no tokens, so one fictional GitHub account is configured
+ * ("octo-demo") with three repositories, a small issue set and a file tree;
+ * the other three platforms stay as unconfigured virtual accounts, exactly how
+ * a fresh install lists them. Read paths replay local data; every write that
+ * would hit a real forge (create MR, clone, auth test) answers demo-only.
+ *
+ * Shapes mirror extensions/aiti-codehub/server/routes.ts + client/src/api.ts.
+ */
+import type { MockRequest } from "./http";
+import { error, json } from "./http";
+import { demoOnlyMessage } from "./unavailable";
+import { SCRATCH_ROOT } from "./paths";
+import platforms from "./data/codehub-providers.json";
+
+type Platform = {
+  id: string;
+  label: string;
+  contract: number;
+  capabilities: unknown;
+  auth: Record<string, unknown>;
+  defaultBaseUrl?: string;
+  defaults?: { branch: string; paste: string; ai: string };
+};
+
+const DESCRIPTORS = platforms as Platform[];
+
+const GLOBAL_CONFIG = {
+  pageSize: 50,
+  excludeClosed: true,
+  callbackMode: "page",
+  oauthCallbackBase: "http://localhost:30146",
+  localRoots: [SCRATCH_ROOT],
+  templates: {
+    branch: "{type}_{id}",
+    paste: "#{id} {type} {title}\n{description}",
+    ai: "#{id} {type} {title}\n{description}",
+  },
+};
+
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+const ago = (offsetMs: number) => Date.now() - offsetMs;
+const iso = (ms: number) => new Date(ms).toISOString();
+
+/* ── the one configured account ─────────────────────────────────────────── */
+
+const GH_INSTANCE_ID = "github";
+const GH_USER = "octo-demo";
+
+function instanceOf(platform: Platform, configured: boolean) {
+  const base = {
+    id: platform.id,
+    platform: platform.id,
+    platformLabel: platform.label,
+    alias: platform.label,
+    isDefault: true,
+    label: platform.label,
+    contract: platform.contract,
+    capabilities: platform.capabilities,
+    auth: platform.auth,
+    defaultBaseUrl: platform.defaultBaseUrl,
+    defaults: platform.defaults,
+    redirectUris: {},
+  };
+  if (!configured) {
+    return {
+      ...base,
+      virtual: true,
+      status: {
+        authType: "pat",
+        configured: false,
+        hasToken: false,
+        hasClientSecret: false,
+        needsLogin: false,
+        account: null,
+        orgId: "",
+        baseUrl: "",
+        clientId: "",
+      },
+    };
+  }
+  return {
+    ...base,
+    virtual: false,
+    status: {
+      authType: "pat",
+      configured: true,
+      hasToken: true,
+      hasClientSecret: false,
+      needsLogin: false,
+      account: {
+        username: GH_USER,
+        displayName: "Octo Demo",
+        extra: { "Organizations": "demo-labs", "Token scope": "repo, read:user" },
+      },
+      orgId: "",
+      baseUrl: "https://api.github.com",
+      clientId: "",
+    },
+  };
+}
+
+const CONFIG_PAYLOAD = {
+  ok: true,
+  global: GLOBAL_CONFIG,
+  settings: {
+    [GH_INSTANCE_ID]: {
+      authType: "pat",
+      alias: "GitHub",
+      aliasAuto: false,
+      ghHost: "github.com",
+      ghUser: GH_USER,
+      hasToken: true,
+      hasRefreshToken: false,
+      hasClientSecret: false,
+      needsLogin: false,
+      account: { username: GH_USER, displayName: "Octo Demo" },
+      baseUrl: "https://api.github.com",
+    },
+  },
+  providers: DESCRIPTORS.map((platform) => instanceOf(platform, platform.id === GH_INSTANCE_ID)),
+  instances: DESCRIPTORS.map((platform) => instanceOf(platform, platform.id === GH_INSTANCE_ID)),
+};
+
+/* ── repositories (work-item scopes are repos on GitHub) ────────────────── */
+
+type RepoRow = {
+  id: string;
+  name: string;
+  path: string;
+  displayPath: string;
+  namespace: string;
+  description: string;
+  defaultBranch: string;
+  cloneSsh: string;
+  cloneHttp: string;
+  archived: boolean;
+  updatedAt: number;
+};
+
+const REPOS: RepoRow[] = [
+  {
+    id: "demo-labs/pi-web-demo",
+    name: "pi-web-demo",
+    path: "demo-labs/pi-web-demo",
+    displayPath: "demo-labs/pi-web-demo",
+    namespace: "demo-labs",
+    description: "Demonstration workbench — sessions, extensions and docks on a recorded backend",
+    defaultBranch: "main",
+    cloneSsh: "git@github.com:demo-labs/pi-web-demo.git",
+    cloneHttp: "https://github.com/demo-labs/pi-web-demo.git",
+    archived: false,
+    updatedAt: ago(42 * MINUTE),
+  },
+  {
+    id: "demo-labs/edge-worker",
+    name: "edge-worker",
+    path: "demo-labs/edge-worker",
+    displayPath: "demo-labs/edge-worker",
+    namespace: "demo-labs",
+    description: "Edge worker that serves the static demo fixtures with the right content types",
+    defaultBranch: "main",
+    cloneSsh: "git@github.com:demo-labs/edge-worker.git",
+    cloneHttp: "https://github.com/demo-labs/edge-worker.git",
+    archived: false,
+    updatedAt: ago(5 * HOUR),
+  },
+  {
+    id: "octo-demo/dotfiles",
+    name: "dotfiles",
+    path: "octo-demo/dotfiles",
+    displayPath: "octo-demo/dotfiles",
+    namespace: "octo-demo",
+    description: "Shell, tmux and editor configuration",
+    defaultBranch: "main",
+    cloneSsh: "git@github.com:octo-demo/dotfiles.git",
+    cloneHttp: "https://github.com/octo-demo/dotfiles.git",
+    archived: false,
+    updatedAt: ago(2 * DAY),
+  },
+];
+
+const repoById = new Map(REPOS.map((repo) => [repo.id, repo]));
+
+/* ── work items (GitHub issues) ─────────────────────────────────────────── */
+
+type IssueRow = {
+  id: string;
+  number: number;
+  repoId: string;
+  title: string;
+  state: "open" | "closed";
+  tags: string[];
+  assignee?: string;
+  creator: string;
+  body: string;
+  createdAt: number;
+  updatedAt: number;
+};
+
+const ISSUES: IssueRow[] = [
+  {
+    id: "1041",
+    number: 1041,
+    repoId: "demo-labs/pi-web-demo",
+    title: "Sidebar loses the worktree chip after a fast project switch",
+    state: "open",
+    tags: ["bug", "sidebar"],
+    assignee: GH_USER,
+    creator: GH_USER,
+    body: [
+      "Switching projects twice within ~200ms leaves the worktree chip on the previous project.",
+      "",
+      "Steps:",
+      "1. Open a session in `pi-web`.",
+      "2. Switch to `pi-cwd-20260918` and immediately back.",
+      "3. The chip still lists the worktree branches of the second project.",
+    ].join("\n"),
+    createdAt: ago(3 * DAY),
+    updatedAt: ago(42 * MINUTE),
+  },
+  {
+    id: "1038",
+    number: 1038,
+    repoId: "demo-labs/pi-web-demo",
+    title: "Dock panels should remember their height per slot",
+    state: "open",
+    tags: ["enhancement", "docks"],
+    assignee: GH_USER,
+    creator: "octo-maintainer",
+    body: "Resizing a dock panel resets the height after a reload. Persist it per (extension, slot).",
+    createdAt: ago(4 * DAY),
+    updatedAt: ago(6 * HOUR),
+  },
+  {
+    id: "1032",
+    number: 1032,
+    repoId: "demo-labs/pi-web-demo",
+    title: "Add a keyboard shortcut hint to the composer",
+    state: "open",
+    tags: ["enhancement", "composer"],
+    creator: GH_USER,
+    body: "The composer shows `⌘↵` only in the tooltip. A faint hint in the footer would make it discoverable.",
+    createdAt: ago(6 * DAY),
+    updatedAt: ago(20 * HOUR),
+  },
+  {
+    id: "1024",
+    number: 1024,
+    repoId: "demo-labs/pi-web-demo",
+    title: "Extension icons 404 when the shared library already provides the file",
+    state: "closed",
+    tags: ["bug", "extensions"],
+    assignee: "octo-maintainer",
+    creator: GH_USER,
+    body: "Toolbar glyphs of extensions that reference `icons/<name>.svg` from the shared library render blank.",
+    createdAt: ago(9 * DAY),
+    updatedAt: ago(3 * DAY),
+  },
+  {
+    id: "1019",
+    number: 1019,
+    repoId: "demo-labs/pi-web-demo",
+    title: "Session list flickers while typing in the search box",
+    state: "closed",
+    tags: ["bug", "session-manager"],
+    creator: "octo-maintainer",
+    body: "Each keystroke re-fetches the list and clears the previous rows for one frame.",
+    createdAt: ago(12 * DAY),
+    updatedAt: ago(8 * DAY),
+  },
+  {
+    id: "412",
+    number: 412,
+    repoId: "demo-labs/edge-worker",
+    title: "Cache headers drift between the CDN and the origin",
+    state: "open",
+    tags: ["bug", "infra"],
+    assignee: GH_USER,
+    creator: GH_USER,
+    body: "`immutable` on hashed chunks is right, but the HTML shell is cached for an hour at the edge.",
+    createdAt: ago(2 * DAY),
+    updatedAt: ago(5 * HOUR),
+  },
+  {
+    id: "408",
+    number: 408,
+    repoId: "demo-labs/edge-worker",
+    title: "Emit a JSON manifest for the demo fixtures",
+    state: "open",
+    tags: ["enhancement"],
+    creator: "octo-maintainer",
+    body: "A single manifest would let the runtime check which fixtures exist without a directory listing.",
+    createdAt: ago(7 * DAY),
+    updatedAt: ago(2 * DAY),
+  },
+  {
+    id: "77",
+    number: 77,
+    repoId: "octo-demo/dotfiles",
+    title: "Split the zsh config into modules",
+    state: "open",
+    tags: ["refactor"],
+    assignee: GH_USER,
+    creator: GH_USER,
+    body: "`zshrc` is ~900 lines. Move aliases, prompt and completion into `zsh/` modules.",
+    createdAt: ago(15 * DAY),
+    updatedAt: ago(2 * DAY),
+  },
+  {
+    id: "64",
+    number: 64,
+    repoId: "octo-demo/dotfiles",
+    title: "Add a tmux session picker script",
+    state: "closed",
+    tags: ["enhancement"],
+    creator: GH_USER,
+    body: "A `tmux-fzf` wrapper that lists sessions with the working directory.",
+    createdAt: ago(30 * DAY),
+    updatedAt: ago(21 * DAY),
+  },
+];
+
+function mapIssue(row: IssueRow) {
+  const repo = repoById.get(row.repoId);
+  const scope = { kind: "repo", id: row.repoId, label: repo?.displayPath ?? row.repoId };
+  return {
+    id: row.id,
+    key: String(row.number),
+    number: row.number,
+    title: row.title,
+    type: "Issue",
+    status: row.state,
+    state: row.state,
+    assignee: row.assignee,
+    creator: row.creator,
+    tags: row.tags,
+    description: row.body,
+    descriptionFormat: "markdown" as const,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+    scope,
+  };
+}
+
+const COMMENTS: Record<string, Array<{ id: string; author: string; body: string; createdAt: number }>> = {
+  "1041": [
+    {
+      id: "c-1041-1",
+      author: "octo-maintainer",
+      body: "Reproduced — the chip reads the cached project list before the switch settles. Guard on the request's project id.",
+      createdAt: ago(2 * HOUR),
+    },
+  ],
+  "1038": [
+    {
+      id: "c-1038-1",
+      author: GH_USER,
+      body: "Storage key: `pi:ext-dock-height:<extId>:<slot>`. Reset button in the ⋮ menu.",
+      createdAt: ago(5 * HOUR),
+    },
+  ],
+  "1024": [
+    {
+      id: "c-1024-1",
+      author: "octo-maintainer",
+      body: "Fixed by materializing the shared icon library into each extension tree at build time.",
+      createdAt: ago(3 * DAY),
+    },
+  ],
+};
+
+/* ── repository files (a small, plausible tree) ─────────────────────────── */
+
+const TREE: Record<string, Array<{ name: string; path: string; type: "file" | "dir"; size?: number }>> = {
+  "": [
+    { name: "app", path: "app", type: "dir" },
+    { name: "components", path: "components", type: "dir" },
+    { name: "docs", path: "docs", type: "dir" },
+    { name: "lib", path: "lib", type: "dir" },
+    { name: "README.md", path: "README.md", type: "file", size: 1240 },
+    { name: "package.json", path: "package.json", type: "file", size: 980 },
+  ],
+  app: [
+    { name: "layout.tsx", path: "app/layout.tsx", type: "file", size: 2210 },
+    { name: "page.tsx", path: "app/page.tsx", type: "file", size: 640 },
+  ],
+  components: [
+    { name: "AppShell.tsx", path: "components/AppShell.tsx", type: "file", size: 48400 },
+    { name: "ExtSlots.tsx", path: "components/ExtSlots.tsx", type: "file", size: 12600 },
+  ],
+  docs: [{ name: "architecture.md", path: "docs/architecture.md", type: "file", size: 3100 }],
+  lib: [
+    { name: "api.ts", path: "lib/api.ts", type: "file", size: 8600 },
+    { name: "ext-ui-store.ts", path: "lib/ext-ui-store.ts", type: "file", size: 15400 },
+  ],
+};
+
+const FILES: Record<string, string> = {
+  "README.md": [
+    "# pi-web-demo",
+    "",
+    "Demonstration workbench for the AITI Web extension host.",
+    "",
+    "```bash",
+    "npm ci",
+    "npm run dev      # recorded backend on :30146",
+    "npm run build    # static export in out/",
+    "```",
+    "",
+    "Debuggable in the browser; every `/api/*` response is replayed from fixtures.",
+  ].join("\n"),
+  "package.json": [
+    "{",
+    '  "name": "pi-web-demo",',
+    '  "version": "0.19.0",',
+    '  "private": true,',
+    '  "scripts": {',
+    '    "dev": "next dev -p 30146",',
+    '    "build": "next build"',
+    "  },",
+    '  "dependencies": {',
+    '    "next": "16.3.6",',
+    '    "react": "19.2.0"',
+    "  }",
+    "}",
+  ].join("\n"),
+  "app/page.tsx": [
+    'import { DemoRoot } from "./DemoRoot";',
+    "",
+    "export default function Page() {",
+    "  return <DemoRoot />;",
+    "}",
+  ].join("\n"),
+  "app/layout.tsx": [
+    'import "./globals.css";',
+    "",
+    "export const metadata = { title: 'Pi Web · aiti-ai demo (mock data)' };",
+    "",
+    "export default function RootLayout({ children }: { children: React.ReactNode }) {",
+    "  return (",
+    '    <html lang="en">',
+    "      <body>{children}</body>",
+    "    </html>",
+    "  );",
+    "}",
+  ].join("\n"),
+  "components/AppShell.tsx": [
+    "/** Top bar, sidebar, chat column and the right panel. */",
+    'import { useExtSlotItems } from "@/lib/ext-ui-store";',
+    "",
+    "export function AppShell() {",
+    "  const toolbarExtItems = useExtSlotItems(\"toolbar\");",
+    "  return <main data-toolbar={toolbarExtItems.length} />;",
+    "}",
+  ].join("\n"),
+  "components/ExtSlots.tsx": [
+    "/** Slot renderer: declarative items first, registered items override by (extId,id). */",
+    "export function ExtSlot({ slot }: { slot: string }) {",
+    '  return <div data-ext-slot={slot} />;',
+    "}",
+  ].join("\n"),
+  "lib/api.ts": [
+    "export async function apiGet<T>(path: string): Promise<T> {",
+    "  const res = await fetch(`/api${path}`, { cache: \"no-store\" });",
+    "  if (!res.ok) throw new Error(`HTTP ${res.status}`);",
+    "  return res.json() as Promise<T>;",
+    "}",
+  ].join("\n"),
+  "lib/ext-ui-store.ts": [
+    "/**\n * Extension UI store: slot items registered by client bundles survive HMR\n * because the store lives on globalThis.\n */",
+    "type Item = { id: string; extId?: string; render?: unknown };",
+    "const store: Record<string, Item[]> = {};",
+    "",
+    "export function registerItems(slot: string, items: Item[]): void {",
+    "  store[slot] = [...(store[slot] ?? []), ...items];",
+    "}",
+  ].join("\n"),
+  "docs/architecture.md": [
+    "# Architecture",
+    "",
+    "The demo is the real workbench UI over a recorded backend.",
+    "",
+    "| Layer | Source |",
+    "|---|---|",
+    "| UI | aiti-ai `components/` |",
+    "| Extension host | real registry + client loader |",
+    "| `/api/*` | in-page mocks |",
+  ].join("\n"),
+};
+
+/* ── branches, commits ──────────────────────────────────────────────────── */
+
+const BRANCHES = [
+  {
+    name: "main",
+    default: true,
+    protected: true,
+    commit: { id: "9f2c1a7", shortId: "9f2c1a7", title: "docs: record the fixture layout", author: "Octo Demo", date: iso(ago(42 * MINUTE)) },
+  },
+  {
+    name: "feat/session-timer",
+    default: false,
+    protected: false,
+    commit: { id: "3d8e5b0", shortId: "3d8e5b0", title: "feat(session): per-session timer chip", author: "Octo Demo", date: iso(ago(2 * DAY)) },
+  },
+  {
+    name: "release/v0.19",
+    default: false,
+    protected: true,
+    commit: { id: "b41a9e2", shortId: "b41a9e2", title: "release: v0.19.0", author: "octo-maintainer", date: iso(ago(6 * DAY)) },
+  },
+];
+
+const COMMITS = [
+  {
+    sha: "9f2c1a7d4b8e2f6a0c3d5e7f9a1b3c5d7e9f1a3b",
+    shortSha: "9f2c1a7",
+    title: "docs: record the fixture layout",
+    message: "docs: record the fixture layout\n\nOne table row per layer so the audience can tell real UI from replayed data.",
+    author: "Octo Demo",
+    date: iso(ago(42 * MINUTE)),
+    stats: { additions: 18, deletions: 2, total: 20 },
+  },
+  {
+    sha: "5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5a7c9e1b3d",
+    shortSha: "5b7d9f1",
+    title: "fix(docks): persist panel height per slot",
+    message: "fix(docks): persist panel height per slot\n\nHeight now survives a reload; the ⋮ menu resets it.",
+    author: "Octo Demo",
+    date: iso(ago(6 * HOUR)),
+    stats: { additions: 64, deletions: 12, total: 76 },
+  },
+  {
+    sha: "c3e5a7b9d1f3e5a7c9b1d3f5e7a9c1b3d5f7e9a1",
+    shortSha: "c3e5a7b",
+    title: "feat(sidebar): worktree chip seeds on the first frame",
+    message: "feat(sidebar): worktree chip seeds on the first frame\n\nAvoids a native-sidebar flash while the takeover bundle is in flight.",
+    author: "octo-maintainer",
+    date: iso(ago(2 * DAY)),
+    stats: { additions: 121, deletions: 47, total: 168 },
+  },
+];
+
+/** One file inside a demo commit (patch optional, like a binary/large change). */
+type CommitFileRow = {
+  path: string;
+  status: "added" | "modified" | "deleted";
+  additions: number;
+  deletions: number;
+  patch?: string;
+};
+
+const COMMIT_FILES: CommitFileRow[] = [
+  {
+    path: "docs/architecture.md",
+    status: "modified" as const,
+    additions: 18,
+    deletions: 2,
+    patch: [
+      "@@ -1,6 +1,12 @@",
+      " # Architecture",
+      " ",
+      "-The demo is the real UI over a mock backend.",
+      "+The demo is the real workbench UI over a recorded backend.",
+      "+",
+      "+| Layer | Source |",
+      "+|---|---|",
+      "+| UI | aiti-ai `components/` |",
+      "+| Extension host | real registry + client loader |",
+    ].join("\n"),
+  },
+];
+
+/* ── request helpers ────────────────────────────────────────────────────── */
+
+function pageOf<T>(items: T[], request: MockRequest, defaultSize = 50) {
+  const page = Number(request.query("page") ?? 1) || 1;
+  const pageSize = Number(request.query("pageSize") ?? defaultSize) || defaultSize;
+  const start = (page - 1) * pageSize;
+  return {
+    ok: true,
+    items: items.slice(start, start + pageSize),
+    page,
+    pageSize,
+    total: items.length,
+    hasMore: start + pageSize < items.length,
+  };
+}
+
+function listOf(value: string | null): string[] {
+  return (value ?? "").split(",").map((part) => part.trim()).filter(Boolean);
+}
+
+function repoRefRow(repoId: string) {
+  return REPOS.find((repo) => repo.id === repoId) ?? null;
+}
+
+function jsonBody(request: MockRequest): Promise<Record<string, unknown>> {
+  return request.json<Record<string, unknown>>().catch(() => ({}));
+}
+
+const STATE: {
+  favorites: Record<string, { projects: string[]; repos: string[]; branches: string[] }>;
+  recents: Array<Record<string, unknown>>;
+  usage: Record<string, { sentToAIAt?: number; pastedAt?: number; branch?: string; branchAt?: number }>;
+} = {
+  favorites: { [GH_INSTANCE_ID]: { projects: [], repos: ["demo-labs/pi-web-demo"], branches: ["feat/session-timer"] } },
+  recents: [
+    {
+      provider: GH_INSTANCE_ID,
+      kind: "workitem",
+      id: "1041",
+      label: "#1041 Sidebar loses the worktree chip after a fast project switch",
+      sub: "demo-labs/pi-web-demo",
+      scopeKind: "repo",
+      scopeId: "demo-labs/pi-web-demo",
+      at: ago(50 * MINUTE),
+      count: 4,
+      score: 91,
+    },
+    {
+      provider: GH_INSTANCE_ID,
+      kind: "repo",
+      id: "demo-labs/edge-worker",
+      label: "demo-labs/edge-worker",
+      sub: "demo-labs",
+      at: ago(5 * HOUR),
+      count: 2,
+      score: 46,
+    },
+  ],
+  usage: {
+    "github:1041": { sentToAIAt: ago(55 * MINUTE), pastedAt: ago(58 * MINUTE) },
+    "github:1038": { branch: "feat/session-timer", branchAt: ago(6 * HOUR) },
+  },
+};
+
+/* ── router ─────────────────────────────────────────────────────────────── */
+
+export async function codehubRoute(request: MockRequest): Promise<Response> {
+  const seg = request.segments; // api / extensions / aiti-codehub / <head> / <sub> / <leaf>
+  const head = seg[3] ?? "";
+  const sub = seg[4] ?? "";
+  const leaf = seg[5] ?? "";
+  const method = request.method;
+
+  if (method === "GET" && head === "providers") return json({ ok: true, providers: DESCRIPTORS });
+  if (method === "GET" && head === "config") return json(CONFIG_PAYLOAD);
+  if (method === "GET" && head === "state" && !sub) return json({ ok: true, ...STATE });
+  if (method === "POST" && head === "state" && sub === "favorite") return json({ ok: true, active: true });
+  if (method === "POST" && head === "state" && sub === "usage") return json({ ok: true, usage: STATE.usage["github:1041"] });
+  if (method === "POST" && head === "state" && sub === "recent") return json({ ok: true, recents: STATE.recents });
+
+  if (head === "workitems") {
+    if (method === "GET" && sub === "scopes") {
+      const q = (request.query("q") ?? "").trim().toLowerCase();
+      const rows = REPOS.filter((repo) => !q || repo.description.toLowerCase().includes(q) || repo.path.toLowerCase().includes(q));
+      return json(pageOf(rows, request, 100));
+    }
+    if (method === "POST" && sub === "counts") {
+      const body = await jsonBody(request);
+      const scopes = Array.isArray(body.scopes) ? (body.scopes as Array<Record<string, unknown>>) : [];
+      const counts: Record<string, unknown> = {};
+      for (const scope of scopes) {
+        const id = String(scope.scopeId ?? scope.id ?? "");
+        if (!id) continue;
+        const open = ISSUES.filter((issue) => issue.repoId === id && issue.state === "open").length;
+        counts[id] = { open, changed: id === "demo-labs/pi-web-demo" ? 2 : 0, seenAt: null };
+      }
+      return json({ ok: true, counts, partial: false });
+    }
+    if (method === "POST" && sub === "seen") {
+      const body = await jsonBody(request);
+      return json({ ok: true, seen: { scopeId: String(body.scopeId ?? ""), scopeKind: "repo", seenAt: Date.now() } });
+    }
+    if (method === "GET" && sub && leaf === "comments") {
+      return json({ ok: true, comments: COMMENTS[sub] ?? [] });
+    }
+    if (method === "GET" && sub) {
+      const issue = ISSUES.find((row) => row.id === sub);
+      if (!issue) return json({ ok: false, code: "not_found", error: `No issue ${sub} in this demo` }, 404);
+      return json({ ok: true, item: mapIssue(issue), usage: STATE.usage[`github:${sub}`] ?? {} });
+    }
+    if (method === "GET" && !sub) {
+      const scopeId = request.query("scopeId") ?? "demo-labs/pi-web-demo";
+      const keyword = (request.query("keyword") ?? "").trim().toLowerCase();
+      const states = listOf(request.query("states"));
+      const labels = listOf(request.query("labels"));
+      const assignee = request.query("assignee") ?? "";
+      const excludeTerminal = request.query("excludeTerminal") === "1";
+      let rows = ISSUES.filter((issue) => issue.repoId === scopeId);
+      if (keyword) rows = rows.filter((issue) => issue.title.toLowerCase().includes(keyword) || issue.body.toLowerCase().includes(keyword) || String(issue.number).includes(keyword));
+      const wantedStates = states.length ? states : excludeTerminal ? ["open"] : [];
+      if (wantedStates.length) rows = rows.filter((issue) => wantedStates.includes(issue.state));
+      if (labels.length) rows = rows.filter((issue) => labels.every((label) => issue.tags.includes(label)));
+      if (assignee) rows = rows.filter((issue) => issue.assignee === assignee);
+      rows = [...rows].sort((a, b) => b.updatedAt - a.updatedAt);
+      const page = pageOf(rows, request, 50);
+      return json({ ...page, items: page.items.map(mapIssue) });
+    }
+  }
+
+  if (head === "code") {
+    if (method === "GET" && sub === "namespaces") {
+      const namespaces = [
+        { id: "demo-labs", name: "demo-labs", path: "demo-labs", kind: "org" },
+        { id: GH_USER, name: GH_USER, path: GH_USER, kind: "user" },
+      ];
+      return json(pageOf(namespaces, request, 100));
+    }
+    if (method === "GET" && sub === "repos") {
+      const ns = request.query("ns") ?? "";
+      const view = request.query("view") ?? "mine";
+      const q = (request.query("q") ?? "").trim().toLowerCase();
+      let rows = REPOS.filter((repo) => (ns ? repo.namespace === ns : true));
+      if (view === "starred") rows = rows.filter((repo) => STATE.favorites[GH_INSTANCE_ID].repos.includes(repo.id));
+      if (view === "forks") rows = [];
+      if (q) rows = rows.filter((repo) => repo.path.toLowerCase().includes(q) || repo.description.toLowerCase().includes(q));
+      return json(pageOf(rows, request, 50));
+    }
+    if (method === "GET" && sub === "search") {
+      const q = (request.query("q") ?? "").trim().toLowerCase();
+      const rows = q ? REPOS.filter((repo) => repo.path.toLowerCase().includes(q) || repo.description.toLowerCase().includes(q)) : [];
+      return json(pageOf(rows, request, 30));
+    }
+    if (method === "GET" && sub === "branches") {
+      const repoId = request.query("repoId") ?? "";
+      const q = (request.query("q") ?? "").trim().toLowerCase();
+      const rows = repoId ? BRANCHES.filter((branch) => !q || branch.name.toLowerCase().includes(q)) : [];
+      return json(pageOf(rows, request, 100));
+    }
+    if (method === "GET" && sub === "repo") {
+      const id = request.query("id") ?? "";
+      const repo = repoRefRow(id);
+      return repo ? json({ ok: true, repo }) : json({ ok: false, error: "unknown repo" }, 404);
+    }
+    if (method === "POST" && sub === "tree") {
+      const body = await jsonBody(request);
+      const path = String(body.path ?? "").replace(/^\/+|\/+$/g, "");
+      const entries = TREE[path];
+      if (!entries) return json({ ok: false, code: "not_found", error: `No directory /${path} in the demo repository` }, 404);
+      return json({ ok: true, entries: entries.map((entry) => ({ ...entry, sha: "f00dbabe" })) });
+    }
+    if (method === "POST" && sub === "file") {
+      const body = await jsonBody(request);
+      const path = String(body.path ?? "").replace(/^\/+/, "");
+      const text = FILES[path];
+      if (text === undefined) return json({ ok: false, code: "not_found", error: `No file ${path} in the demo repository` }, 404);
+      return json({ ok: true, kind: "text", text, size: text.length, path, truncated: false });
+    }
+    if (method === "POST" && sub === "commits") {
+      const body = await jsonBody(request);
+      const pageSize = Number(body.pageSize ?? 30) || 30;
+      const pageNo = Number(body.page ?? 1) || 1;
+      const start = (pageNo - 1) * pageSize;
+      return json({ ok: true, items: COMMITS.slice(start, start + pageSize), page: pageNo, pageSize, total: COMMITS.length, hasMore: false });
+    }
+    if (method === "POST" && sub === "commit") {
+      const body = await jsonBody(request);
+      const sha = String(body.sha ?? "");
+      const row = COMMITS.find((commit) => commit.sha === sha || commit.shortSha === sha);
+      if (!row) return json({ ok: false, code: "not_found", error: `No commit ${sha} in the demo repository` }, 404);
+      return json({ ok: true, commit: { ...row, files: COMMIT_FILE_BY_SHA[row.shortSha] ?? COMMIT_FILES } });
+    }
+    if (method === "POST" && sub === "blob-ticket") {
+      return json({ ok: false, error: demoOnlyMessage() }, 200);
+    }
+    if (method === "POST" && sub === "local") {
+      const body = await jsonBody(request);
+      const cwd = String(body.cwd ?? "");
+      return json({ ok: true, found: cwd.length > 0, path: cwd.length > 0 ? `${SCRATCH_ROOT}/pi-web-demo` : undefined, remote: "git@github.com:demo-labs/pi-web-demo.git" });
+    }
+  }
+
+  if (method === "GET" && (head === "gh" || head === "oauth" || head === "instances")) {
+    return json({ ok: false, error: demoOnlyMessage() }, 200);
+  }
+  if (method === "POST") return json({ ok: false, error: demoOnlyMessage() }, 200);
+  return error(`Not found: ${request.path}`, 404);
+}
+
+const COMMIT_FILE_BY_SHA: Record<string, CommitFileRow[]> = {
+  "9f2c1a7": COMMIT_FILES,
+  "5b7d9f1": [
+    {
+      path: "lib/ext-ui-store.ts",
+      status: "modified",
+      additions: 42,
+      deletions: 8,
+      patch: [
+        "@@ -410,6 +410,14 @@",
+        " export function getExtUiItems(slot: ExtSlotName) {",
+        "   const store = getStore();",
+        "+  // Dock height survives a reload: persist per (extId, slot).",
+        "+  const heights = readDockHeights();",
+        "+  for (const item of store.items[slot] ?? []) {",
+        "+    if (item.extId && heights[`${item.extId}:${slot}`]) {",
+        "+      item.meta = { ...item.meta, height: heights[`${item.extId}:${slot}`] };",
+        "+    }",
+        "+  }",
+        "   return store.items[slot] ?? [];",
+        " }",
+      ].join("\n"),
+    },
+    { path: "components/AppShell.tsx", status: "modified", additions: 22, deletions: 4 },
+  ],
+  "c3e5a7b": [
+    {
+      path: "components/AppShell.tsx",
+      status: "modified",
+      additions: 96,
+      deletions: 41,
+      patch: [
+        "@@ -3560,10 +3560,22 @@",
+        "   const toolbarExtItems = useExtSlotItems(\"toolbar\");",
+        "+  // Seed the worktree chip before the takeover bundle lands, so the",
+        "+  // native sidebar never flashes in between.",
+        "+  const worktreeSeed = useMemo(() => readWorktreeSeed(cwd), [cwd]);",
+        "   return (",
+        "     <header>",
+        "       <WorktreeChip seed={worktreeSeed} />",
+      ].join("\n"),
+    },
+    { path: "lib/api.ts", status: "modified", additions: 25, deletions: 6 },
+  ],
+};

@@ -1,0 +1,451 @@
+[
+  {
+    "id": "yunxiao",
+    "label": "云效",
+    "contract": 1,
+    "capabilities": {
+      "workItems": {
+        "scope": "project",
+        "filters": [
+          {
+            "key": "keyword",
+            "kind": "text",
+            "label": "关键词 / 编号"
+          },
+          {
+            "key": "type",
+            "kind": "multi",
+            "label": "工作项类型",
+            "options": [
+              {
+                "value": "Req",
+                "label": "需求"
+              },
+              {
+                "value": "Bug",
+                "label": "缺陷"
+              },
+              {
+                "value": "Task",
+                "label": "任务"
+              },
+              {
+                "value": "Risk",
+                "label": "风险"
+              },
+              {
+                "value": "SubTask",
+                "label": "子任务"
+              }
+            ]
+          },
+          {
+            "key": "status",
+            "kind": "multi",
+            "label": "状态",
+            "options": [
+              {
+                "value": "未开始",
+                "label": "未开始"
+              },
+              {
+                "value": "进行中",
+                "label": "进行中"
+              },
+              {
+                "value": "已完成",
+                "label": "已完成"
+              },
+              {
+                "value": "已关闭",
+                "label": "已关闭"
+              },
+              {
+                "value": "已解决",
+                "label": "已解决"
+              },
+              {
+                "value": "重新打开",
+                "label": "重新打开"
+              },
+              {
+                "value": "测试中",
+                "label": "测试中"
+              },
+              {
+                "value": "待审核",
+                "label": "待审核"
+              }
+            ]
+          },
+          {
+            "key": "assignee",
+            "kind": "user",
+            "label": "指派人"
+          },
+          {
+            "key": "excludeTerminal",
+            "kind": "bool",
+            "label": "排除已完成 / 已取消"
+          }
+        ],
+        "comments": true
+      },
+      "code": {
+        "namespaces": true,
+        "repos": true,
+        "branches": true,
+        "mergeRequests": "write"
+      },
+      "auth": [
+        "pat",
+        "oauth"
+      ],
+      "clone": [
+        "ssh",
+        "https"
+      ]
+    },
+    "auth": {
+      "pat": {
+        "fields": [
+          {
+            "key": "orgId",
+            "label": "组织 ID",
+            "kind": "text",
+            "required": true,
+            "placeholder": "如 66a0326c1d2a2a350e263a7d",
+            "helpUrl": "https://devops.aliyun.com/organization",
+            "helpText": "云效工作台地址 https://devops.aliyun.com/organization/<orgId> 中的那段 ID"
+          },
+          {
+            "key": "token",
+            "label": "个人访问令牌（PAT）",
+            "kind": "password",
+            "required": true,
+            "helpUrl": "https://account-devops.aliyun.com/settings/personalAccessToken",
+            "helpText": "需要：组织（用户只读）、项目（项目/工作项只读）、代码管理（代码组/仓库/分支只读、合并请求读写）"
+          },
+          {
+            "key": "baseUrl",
+            "label": "API 域名",
+            "kind": "url",
+            "placeholder": "https://openapi-rdc.aliyuncs.com（Region 站填实例域名）"
+          }
+        ]
+      },
+      "oauth": {
+        "mode": "dcr-pkce",
+        "refresh": true
+      }
+    },
+    "defaultBaseUrl": "https://openapi-rdc.aliyuncs.com",
+    "defaults": {
+      "branch": "{type}_{id}",
+      "paste": "#{id} {type} {title}\n{description}",
+      "ai": "#{id} {type} {title}\n{description}"
+    }
+  },
+  {
+    "id": "github",
+    "label": "GitHub",
+    "contract": 1,
+    "capabilities": {
+      "workItems": {
+        "scope": "repo",
+        "comments": true,
+        "filters": [
+          {
+            "key": "keyword",
+            "kind": "text",
+            "label": "关键词"
+          },
+          {
+            "key": "state",
+            "kind": "multi",
+            "label": "状态",
+            "options": [
+              {
+                "value": "open",
+                "label": "open"
+              },
+              {
+                "value": "closed",
+                "label": "closed"
+              },
+              {
+                "value": "all",
+                "label": "all"
+              }
+            ]
+          },
+          {
+            "key": "labels",
+            "kind": "tags",
+            "label": "Labels"
+          },
+          {
+            "key": "assignee",
+            "kind": "user",
+            "label": "Assignee"
+          }
+        ]
+      },
+      "code": {
+        "namespaces": true,
+        "repos": true,
+        "branches": true,
+        "mergeRequests": false,
+        "views": {
+          "forks": true,
+          "starred": true,
+          "search": true
+        }
+      },
+      "auth": [
+        "pat",
+        "oauth",
+        "gh"
+      ],
+      "clone": [
+        "ssh",
+        "https"
+      ]
+    },
+    "auth": {
+      "pat": {
+        "fields": [
+          {
+            "key": "token",
+            "label": "Personal Access Token",
+            "kind": "password",
+            "required": true,
+            "helpUrl": "https://github.com/settings/tokens",
+            "helpText": "classic: repo + read:user；fine-grained: Contents / Branches / Issues 只读"
+          },
+          {
+            "key": "baseUrl",
+            "label": "API 地址",
+            "kind": "url",
+            "placeholder": "https://api.github.com（GHES 填 https://ghe.example.com）"
+          }
+        ]
+      },
+      "gh": {
+        "label": "GitHub CLI (gh)",
+        "helpUrl": "https://cli.github.com/"
+      },
+      "oauth": {
+        "mode": "device-code",
+        "scope": "read:user read:org repo",
+        "refresh": false,
+        "defaultClientId": "Ov23livau47c6u0EG4PX",
+        "clientFields": [
+          {
+            "key": "clientId",
+            "label": "Shared App Client ID",
+            "kind": "text",
+            "required": true
+          }
+        ]
+      }
+    },
+    "defaultBaseUrl": "https://api.github.com",
+    "defaults": {
+      "branch": "{type}_{id}",
+      "paste": "#{id} {type} {title}\n{description}",
+      "ai": "#{id} {type} {title}\n{description}"
+    }
+  },
+  {
+    "id": "gitee",
+    "label": "Gitee",
+    "contract": 1,
+    "capabilities": {
+      "workItems": {
+        "scope": "repo",
+        "comments": true,
+        "filters": [
+          {
+            "key": "keyword",
+            "kind": "text",
+            "label": "关键词"
+          },
+          {
+            "key": "state",
+            "kind": "multi",
+            "label": "状态",
+            "options": [
+              {
+                "value": "open",
+                "label": "open"
+              },
+              {
+                "value": "closed",
+                "label": "closed"
+              },
+              {
+                "value": "all",
+                "label": "all"
+              }
+            ]
+          },
+          {
+            "key": "labels",
+            "kind": "tags",
+            "label": "Labels"
+          },
+          {
+            "key": "assignee",
+            "kind": "user",
+            "label": "Assignee"
+          }
+        ]
+      },
+      "code": {
+        "namespaces": true,
+        "repos": true,
+        "branches": true,
+        "mergeRequests": false,
+        "views": {
+          "forks": true,
+          "starred": true,
+          "search": true
+        }
+      },
+      "auth": [
+        "pat"
+      ],
+      "clone": [
+        "ssh",
+        "https"
+      ]
+    },
+    "auth": {
+      "pat": {
+        "fields": [
+          {
+            "key": "token",
+            "label": "私人令牌",
+            "kind": "password",
+            "required": true,
+            "helpUrl": "https://gitee.com/profile/personal_access_tokens",
+            "helpText": "勾选 projects、issues（后续要建 PR 再加 pull_requests）"
+          }
+        ]
+      }
+    },
+    "defaultBaseUrl": "https://gitee.com/api/v5",
+    "defaults": {
+      "branch": "{type}_{id}",
+      "paste": "#{id} {type} {title}\n{description}",
+      "ai": "#{id} {type} {title}\n{description}"
+    }
+  },
+  {
+    "id": "gitlab",
+    "label": "GitLab",
+    "contract": 1,
+    "capabilities": {
+      "workItems": {
+        "scope": "repo",
+        "comments": true,
+        "filters": [
+          {
+            "key": "keyword",
+            "kind": "text",
+            "label": "关键词"
+          },
+          {
+            "key": "state",
+            "kind": "multi",
+            "label": "状态",
+            "options": [
+              {
+                "value": "opened",
+                "label": "opened"
+              },
+              {
+                "value": "closed",
+                "label": "closed"
+              },
+              {
+                "value": "all",
+                "label": "all"
+              }
+            ]
+          },
+          {
+            "key": "labels",
+            "kind": "tags",
+            "label": "Labels"
+          },
+          {
+            "key": "assignee",
+            "kind": "user",
+            "label": "Assignee"
+          }
+        ]
+      },
+      "code": {
+        "namespaces": true,
+        "repos": true,
+        "branches": true,
+        "mergeRequests": false,
+        "views": {
+          "forks": true,
+          "starred": true,
+          "search": true
+        }
+      },
+      "auth": [
+        "pat",
+        "oauth"
+      ],
+      "clone": [
+        "ssh",
+        "https"
+      ]
+    },
+    "auth": {
+      "pat": {
+        "fields": [
+          {
+            "key": "token",
+            "label": "Personal Access Token",
+            "kind": "password",
+            "required": true,
+            "helpUrl": "https://gitlab.com/-/user_settings/personal_access_tokens",
+            "helpText": "scope: read_api"
+          },
+          {
+            "key": "baseUrl",
+            "label": "实例地址",
+            "kind": "url",
+            "placeholder": "https://gitlab.com（自建填 https://gitlab.example.com）"
+          }
+        ]
+      },
+      "oauth": {
+        "mode": "device-code",
+        "scope": "read_api read_user",
+        "refresh": true,
+        "defaultClientId": "aa54a41e851666240c3e232394783ebb5bb708502e7288e634776e7ac22f578a",
+        "clientFields": [
+          {
+            "key": "clientId",
+            "label": "Shared App Client ID",
+            "kind": "text",
+            "required": true
+          }
+        ]
+      }
+    },
+    "defaultBaseUrl": "https://gitlab.com",
+    "defaults": {
+      "branch": "{type}_{id}",
+      "paste": "#{id} {type} {title}\n{description}",
+      "ai": "#{id} {type} {title}\n{description}"
+    }
+  }
+]

@@ -212,6 +212,15 @@ const reports: Array<{ id: string; name: string; build: ReportFactory }> = [
       notes: ["Plan level: Pro"],
     }),
   },
+  {
+    // Plan-quota provider registered by aiti-ark-usage over the host's
+    // usage-adapter channel (Volcano Ark Coding/Agent plan windows). No AK/SK is
+    // configured in the demo — exactly the auth-unavailable state a fresh
+    // install shows, so the provider-usage overview carries the new row.
+    id: "ark-plan",
+    name: "Volcano Ark Plan",
+    build: () => ({ providerId: "ark-plan", providerName: "Volcano Ark Plan", capturedAt: 0, buckets: [], metrics: [] }),
+  },
 ];
 
 /** Same sort key as the real aggregate(): provider display name. */
@@ -220,7 +229,7 @@ function overview(now: number): { capturedAt: number; providers: OverviewEntry[]
     .map(({ id, name, build }) => ({ id, name, report: build(now) }))
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(({ id, name, report }): OverviewEntry => {
-      if (id === "github-copilot") {
+      if (id === "github-copilot" || id === "ark-plan") {
         return { providerId: id, providerName: name, kind: "usage", status: "auth-unavailable", message: "Connect this provider before querying usage." };
       }
       if (id === "siliconflow") {
@@ -246,7 +255,7 @@ export async function providerUsageRoute(request: MockRequest): Promise<Response
     const providerId = typeof body?.providerId === "string" ? body.providerId : "";
     const found = reports.find((report) => report.id === providerId);
     if (!found) return json({ providerId, status: "unsupported", message: "Unsupported provider" });
-    if (providerId === "github-copilot") return json({ providerId, status: "auth-unavailable", message: "Connect this provider before querying usage." });
+    if (providerId === "github-copilot" || providerId === "ark-plan") return json({ providerId, status: "auth-unavailable", message: "Connect this provider before querying usage." });
     if (providerId === "siliconflow") return json({ providerId, status: "query-failed", message: "The provider usage endpoint returned HTTP 503." });
     const now = Date.now();
     return json({ providerId, status: "ready", report: { ...found.build(now), providerId, providerName: found.name } });
