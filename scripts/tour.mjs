@@ -273,6 +273,10 @@ try {
     await openAndWait("toolbar", "aiti-secret-vault:aiti-secret-vault-open", "demo-openai-key");
     await openAndWait("toolbar", "aiti-codehub:open-workitems", "#1041");
     await openAndWait("toolbar", "aiti-proc-tree:aiti-proc-tree-open", "pi-web server");
+    // 0.19.1 train: the model gateway (lazy client, mocked admin API) and the
+    // host upgrade panel (app-update + preflight over the static demo).
+    await openAndWait("toolbar", "aiti-model-gateway:gw-toolbar", "Base URL for external agents");
+    await openAndWait("toolbar", "aiti-updater:aiti-updater-open", "Check again");
   });
 } finally {
   await browser.close();

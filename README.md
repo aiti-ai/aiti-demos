@@ -19,10 +19,10 @@ This project is part of the **aiti** ecosystem — a personal AI development wor
 What you can click in the demo:
 
 - **Sessions** — 15 tutorial conversations (English / 简体中文) covering the interface, files and `@` mentions, models, branching, queues, worktrees, multi-agent backends, secrets and page debugging.
-- **Extensions** — the real full tier: 74 extensions in the catalog, 61 real client bundles loaded by the real extension host (app center, docks, settings takeovers, toolbars).
+- **Extensions** — the real full tier: 76 extensions in the catalog, 63 real client bundles loaded by the real extension host (app center, docks, settings takeovers, toolbars).
 - **Files** — a real file tree with Monaco editing, `⇋ HEAD` diffs, Markdown preview and Git status.
 - **Settings** — the model wizard, model health check, MCP, providers, quotas, extension manager.
-- **Extras** — service ports, share targets, new-model discovery, system status, the child-process tree (a fictional ecosystem process list), the container stack (Docker/Podman panel over canned images/volumes/networks), the encrypted secret vault (two example aliases; values are obviously fake), the research hub (work items / repositories over one connected example GitHub account, the other platforms shown unconfigured), live analytics, provider usage (the stats-row quota chip and the session-info "remaining quota" panel replay canned per-provider reports, including the Volcano Ark plan row; "Models, quotas and secrets" doubles as the backend-quota demo).
+- **Extras** — service ports, share targets, new-model discovery, system status, the child-process tree (a fictional ecosystem process list), the container stack (Docker/Podman panel over canned images/volumes/networks), the encrypted secret vault (two example aliases; values are obviously fake), the model gateway (tokens / aliases / usage over an in-memory gateway state), the host upgrade panel (version compare + prefetch preflight), the research hub (work items / repositories over one connected example GitHub account, the other platforms shown unconfigured), live analytics, provider usage (the stats-row quota chip and the session-info "remaining quota" panel replay canned per-provider reports, including the Volcano Ark plan row; "Models, quotas and secrets" doubles as the backend-quota demo).
 - **Way out** — a floating `aiti.pw` pill (bottom right, dismissible) plus a permanent `aiti.pw` entry in the top bar, both from a demo-only extension in this repo (`extensions/demo-banner/`).
 
 ## What is real and what is mocked
@@ -31,7 +31,7 @@ What you can click in the demo:
 |---|---|
 | Workbench UI (`app/`, `components/`, `hooks/`, `lib/`) | **Real** — synced from the aiti-ai source tree |
 | Extension host, slots, client loader, services | **Real** |
-| Extension client bundles (60 from aiti-ai + 1 local) | **Real** — copied verbatim from each package's `dist/` |
+| Extension client bundles (62 from aiti-ai + 1 local) | **Real** — copied verbatim from each package's `dist/` |
 | `extensions/demo-banner/` (this repo) | **Real extension, demo-only** — a floating aiti.pw entry, loaded by the same host |
 | `/api/*` responses | **Mocked** — recorded from a real instance, sanitized, then replayed in the browser |
 | Agent turns, model calls, terminals, bridges | **Not executed** — canned scripts or recorded frames |
