@@ -211,6 +211,49 @@ function publish(root) {
   rmSync(retiredRoot, { recursive: true, force: true });
 }
 
+/**
+ * Extension icons mostly live in the shared line-icon library
+ * (`extensions/_shared/icons`): `icon: "icons/<name>.svg"` appears in index.ts,
+ * ui slot declarations and the built client bundles. The real deploy pipeline
+ * materializes them into each deployed extension tree
+ * (`extensions/_shared/sync-ext-icons.mjs`); a source checkout has no `icons/`
+ * dir, so a tier copied straight from it served blank toolbar/dock glyphs (404).
+ * Reuse the upstream helper so the resolution rules stay in one place.
+ */
+async function loadIconSync() {
+  const entry = join(sourceRoot, "extensions", "_shared", "sync-ext-icons.mjs");
+  if (!existsSync(entry)) {
+    console.warn("[ext] shared icon helper missing — icons referenced from _shared/icons will 404");
+    return null;
+  }
+  try {
+    const mod = await jiti.import(pathToFileURL(entry).href);
+    return typeof mod.syncExtIcons === "function" ? mod.syncExtIcons : null;
+  } catch (error) {
+    console.warn(`[ext] shared icon helper failed to load (${String(error).slice(0, 120)})`);
+    return null;
+  }
+}
+
+/** Copy the icons an extension references (own dir first, shared library fallback). */
+function syncIconsFor(iconSync, extId, sourceDir, assetDir) {
+  if (!iconSync) return [];
+  try {
+    const result = iconSync({
+      root: sourceDir,
+      extId,
+      targets: [assetDir],
+      sharedIconDir: join(sourceRoot, "extensions", "_shared", "icons"),
+      create: true,
+      log: (message) => console.warn(`[ext] ${message}`),
+    });
+    return result?.missing ?? [];
+  } catch (error) {
+    console.warn(`[ext] ${extId}: icon sync failed (${String(error).slice(0, 120)})`);
+    return [];
+  }
+}
+
 
 /**
  * Local extensions live in this repo (`extensions/<id>/`). They are demo-only:
@@ -384,6 +427,7 @@ async function buildEagerBundle(manifest) {
 }
 
 if (fullMode) {
+  const iconSync = await loadIconSync();
   const capturedManifestPath = join(demoDir, "mock", "model", "catalog", "extensionManifest.json");
   if (!existsSync(capturedManifestPath)) {
     console.error("[ext] missing mock/model/catalog/extensionManifest.json (run compile first)");
@@ -457,6 +501,7 @@ if (fullMode) {
       }
       if (existsSync(join(sourceDir, "icons"))) cpSync(join(sourceDir, "icons"), join(assetDir, "icons"), { recursive: true });
       if (existsSync(join(sourceDir, "icon.svg"))) cpSync(join(sourceDir, "icon.svg"), join(assetDir, "icon.svg"));
+      syncIconsFor(iconSync, ext.id, sourceDir, assetDir);
       // Asset routing mirrors the host: a URL "/assets/<rel>" maps to the
       // extension directory itself (registry.assetPath strips the prefix), so
       // serve <extDir>/<rel> at BOTH root and /assets/ — that covers aiti-editor
@@ -578,6 +623,7 @@ const EXT_IDS = [
 // Curated mode publishes atomically too (see publish()).
 rmSync(stagingRoot, { recursive: true, force: true });
 mkdirSync(stagingRoot, { recursive: true });
+const curatedIconSync = await loadIconSync();
 
 function walk(dir, out = []) {
   if (!existsSync(dir)) return out;
@@ -633,6 +679,7 @@ for (const id of EXT_IDS) {
   cpSync(join(dir, "dist"), join(assetDir, "dist"), { recursive: true });
   if (existsSync(join(dir, "icons"))) cpSync(join(dir, "icons"), join(assetDir, "icons"), { recursive: true });
   if (existsSync(join(dir, "icon.svg"))) cpSync(join(dir, "icon.svg"), join(assetDir, "icon.svg"));
+  syncIconsFor(curatedIconSync, ext.id, dir, assetDir);
   for (const name of ["LICENSE", "README.md"]) {
     if (existsSync(join(dir, name))) cpSync(join(dir, name), join(assetDir, name));
   }
