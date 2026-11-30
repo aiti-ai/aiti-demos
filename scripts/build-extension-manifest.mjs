@@ -592,6 +592,33 @@ if (fullMode) {
     return { ...ext, ui, icon, clientUrl: exists && !skipClients.has(ext.id) ? ext.clientUrl : null };
   }).filter((ext) => !skipIds.has(ext.id));
   const available = new Set(extensions.filter((e) => e.clientUrl).map((e) => e.id));
+  /* A slot declarer whose client bundle is missing turns into the host's
+   * "extension has no browser client" error pill (clientlessSlotDeclarers()) for
+   * the whole page session — every slot it declares silently falls back. That is
+   * never intended in a published tier, and it only happens when a checkout lost
+   * a built `dist/` (the tier copies bundles from the source tree). Fail the
+   * build instead of shipping the error; rows whose extension directory does not
+   * exist at all stay catalog-only (this repo's catalog can be ahead of the
+   * aiti-ai ref being built).
+   * The npm tier has no checkout to build from, so it keeps the warning path —
+   * its bundles come from published tarballs. */
+  if (DIST_SOURCE !== "npm") {
+    const SLOT_META_KEYS = new Set(["i18n", "provides", "clientDependsOn", "clientImmediately"]);
+    const declaringSlots = (ui) => Object.entries(ui || {})
+      .filter(([key, value]) => !SLOT_META_KEYS.has(key) && Array.isArray(value) && value.length > 0)
+      .map(([key]) => key);
+    const broken = extensions
+      .filter((ext) => !ext.clientUrl && existsSync(join(sourceRoot, "extensions", ext.id)))
+      .map((ext) => ({ id: ext.id, slots: declaringSlots(ext.ui) }))
+      .filter((row) => row.slots.length > 0);
+    if (broken.length) {
+      console.error("[ext] ✗ this tier would show the host's \"no browser client\" error:");
+      for (const row of broken) console.error(`[ext]   ${row.id} — declares ${row.slots.join("/")} but has no client bundle`);
+      console.error("[ext] build the client(s) in the aiti-ai checkout first, e.g.:");
+      console.error(`[ext]   cd ${sourceRoot}/extensions/<id> && npm run build:client   # zero-build extensions: copy client/src/<bundle> into dist/`);
+      process.exit(1);
+    }
+  }
   // [first-load chunk governance] The office viewer extensions are lazy upstream
   // now (aiti-ai flipped them to ui.clientImmediately:false + prefetchOnIdle after
   // this recording was made). Mirror that in the recorded graph until the next
