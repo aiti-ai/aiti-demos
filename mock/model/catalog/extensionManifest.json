@@ -3,7 +3,7 @@
     {
       "id": "aiti-acp-agent",
       "name": "ACP Agents (通用 ACP 驱动)",
-      "version": "0.3.17",
+      "version": "0.3.18",
       "clientUrl": "/api/extensions/aiti-acp-agent/assets/dist/acp-manager.mjs?v=22849844cf8f",
       "ui": {
         "clientImmediately": true,
@@ -158,7 +158,7 @@
     {
       "id": "aiti-agent-badge",
       "name": "Agent Badge",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "clientUrl": "/api/extensions/aiti-agent-badge/assets/dist/aiti-agent-badge.mjs?v=ebade4ed7e3d",
       "ui": {
         "i18n": {
@@ -352,7 +352,7 @@
     {
       "id": "aiti-agent-manager",
       "name": "Agent 管理界面",
-      "version": "0.2.15",
+      "version": "0.2.16",
       "clientUrl": "/api/extensions/aiti-agent-manager/assets/dist/agent-manager-client.mjs?v=921fae03b2b8",
       "ui": {
         "clientImmediately": false,
@@ -606,7 +606,7 @@
     {
       "id": "aiti-ai-input",
       "name": "AI input",
-      "version": "0.4.20",
+      "version": "0.4.21",
       "clientUrl": "/api/extensions/aiti-ai-input/assets/dist/aiti-ai-input-client.mjs?v=77d4349f9875",
       "ui": {
         "toolbar": [
@@ -1042,7 +1042,7 @@
     {
       "id": "aiti-ai-schedule",
       "name": "AI 自调度（计划管理）",
-      "version": "0.4.16",
+      "version": "0.4.17",
       "clientUrl": "/api/extensions/aiti-ai-schedule/assets/dist/aiti-ai-schedule.mjs?v=4d779f472ee6",
       "ui": {
         "clientImmediately": false,
@@ -1492,7 +1492,7 @@
     {
       "id": "aiti-ai-speek",
       "name": "跟读模式（AI 输出朗读）",
-      "version": "0.2.8",
+      "version": "0.2.9",
       "clientUrl": "/api/extensions/aiti-ai-speek/assets/dist/aiti-ai-speek-client.mjs?v=616c48b72002",
       "ui": {
         "toolbar": [
@@ -2049,7 +2049,7 @@
     {
       "id": "aiti-ai-usage",
       "name": "AI Usage",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-ai-usage/assets/dist/aiti-ai-usage.mjs?v=6578d082340c",
       "ui": {
         "clientImmediately": false,
@@ -2411,7 +2411,7 @@
     {
       "id": "aiti-app-center",
       "name": "应用中心",
-      "version": "0.2.18",
+      "version": "0.2.19",
       "clientUrl": "/api/extensions/aiti-app-center/assets/dist/aiti-app-center-client.mjs?v=1a01108b993c",
       "ui": {
         "clientImmediately": false,
@@ -2604,7 +2604,7 @@
     {
       "id": "aiti-attach-agent",
       "name": "Session Attach (socket 附着后端)",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -2636,7 +2636,7 @@
     {
       "id": "aiti-backup",
       "name": "数据备份（快照）",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -2687,7 +2687,7 @@
     {
       "id": "aiti-channels",
       "name": "IM 渠道（cc-connect 大前端）",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-channels/assets/dist/aiti-channels-client.mjs?v=eb0ef06c5640",
       "ui": {
         "clientImmediately": false,
@@ -3807,7 +3807,7 @@
     {
       "id": "aiti-claude-code-agent",
       "name": "Claude Code (resume)",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -3868,7 +3868,7 @@
     {
       "id": "aiti-cmd",
       "name": "aiti 命令管理器（真 TTY 终端 + 常用命令）",
-      "version": "0.3.7",
+      "version": "0.3.8",
       "clientUrl": "/api/extensions/aiti-cmd/assets/dist/aiti-cmd-client.mjs?v=c30403ddbdca",
       "ui": {
         "clientImmediately": true,
@@ -4862,7 +4862,7 @@
     {
       "id": "aiti-codebuddy-agent",
       "name": "CodeBuddy Code (腾讯)",
-      "version": "0.1.13",
+      "version": "0.1.14",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5022,7 +5022,7 @@
     {
       "id": "aiti-codex-agent",
       "name": "Codex CLI",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5083,7 +5083,7 @@
     {
       "id": "aiti-configs",
       "name": "配置版本化 + 崩溃自检（安全网）",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-configs/assets/dist/aiti-configs-client.mjs?v=e235509a34d3",
       "ui": {
         "clientImmediately": false,
@@ -5282,7 +5282,7 @@
     {
       "id": "aiti-cpu-meter",
       "name": "主线程流畅度检测器（读秒 + 0-100 分 + 可注入任意站点）",
-      "version": "0.2.14",
+      "version": "0.2.15",
       "clientUrl": "/api/extensions/aiti-cpu-meter/assets/dist/aiti-cpu-meter-client.mjs?v=8b389c20965c",
       "ui": {
         "i18n": {
@@ -5370,7 +5370,7 @@
     {
       "id": "aiti-ctx-meter",
       "name": "上下文比例条（context %）",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-ctx-meter/assets/dist/aiti-ctx-meter-client.mjs?v=234fef3e3114",
       "ui": {
         "i18n": {
@@ -5395,7 +5395,7 @@
     {
       "id": "aiti-cursor-agent",
       "name": "Cursor Agent",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5456,7 +5456,7 @@
     {
       "id": "aiti-custom-agent",
       "name": "自定义 Agent",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-custom-agent/assets/dist/custom-agent-client.mjs?v=1d7f11ea2d8a",
       "ui": {
         "i18n": {
@@ -5687,7 +5687,7 @@
     {
       "id": "aiti-debug-inject",
       "name": "AITI 远程调试注入（可配置目标 pi-web）",
-      "version": "0.3.14",
+      "version": "0.3.15",
       "clientUrl": "/api/extensions/aiti-debug-inject/assets/dist/aiti-debug-inject-client.mjs?v=42862a200407",
       "ui": {
         "i18n": {
@@ -5804,6 +5804,22 @@
       "icon": "icon.svg",
       "description": "pi-web extension — in-page AI debugging workbench: launcher + client injection, CDP-like commands, and a bridge that hands page capabilities to any AI agent as MCP tools",
       "features": [
+        {
+          "id": "bridge.extras",
+          "type": "boolean",
+          "label": "桥工具 · 扩展贡献面",
+          "description": "关闭后扩展贡献的桥 MCP 工具（如 aiti_video_transcribe）从 tools/list 消失；桥本体页面调试工具不受影响",
+          "enabled": true
+        },
+        {
+          "id": "hostToolsAllow",
+          "type": "string",
+          "label": "桥工具 · hostToolsAllow（桥级统一）",
+          "description": "G1 白名单桥级统一配置：空 = 缺省只读子集（含各消费方自带只读标签的工具）；* = 全量；逗号分隔名单 = 精确集合。omp/attach 未设自身 feature 时回退读这里——一处配置全消费方生效",
+          "placeholder": "aiti_video_transcribe 或 * 或 a, b",
+          "enabled": true,
+          "value": ""
+        },
         {
           "id": "pairFed.enabled",
           "type": "boolean",
@@ -5945,7 +5961,7 @@
     {
       "id": "aiti-doc-center",
       "name": "文档中心",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-doc-center/assets/dist/aiti-doc-center-client.mjs?v=b8396d63e710",
       "ui": {
         "clientImmediately": false,
@@ -6239,7 +6255,7 @@
     {
       "id": "aiti-draft-keeper",
       "name": "Draft Keeper",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "clientUrl": "/api/extensions/aiti-draft-keeper/assets/dist/aiti-draft-keeper-client.mjs?v=03ad013935fa",
       "ui": null,
       "source": "user",
@@ -6270,7 +6286,7 @@
     {
       "id": "aiti-editor",
       "name": "aiti-editor",
-      "version": "1.0.20",
+      "version": "1.0.21",
       "clientUrl": "/api/extensions/aiti-editor/assets/dist/aiti-editor-client.mjs?v=c6332b37bb35",
       "ui": {
         "clientImmediately": false,
@@ -6285,7 +6301,8 @@
         "dialogs": [
           {
             "id": "file",
-            "label": "i18n:it.file.label"
+            "label": "i18n:it.file.label",
+            "dynamic": true
           },
           {
             "id": "image-preview",
@@ -6296,13 +6313,15 @@
           {
             "id": "file",
             "label": "i18n:ed.file.label",
-            "icon": "file"
+            "icon": "file",
+            "dynamic": true
           }
         ],
         "rightFileDock": [
           {
             "id": "file",
-            "label": "i18n:ed.file.label"
+            "label": "i18n:ed.file.label",
+            "dynamic": true
           },
           {
             "id": "image-preview",
@@ -7326,7 +7345,7 @@
     {
       "id": "aiti-event-bus",
       "name": "页面事件总线",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "clientUrl": "/api/extensions/aiti-event-bus/assets/dist/aiti-event-bus-client.mjs?v=dbb0bede9788",
       "ui": {
         "i18n": {
@@ -7346,7 +7365,7 @@
     {
       "id": "aiti-extman",
       "name": "aiti 扩展管理器",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-extman/assets/dist/aiti-extman-client.mjs?v=86ee81a5a0c4",
       "ui": {
         "clientImmediately": false,
@@ -7505,6 +7524,12 @@
             "ext.updateAll": "Update ({count})",
             "ext.updateAllHint": "Install every available update (npm / git sources)",
             "ext.updateAllConfirm": "Install all {count} available updates? Each extension is replaced in place; the list reloads once at the end.",
+            "ext.updateAllNow": "Update all",
+            "ext.updatesSection": "Updates ({count})",
+            "ext.updatesHint": "Show only extensions with available updates",
+            "ext.updatesOnly": "Updatable ({count})",
+            "ext.updatesNone": "No extensions have pending updates.",
+            "ext.showAllExts": "Show all",
             "ext.updatingAll": "Updating all extensions…",
             "ext.msgUpdatedAll": "{count} extension(s) updated.",
             "ext.msgUpdatedSome": "{ok} updated, {failed} failed — see details per extension.",
@@ -7727,6 +7752,12 @@
             "ext.updateAll": "更新（{count}）",
             "ext.updateAllHint": "安装全部可用更新（npm / git 来源）",
             "ext.updateAllConfirm": "安装全部 {count} 项可用更新？每个扩展将被原地替换，结束后统一重载一次。",
+            "ext.updateAllNow": "全部更新",
+            "ext.updatesSection": "可更新（{count}）",
+            "ext.updatesHint": "只看有可用更新的扩展",
+            "ext.updatesOnly": "可更新（{count}）",
+            "ext.updatesNone": "没有待更新的扩展。",
+            "ext.showAllExts": "显示全部",
             "ext.updatingAll": "正在更新全部扩展…",
             "ext.msgUpdatedAll": "已更新 {count} 个扩展。",
             "ext.msgUpdatedSome": "更新成功 {ok} 个，失败 {failed} 个——详见各扩展详情。",
@@ -7933,7 +7964,7 @@
     {
       "id": "aiti-float",
       "name": "弹窗浮动增强",
-      "version": "0.5.16",
+      "version": "0.5.17",
       "clientUrl": "/api/extensions/aiti-float/assets/dist/aiti-float-client.mjs?v=13a4da7f2946",
       "ui": {
         "i18n": {
@@ -7953,7 +7984,7 @@
     {
       "id": "aiti-folder",
       "name": "aiti-folder",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-folder/assets/dist/aiti-folder-client.mjs?v=2895d43aa2a4",
       "ui": {
         "fileViewer": [
@@ -8257,7 +8288,7 @@
     {
       "id": "aiti-git-ops",
       "name": "Git Ops（共享 Git 操作引擎）",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -8274,7 +8305,7 @@
     {
       "id": "aiti-git-review",
       "name": "Git 代码审核",
-      "version": "0.2.15",
+      "version": "0.2.16",
       "clientUrl": "/api/extensions/aiti-git-review/assets/dist/aiti-git-review-client.mjs?v=31c50dabf1a2",
       "ui": {
         "clientImmediately": false,
@@ -8402,7 +8433,7 @@
     {
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
-      "version": "0.2.20",
+      "version": "0.2.21",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
         "toolbar": [
@@ -8997,7 +9028,7 @@
     {
       "id": "aiti-helper",
       "name": "AI Helper（扩展的一句话 AI 能力）",
-      "version": "0.5.18",
+      "version": "0.5.19",
       "clientUrl": "/api/extensions/aiti-helper/assets/dist/aiti-helper-client.mjs?v=09ca23bbda64",
       "ui": {
         "clientImmediately": true,
@@ -9027,6 +9058,7 @@
             "dlg.newSkill": "新增 Skill",
             "dlg.newSkill.title": "新增 Skill（存 data 目录）",
             "dlg.close.title": "关闭（历史已保存，可随时从 🕘 历史找回）",
+            "dlg.dockRight.title": "停靠到右侧面板（不再遮挡当前页面）",
             "dlg.back": "← 返回",
             "dlg.aiTools": "AI 工具",
             "dlg.count.title": "{n} 个 skill（点击分组标题展开/收起）",
@@ -9153,6 +9185,7 @@
             "dlg.newSkill": "New Skill",
             "dlg.newSkill.title": "New Skill (stored in data dir)",
             "dlg.close.title": "Close (history is saved; find it anytime under 🕘 History)",
+            "dlg.dockRight.title": "Dock to the right panel (stops covering the page)",
             "dlg.back": "← Back",
             "dlg.aiTools": "AI tools",
             "dlg.count.title": "{n} skills (click the group header to expand/collapse)",
@@ -9272,7 +9305,7 @@
     {
       "id": "aiti-mail",
       "name": "邮件发送",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "clientUrl": "/api/extensions/aiti-mail/assets/dist/aiti-mail-client.mjs?v=606b227fff02",
       "ui": {
         "clientImmediately": false,
@@ -9399,7 +9432,7 @@
     {
       "id": "aiti-model-check",
       "name": "模型可用性管理（探测 / 429 限流识别）",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-model-check/assets/dist/aiti-model-check-client.mjs?v=26f69f442501",
       "ui": {
         "clientImmediately": true,
@@ -10078,7 +10111,7 @@
     {
       "id": "aiti-model-recent",
       "name": "Model Recent",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-model-recent/assets/dist/aiti-model-recent.mjs?v=a9117c0ec923",
       "ui": {
         "i18n": {
@@ -10103,7 +10136,7 @@
     {
       "id": "aiti-model-wizard",
       "name": "模型添加向导（目录搜索 / 反向匹配 / 自动探测）",
-      "version": "0.1.21",
+      "version": "0.1.22",
       "clientUrl": "/api/extensions/aiti-model-wizard/assets/dist/aiti-model-wizard-client.mjs?v=ec0d5c801b52",
       "ui": {
         "toolbar": [
@@ -10124,6 +10157,7 @@
             "it.multikey-status.label": "聚合 / 多key运行状态",
             "it.settings.label": "模型向导",
             "it.shell.title": "模型管理",
+            "it.param.title": "模型参数",
             "it.multikey-status.label.2": "聚合 / 多key运行状态",
             "ext.displayName": "模型添加向导",
             "mw.open.label": "模型",
@@ -10162,7 +10196,7 @@
             "mw.st.satNear": "即将终态报错",
             "mw.st.intervalAuto": "间隔auto",
             "mw.st.intervalS": "间隔{s}s",
-            "mw.st.pinnedTitle": "当前有会话粘住此槽位",
+            "mw.st.pinnedTitle": "粘性 TTL 窗口内使用过此槽位的不同会话数（跨进程近似）",
             "mw.st.pinned": "粘×{n}",
             "mw.st.normal": "正常",
             "mw.st.429cool": "429 冷却",
@@ -10177,10 +10211,14 @@
             "mw.st.coolCapped": "超出内部封顶已截断，实际按 cap 雪藏后重试（上游配额可能尚未恢复）",
             "mw.st.coolNoRetryAfter": "上游未给出 retry-after，按默认冷却：{s}s 后重试",
             "mw.st.coolError": "上游连续错误，按错误冷却冻结",
-            "mw.st.tokTitle": "token 流量（进程内累计）：↑ 输入 · ↓ 输出",
+            "mw.st.tokTitle": "token 流量（跨进程、当前日志周期）：↑ 输入 · ↓ 输出",
             "mw.st.tokCache": "↻ 缓存读+写",
-            "mw.st.cumulative": "进程内累计（重启清零）",
-            "mw.st.legend": "▶=最近在用槽位 · 粘×N=当前粘住该槽位的会话数 · 🧊429 冷却带「约 X 后」= 上游 retry-after 的相对剩余（鼠标悬停看最早恢复日期时间；⚠=超出内部封顶已截断，实际按 cap 提前重试）· ⛔=近期全部 429 或全池持续限流 · ◌=观测过时（无新数据）· ・联=同 key 其他代理联动（按最新观测）· ↑↓↻=token 流量（输入/输出/缓存读+写，成功响应解析，无 usage 的上游不计）· 统计为引擎进程内累计，不落盘",
+            "mw.st.cumulative": "跨进程累计（当前日志周期）",
+            "mw.st.shared": "跨进程",
+            "mw.st.sharedTip": "冷却/降权/用量来自共享 usage log（pi CLI + pi-web 各进程）；粘性指针与 rpm 仍按进程",
+            "mw.st.sharedCool": "跨进程共享冷却",
+            "mw.st.sharedDegraded": "共享降级",
+            "mw.st.legend": "▶=最近在用槽位 · 粘×N=粘性 TTL 窗口内使用过该槽位的不同 client 数（跨进程近似） · 🧊429 冷却带「约 X 后」= 上游 retry-after 的相对剩余（鼠标悬停看最早恢复日期时间；⚠=超出内部封顶已截断，实际按 cap 提前重试）· 🧊…⇄=冷却由其他进程观测到（共享） · ⛔=近期全部 429 或全池持续限流 · ◌=观测过时（无新数据）· ・联=同 key 其他代理联动（按最新观测）· ↑↓↻=token 流量（输入/输出/缓存读+写，成功响应解析，无 usage 的上游不计）· 统计为跨进程当前日志周期累计（来源共享 usage log），rpm 仍为单进程限速",
             "mw.st.ago.sec": "{s}s前",
             "mw.st.ago.min": "{m}m前",
             "mw.st.ago.hour": "{h}h前",
@@ -11039,7 +11077,7 @@
             "mw.eb.7": "无法获取模型目录。请检查网络连接和该 provider 的凭据后重试。",
             "mw.eb.8": "已从服务商更新模型列表。",
             "mw.eb.9": "模型列表已是最新。",
-            "mw.eb.10": " 条失配",
+            "mw.eb.10": " 条失效规则",
             "mw.eb.11": "删除匹配不到任何模型的配置条目。没有可用凭证的 provider 的条目会保留，其余也保持不变。",
             "mw.eb.12": "清除所有 provider 的模型筛选。",
             "mw.eb.13": "已启用 ",
@@ -11063,9 +11101,9 @@
             "mw.eb.31": "在模型选择器中显示 ",
             "mw.eb.32": "启用范围读取中…",
             "mw.eb.33": "清理无效条目",
-            "mw.eb.34": "启用全部模型",
+            "mw.eb.34": "全部启用(清空清单)",
             "mw.eb.35": "这个 provider 目前没有可用模型。请先保存修改，并确认 API key 有效（或完成登录）。",
-            "mw.eb.36": "模型启用范围",
+            "mw.eb.36": "AI 可用模型",
             "mw.eb.37": "刷新目录",
             "mw.eb.38": "没有匹配的模型。",
             "mw.eb.39": "自定义 provider 的模型在「模型」编辑区直接增删；此开关控制整组是否出现在选择器。",
@@ -11096,6 +11134,8 @@
             "mw.tx.207": "启用后台扫描与提醒",
             "mw.eb.40": "全部启用",
             "mw.eb.41": "上下文窗口（tokens），留空使用默认值；已加载的会话需重启 Pi Web 才会更新。开关 = 在模型选择器中显示/隐藏。",
+            "mw.eb.43": "全局启用清单——决定 AI 真正能用哪些模型(作用于全部 provider)。",
+            "mw.eb.44": "全局启用清单",
             "mw.s.addNeedKey": "add 需要 key",
             "mw.s.allCredsFail": "全部 {n} 把凭据均未拉到模型列表",
             "mw.s.balanceFail": "余额查询失败：{err}",
@@ -11154,6 +11194,7 @@
             "it.multikey-status.label": "Aggregation / multi-key status",
             "it.settings.label": "Model wizard",
             "it.shell.title": "Model management",
+            "it.param.title": "Model params",
             "it.multikey-status.label.2": "Aggregation / multi-key status",
             "mw.shell.title": "aiti-model-wizard: add AI providers/models",
             "mw.shell.newFound": "aiti-model-wizard: {n} new models found, click to view",
@@ -11225,7 +11266,7 @@
             "mw.st.satNear": "terminal error imminent",
             "mw.st.intervalAuto": "interval auto",
             "mw.st.intervalS": "interval {s}s",
-            "mw.st.pinnedTitle": "A session is currently pinned to this slot",
+            "mw.st.pinnedTitle": "Distinct sessions that used this slot within the sticky TTL (cross-process approximation)",
             "mw.st.pinned": "pin×{n}",
             "mw.st.normal": "OK",
             "mw.st.429cool": "429 cooldown",
@@ -11240,10 +11281,14 @@
             "mw.st.coolCapped": "exceeds internal cap, truncated — actually retries after cap quarantine (upstream quota may not have recovered)",
             "mw.st.coolNoRetryAfter": "no upstream retry-after; default cooldown: retry in {s}s",
             "mw.st.coolError": "upstream consecutive errors; frozen on error cooldown",
-            "mw.st.tokTitle": "token traffic (in-process cumulative): ↑ input · ↓ output",
+            "mw.st.tokTitle": "token traffic (cross-process, current log period): ↑ input · ↓ output",
             "mw.st.tokCache": "↻ cache read+write",
-            "mw.st.cumulative": "in-process cumulative (reset on restart)",
-            "mw.st.legend": "▶=most-recently-used slot · pin×N=current sessions pinned to the slot · 🧊429 cooldown with 「~X」= relative remaining of upstream retry-after (hover for earliest recovery datetime; ⚠=exceeds internal cap and truncated, actually retried early per cap) · ⛔=recent all-429 or sustained pool-wide rate-limit · ◌=stale observation (no new data) · ·linked=linked with other proxies sharing the same key (latest observation) · ↑↓↻=token traffic (input/output/cache read+write, parsed from successful responses; upstreams without usage are not counted) · stats are in-process cumulative, not persisted",
+            "mw.st.cumulative": "cross-process cumulative (current log period)",
+            "mw.st.shared": "cross-proc",
+            "mw.st.sharedTip": "cooldowns/penalties/usage come from the shared usage log (pi CLI + pi-web processes); sticky pointers and rpm remain per-process",
+            "mw.st.sharedCool": "cross-process shared cooldown",
+            "mw.st.sharedDegraded": "sharing degraded",
+            "mw.st.legend": "▶=most-recently-used slot · pin×N=distinct clients that used the slot within the sticky TTL (cross-process approximation) · 🧊429 cooldown with 「~X」= relative remaining of upstream retry-after (hover for earliest recovery datetime; ⚠=exceeds internal cap and truncated, actually retried early per cap) · 🧊…⇄=cooldown observed by another process (shared) · ⛔=recent all-429 or sustained pool-wide rate-limit · ◌=stale observation (no new data) · ·linked=linked with other proxies sharing the same key (latest observation) · ↑↓↻=token traffic (input/output/cache read+write, parsed from successful responses; upstreams without usage are not counted) · stats are cross-process cumulative for the current log period (shared usage log); rpm remains per-process",
             "mw.st.ago.sec": "{s}s ago",
             "mw.st.ago.min": "{m}m ago",
             "mw.st.ago.hour": "{h}h ago",
@@ -12102,7 +12147,7 @@
             "mw.eb.7": "Cannot fetch the model catalog. Check the network connection and this provider's credentials, then retry.",
             "mw.eb.8": "Model list updated from the provider.",
             "mw.eb.9": "Model list is already up to date.",
-            "mw.eb.10": " mismatches",
+            "mw.eb.10": " stale entries",
             "mw.eb.11": "Deletes config entries that match no models. Entries of providers without usable credentials are kept; everything else unchanged.",
             "mw.eb.12": "Clear model filters on all providers.",
             "mw.eb.13": "Enabled ",
@@ -12126,9 +12171,9 @@
             "mw.eb.31": "Show in the model selector: ",
             "mw.eb.32": "Loading enabled scope…",
             "mw.eb.33": "Clean stale entries",
-            "mw.eb.34": "Enable all models",
+            "mw.eb.34": "Enable everything",
             "mw.eb.35": "No available models for this provider yet. Save changes first and confirm the API key is valid (or complete sign-in).",
-            "mw.eb.36": "Model enabled scope",
+            "mw.eb.36": "Enabled for AI",
             "mw.eb.37": "Refresh catalog",
             "mw.eb.38": "No matching models.",
             "mw.eb.39": "Custom-provider models are added/removed directly in the \"Models\" edit area; this toggle controls whether the whole group appears in the selector.",
@@ -12159,6 +12204,8 @@
             "mw.tx.207": "Background scan & reminders",
             "mw.eb.40": "Enable all",
             "mw.eb.41": "Context window override (tokens), empty = default; running sessions need a Pi Web restart to pick it up. Toggle = show/hide in the model selector.",
+            "mw.eb.43": "The global enable list decides which models the AI can actually use, across all providers.",
+            "mw.eb.44": "Global enable list",
             "mw.s.addNeedKey": "add requires key",
             "mw.s.allCredsFail": "None of the {n} credentials pulled a model list",
             "mw.s.balanceFail": "Balance query failed: {err}",
@@ -12319,7 +12366,7 @@
     {
       "id": "aiti-models-import",
       "name": "模型配置导入（从其他 agent）",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-models-import/assets/dist/aiti-models-import.mjs?v=224c27fafdcf",
       "ui": {
         "toolbar": [
@@ -12635,7 +12682,7 @@
     {
       "id": "aiti-msg-anchor",
       "name": "消息锚点横幅",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-msg-anchor/assets/dist/aiti-msg-anchor-client.mjs?v=6d99678aa30f",
       "ui": {
         "clientDependsOn": [
@@ -12729,7 +12776,7 @@
     {
       "id": "aiti-msg-nav",
       "name": "消息滚动导航",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-msg-nav/assets/dist/aiti-msg-nav-client.mjs?v=d41b04eeb972",
       "ui": {
         "clientDependsOn": [],
@@ -12779,7 +12826,7 @@
     {
       "id": "aiti-msg-share",
       "name": "消息分享",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-msg-share/assets/dist/aiti-msg-share-client.mjs?v=6d0285979b9e",
       "ui": {
         "i18n": {
@@ -13099,7 +13146,7 @@
     {
       "id": "aiti-msg-smart",
       "name": "消息智能（段落点击识别）",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-msg-smart/assets/dist/aiti-msg-smart-client.mjs?v=4b5ad5cfa0e4",
       "ui": {
         "clientDependsOn": [],
@@ -13259,7 +13306,7 @@
     {
       "id": "aiti-omp-agent",
       "name": "Oh My Pi (omp 子进程后端)",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -13332,7 +13379,7 @@
     {
       "id": "aiti-onlyoffice",
       "name": "aiti-onlyoffice",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "clientUrl": "/api/extensions/aiti-onlyoffice/assets/dist/aiti-onlyoffice-client.mjs?v=a34e9d6c4a54",
       "ui": {
         "i18n": {
@@ -13394,7 +13441,7 @@
     {
       "id": "aiti-pair",
       "name": "设备互连（临时聊天 / 互传文件）",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "clientUrl": "/api/extensions/aiti-pair/assets/dist/aiti-pair-client.mjs?v=b537929a5d65",
       "ui": {
         "rightFileDock": [
@@ -13448,7 +13495,7 @@
     {
       "id": "aiti-pi-agent",
       "name": "Pi Spawn (子进程后端)",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -13903,7 +13950,7 @@
     {
       "id": "aiti-prompts",
       "name": "aiti prompt 片段收藏库",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-prompts/assets/dist/aiti-prompts-client.mjs?v=9914912d2038",
       "ui": {
         "clientImmediately": false,
@@ -14300,7 +14347,7 @@
     {
       "id": "aiti-provider-usage",
       "name": "Provider Usage",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-provider-usage/assets/dist/aiti-provider-usage.mjs?v=d53ffde1dad1",
       "ui": {
         "sessionInfoPanel": [
@@ -14434,7 +14481,7 @@
     {
       "id": "aiti-qoder-agent",
       "name": "Qoder CLI (国际/CN 独立 CLI·非 IDE)",
-      "version": "0.4.17",
+      "version": "0.4.18",
       "clientUrl": null,
       "ui": {
         "provides": [
@@ -14502,7 +14549,7 @@
     {
       "id": "aiti-queue-keeper",
       "name": "Queue Keeper",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-queue-keeper/assets/dist/aiti-queue-keeper.mjs?v=6763af5f8bc7",
       "ui": {
         "queuePanel": [
@@ -14681,7 +14728,7 @@
     {
       "id": "aiti-quickstart",
       "name": "快速上手",
-      "version": "0.2.9",
+      "version": "0.2.10",
       "clientUrl": "/api/extensions/aiti-quickstart/assets/dist/aiti-quickstart-client.mjs?v=2a068a8ac3d0",
       "ui": {
         "clientImmediately": false,
@@ -15014,7 +15061,7 @@
     {
       "id": "aiti-recovery",
       "name": "Recovery",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-recovery/assets/dist/aiti-recovery.mjs?v=6a1e0254c6ed",
       "ui": {
         "recoveryDialog": [
@@ -15212,7 +15259,7 @@
     {
       "id": "aiti-session-cards",
       "name": "会话请求卡（审批/问答/授权）",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-session-cards/assets/dist/aiti-session-cards.mjs?v=4c228dff1688",
       "ui": {
         "i18n": {
@@ -15270,7 +15317,7 @@
     {
       "id": "aiti-subagents",
       "name": "子代理（ai 委托 · 多 agent 协作）",
-      "version": "0.4.18",
+      "version": "0.4.19",
       "clientUrl": "/api/extensions/aiti-subagents/assets/dist/aiti-subagents-client.mjs?v=21bed8633810",
       "ui": {
         "i18n": {
@@ -15775,7 +15822,7 @@
     {
       "id": "aiti-testagent",
       "name": "TestAgent 连桥（Java 进程扫描 / Attach）",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-testagent/assets/dist/aiti-testagent-client.mjs?v=546fa5a33ac7",
       "ui": {
         "toolbar": [
@@ -15861,7 +15908,7 @@
     {
       "id": "aiti-testagent-native",
       "name": "testagent-native（Windows API/COM 追踪面板）",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-testagent-native/assets/dist/aiti-testagent-native-client.mjs?v=0d69e2442d4f",
       "ui": {
         "toolbar": [
@@ -17001,7 +17048,7 @@
     {
       "id": "aiti-word-docx-preview",
       "name": "aiti-word-docx-preview",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-word-docx-preview/assets/dist/aiti-word-docx-preview-client.mjs?v=35b387bf922d",
       "ui": {
         "clientImmediately": false,
@@ -17023,7 +17070,7 @@
     {
       "id": "aiti-word-superdoc",
       "name": "aiti-word-superdoc",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-word-superdoc/assets/dist/aiti-word-superdoc-client.mjs?v=a8f887f2b6ae",
       "ui": {
         "clientImmediately": false,
@@ -17055,7 +17102,7 @@
     {
       "id": "aiti-zcode-agent",
       "name": "ZCode CLI",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-zcode-agent/assets/dist/aiti-zcode-cards.mjs?v=37a148244b44",
       "ui": {
         "i18n": {
@@ -17213,7 +17260,7 @@
     {
       "id": "service-tunnels",
       "name": "Service Tunnels",
-      "version": "0.3.95",
+      "version": "0.3.96",
       "clientUrl": "/api/extensions/service-tunnels/assets/dist/service-tunnels.mjs?v=607c29fadb85",
       "ui": {
         "clientImmediately": false,
@@ -17636,6 +17683,23 @@
             "mobile.copy": "Copy link",
             "mobile.createBotOn": "Create a bot:",
             "mobile.botsNeedChannels": "IM Channels extension is not available",
+            "mobile.botsNotInstalled": "IM Channels is not installed — install it to bind an IM bot for phone access (no port exposure needed).",
+            "mobile.botsDisabled": "IM Channels is disabled — enable it in the extension manager.",
+            "mobile.botsFailed": "IM Channels is installed but not running — open the extension manager to check its load error.",
+            "mobile.botsNoBin": "cc-connect is not installed yet — install it in the IM Channels panel first.",
+            "mobile.botsNoConfig": "No IM Channels instance is configured yet — create one in the panel (System tab).",
+            "mobile.botsNotRunning": "IM Channels instance is installed but not running — start it so the IM platforms connect.",
+            "mobile.botsInstallExt": "Install extension",
+            "mobile.botsEnableExt": "Enable",
+            "mobile.botsOpenExtman": "Open ext manager",
+            "mobile.botsNoExtman": "Extension manager is not available",
+            "mobile.botsGoInstall": "Go install",
+            "mobile.botsGoSetup": "Go set up",
+            "mobile.botsStart": "Start",
+            "mobile.botsStarting": "Starting…",
+            "mobile.botsStarted": "Instance started",
+            "mobile.botsOpenPanel": "Open IM Channels",
+            "mobile.botsNoPlatforms": "IM Channels is running but returned no platform list — open the panel to check.",
             "mobile.botCreateHere": "Create a bot here",
             "mobile.botName": "Bot name",
             "mobile.workDirAuto": "workspace: auto-detected",
@@ -18087,6 +18151,23 @@
             "mobile.copy": "复制链接",
             "mobile.createBotOn": "创建机器人：",
             "mobile.botsNeedChannels": "未找到 IM Channels 扩展",
+            "mobile.botsNotInstalled": "IM 渠道扩展未安装——装好后即可绑定机器人实现手机访问（无需暴露端口）。",
+            "mobile.botsDisabled": "IM 渠道扩展已停用——在扩展管理里启用即可。",
+            "mobile.botsFailed": "IM 渠道扩展已安装但没跑起来——打开扩展管理看加载错误。",
+            "mobile.botsNoBin": "cc-connect 还没安装——先在 IM 渠道面板里安装。",
+            "mobile.botsNoConfig": "还没有配置 IM 渠道实例——去面板（系统页）新建一个。",
+            "mobile.botsNotRunning": "IM 渠道实例已安装但未运行——启动后 IM 平台才会连上。",
+            "mobile.botsInstallExt": "安装扩展",
+            "mobile.botsEnableExt": "启用",
+            "mobile.botsOpenExtman": "打开扩展管理",
+            "mobile.botsNoExtman": "扩展管理不可用",
+            "mobile.botsGoInstall": "去安装",
+            "mobile.botsGoSetup": "去配置",
+            "mobile.botsStart": "启动",
+            "mobile.botsStarting": "正在启动…",
+            "mobile.botsStarted": "实例已启动",
+            "mobile.botsOpenPanel": "打开 IM 渠道",
+            "mobile.botsNoPlatforms": "IM 渠道在运行，但没取到平台清单——打开面板检查一下。",
             "mobile.botCreateHere": "在此创建机器人",
             "mobile.botName": "机器人名称",
             "mobile.workDirAuto": "workspace：自动获取",
@@ -18165,7 +18246,7 @@
     {
       "id": "session-manager",
       "name": "Session Manager",
-      "version": "0.2.27",
+      "version": "0.2.28",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
         "provides": [
@@ -18667,6 +18748,7 @@
             "sm.viewer.output": "Output",
             "sm.viewer.lines": "{n} lines",
             "sm.viewer.expandAll": "Show all ({n} chars)",
+            "sm.viewer.thinking": "Thinking",
             "sm.viewer.collapse": "Collapse",
             "sm.viewer.copy": "Copy",
             "sm.viewer.copied": "Copied",
@@ -18865,6 +18947,7 @@
             "sm.viewer.output": "輸出",
             "sm.viewer.lines": "{n} 行",
             "sm.viewer.expandAll": "展開全部（{n} 字）",
+            "sm.viewer.thinking": "思考",
             "sm.viewer.collapse": "收起",
             "sm.viewer.copy": "複製",
             "sm.viewer.copied": "已複製",
@@ -19272,6 +19355,7 @@
             "sm.viewer.output": "输出",
             "sm.viewer.lines": "{n} 行",
             "sm.viewer.expandAll": "展开全部（{n} 字）",
+            "sm.viewer.thinking": "思考",
             "sm.viewer.collapse": "收起",
             "sm.viewer.copy": "复制",
             "sm.viewer.copied": "已复制",
@@ -19372,7 +19456,7 @@
     {
       "id": "aiti-codehub",
       "name": "研发平台",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "clientUrl": "/api/extensions/aiti-codehub/assets/dist/aiti-codehub-client.mjs?v=28ca187c03e2",
       "ui": {
         "clientImmediately": false,
@@ -19542,11 +19626,20 @@
             "ch.wi.tagPasted": "Written to commit box",
             "ch.wi.tagBranch": "Branch created {name}",
             "ch.detail.copy": "Copy",
+            "ch.detail.copyTip": "Copy the work item as formatted text (paste template) to the clipboard.",
             "ch.detail.writeCommit": "Commit box",
+            "ch.detail.writeCommitTip": "Fill a git commit message built from this work item into the commit dialog.",
             "ch.detail.branchCreate": "Branch",
+            "ch.detail.branchTip": "Create and check out a branch named from this work item (asks for confirmation first).",
+            "ch.detail.branchConfirmTitle": "Create branch",
+            "ch.detail.branchConfirm": "Create and check out branch {name} in the current repository?",
+            "ch.detail.branchConfirmYes": "Create branch",
             "ch.detail.branchCreating": "Creating…",
             "ch.detail.sendCurrent": "Fill current session",
+            "ch.detail.sendCurrentTip": "Stage this work item into the current session input box (never sends).",
             "ch.detail.sendNew": "New session",
+            "ch.detail.sendNewTip": "Stage this work item into a new session input box (never sends).",
+            "ch.detail.openWebTip": "Open this work item on the platform in a new browser tab.",
             "ch.detail.fieldScope": "Scope",
             "ch.detail.scopeProjectSuffix": " (project)",
             "ch.detail.fieldCreator": "Creator",
@@ -19555,9 +19648,40 @@
             "ch.detail.attachments": "Attachments ({n})",
             "ch.detail.description": "Description",
             "ch.detail.noDescription": "(no description)",
-            "ch.detail.comments": "Comments ({n})",
             "ch.detail.noComments": "No comments",
             "ch.detail.pinned": "Pinned",
+            "ch.activity.title": "Conversation & activity ({n})",
+            "ch.activity.all": "All",
+            "ch.activity.comments": "Conversation",
+            "ch.activity.events": "Activity",
+            "ch.activity.refresh": "Reload conversation and activity",
+            "ch.activity.issuesRemoved": "Bitbucket Cloud native Issues were removed by the platform. Activity is unavailable; migrate to Jira.",
+            "ch.activity.commentError": "Conversation failed to load: {err}",
+            "ch.activity.activityError": "Activity failed to load: {err}",
+            "ch.activity.noActivity": "This platform does not provide work-item activity.",
+            "ch.activity.noEvents": "No activity records",
+            "ch.activity.empty": "No conversation or activity yet",
+            "ch.activity.truncated": "Showing the latest 200 entries only; open the platform page for the full history.",
+            "ch.activity.action.created": "created",
+            "ch.activity.action.updated": "updated",
+            "ch.activity.action.transitioned": "changed status",
+            "ch.activity.action.associated": "linked",
+            "ch.activity.action.attachment_changed": "changed attachments",
+            "ch.activity.action.labeled": "added label",
+            "ch.activity.action.unlabeled": "removed label",
+            "ch.activity.action.assigned": "assigned",
+            "ch.activity.action.unassigned": "unassigned",
+            "ch.activity.action.closed": "closed",
+            "ch.activity.action.reopened": "reopened",
+            "ch.activity.action.renamed": "renamed",
+            "ch.activity.action.referenced": "referenced",
+            "ch.activity.action.committed": "committed",
+            "ch.activity.action.commented": "commented",
+            "ch.activity.action.subscribed": "subscribed",
+            "ch.activity.action.milestone": "milestone",
+            "ch.activity.action.content_edited": "edited content",
+            "ch.activity.action.title": "title",
+            "ch.activity.action.other": "updated",
             "ch.detail.needWorkspace": "Open a workspace in a session first",
             "ch.detail.newPrepared": "Staged into a new session — review it in the composer, then send.",
             "ch.detail.noteSaved": "Saved to {path} — referenced from the composer.",
@@ -19838,6 +19962,12 @@
             "ch.prov.platform.gitea": "Gitea / Forgejo",
             "ch.prov.platform.bitbucket": "Bitbucket",
             "ch.prov.platform.cnb": "CNB",
+            "ch.prov.platform.jira": "Jira",
+            "ch.prov.platform.linear": "Linear",
+            "ch.prov.platform.azureboards": "Azure Boards",
+            "ch.prov.platform.tapd": "TAPD",
+            "ch.prov.platform.youtrack": "YouTrack",
+            "ch.prov.platform.feishu-project": "Feishu Project",
             "ch.prov.coding.field.token.label": "Token",
             "ch.prov.coding.field.token.helpText": "Team settings > Personal access token. Scopes: project (read), collaboration (read), repository (read), merge request (read/write). CODING stops serving on 2028-09-30; CNB is the official successor.",
             "ch.prov.cnb.field.token.label": "Token",
@@ -19958,11 +20088,20 @@
             "ch.wi.tagPasted": "已写入提交框",
             "ch.wi.tagBranch": "已创建分支 {name}",
             "ch.detail.copy": "复制",
+            "ch.detail.copyTip": "按粘贴模板把工作项复制成格式化文本到剪贴板。",
             "ch.detail.writeCommit": "写提交框",
+            "ch.detail.writeCommitTip": "把该工作项写成提交说明，填入提交弹窗。",
             "ch.detail.branchCreate": "建分支",
+            "ch.detail.branchTip": "按该工作项命名新建并切换分支（会先弹窗确认）。",
+            "ch.detail.branchConfirmTitle": "新建分支",
+            "ch.detail.branchConfirm": "在当前仓库新建并切换到分支 {name} ？",
+            "ch.detail.branchConfirmYes": "新建分支",
             "ch.detail.branchCreating": "创建中…",
             "ch.detail.sendCurrent": "填入当前会话",
+            "ch.detail.sendCurrentTip": "把该工作项暂存进当前会话输入框（不会发送）。",
             "ch.detail.sendNew": "新会话",
+            "ch.detail.sendNewTip": "把该工作项暂存进新会话输入框（不会发送）。",
+            "ch.detail.openWebTip": "在浏览器新标签页打开该工作项的平台页面。",
             "ch.detail.fieldScope": "作用域",
             "ch.detail.scopeProjectSuffix": "（项目）",
             "ch.detail.fieldCreator": "创建人",
@@ -19971,9 +20110,40 @@
             "ch.detail.attachments": "附件（{n}）",
             "ch.detail.description": "描述",
             "ch.detail.noDescription": "（无描述）",
-            "ch.detail.comments": "评论（{n}）",
             "ch.detail.noComments": "暂无评论",
             "ch.detail.pinned": "置顶",
+            "ch.activity.title": "沟通与操作记录（{n}）",
+            "ch.activity.all": "全部",
+            "ch.activity.comments": "会话",
+            "ch.activity.events": "操作记录",
+            "ch.activity.refresh": "重新加载会话与操作记录",
+            "ch.activity.issuesRemoved": "Bitbucket Cloud 原生 Issues 已被平台移除，无法加载操作记录；建议迁移到 Jira。",
+            "ch.activity.commentError": "会话加载失败：{err}",
+            "ch.activity.activityError": "操作记录加载失败：{err}",
+            "ch.activity.noActivity": "该平台未提供工作项操作记录。",
+            "ch.activity.noEvents": "暂无操作记录",
+            "ch.activity.empty": "暂无沟通或操作记录",
+            "ch.activity.truncated": "仅显示最近 200 条；完整记录请到平台页面查看。",
+            "ch.activity.action.created": "创建",
+            "ch.activity.action.updated": "更新",
+            "ch.activity.action.transitioned": "状态流转",
+            "ch.activity.action.associated": "关联",
+            "ch.activity.action.attachment_changed": "附件变更",
+            "ch.activity.action.labeled": "添加标签",
+            "ch.activity.action.unlabeled": "移除标签",
+            "ch.activity.action.assigned": "指派",
+            "ch.activity.action.unassigned": "取消指派",
+            "ch.activity.action.closed": "关闭",
+            "ch.activity.action.reopened": "重新打开",
+            "ch.activity.action.renamed": "重命名",
+            "ch.activity.action.referenced": "引用",
+            "ch.activity.action.committed": "提交",
+            "ch.activity.action.commented": "评论",
+            "ch.activity.action.subscribed": "关注",
+            "ch.activity.action.milestone": "里程碑",
+            "ch.activity.action.content_edited": "修改内容",
+            "ch.activity.action.title": "标题",
+            "ch.activity.action.other": "更新",
             "ch.detail.needWorkspace": "请先在会话里打开一个工作区",
             "ch.detail.newPrepared": "已暂存到新会话——在输入框检查修改后再发送。",
             "ch.detail.noteSaved": "已保存到 {path}，输入框已引用该文件。",
@@ -20254,6 +20424,12 @@
             "ch.prov.platform.gitea": "Gitea / Forgejo",
             "ch.prov.platform.bitbucket": "Bitbucket",
             "ch.prov.platform.cnb": "CNB",
+            "ch.prov.platform.jira": "Jira",
+            "ch.prov.platform.linear": "Linear",
+            "ch.prov.platform.azureboards": "Azure Boards",
+            "ch.prov.platform.tapd": "TAPD",
+            "ch.prov.platform.youtrack": "YouTrack",
+            "ch.prov.platform.feishu-project": "飞书项目",
             "ch.prov.coding.field.token.label": "访问令牌",
             "ch.prov.coding.field.token.helpText": "团队设置 > 访问令牌；权限：项目（读）、项目协同（读）、代码仓库（读）、合并请求（读写）。",
             "ch.prov.cnb.field.token.label": "访问令牌",
@@ -20374,11 +20550,20 @@
             "ch.wi.tagPasted": "已寫入提交框",
             "ch.wi.tagBranch": "已建立分支 {name}",
             "ch.detail.copy": "複製",
+            "ch.detail.copyTip": "依貼上模板把工作項複製成格式化文字到剪貼簿。",
             "ch.detail.writeCommit": "寫入提交框",
+            "ch.detail.writeCommitTip": "把該工作項寫成提交說明，填入提交對話框。",
             "ch.detail.branchCreate": "建分支",
+            "ch.detail.branchTip": "依該工作項命名新增並切換分支（會先彈窗確認）。",
+            "ch.detail.branchConfirmTitle": "新增分支",
+            "ch.detail.branchConfirm": "在目前倉庫新增並切換到分支 {name} ？",
+            "ch.detail.branchConfirmYes": "新增分支",
             "ch.detail.branchCreating": "建立中…",
             "ch.detail.sendCurrent": "填入目前會話",
+            "ch.detail.sendCurrentTip": "把該工作項暂存進目前會話輸入框（不會送出）。",
             "ch.detail.sendNew": "新會話",
+            "ch.detail.sendNewTip": "把該工作項暫存進新會話輸入框（不會送出）。",
+            "ch.detail.openWebTip": "在瀏覽器新分頁開啟該工作項的平台頁面。",
             "ch.detail.fieldScope": "作用域",
             "ch.detail.scopeProjectSuffix": "（專案）",
             "ch.detail.fieldCreator": "建立人",
@@ -20387,9 +20572,40 @@
             "ch.detail.attachments": "附件（{n}）",
             "ch.detail.description": "描述",
             "ch.detail.noDescription": "（無描述）",
-            "ch.detail.comments": "留言（{n}）",
             "ch.detail.noComments": "暫無留言",
             "ch.detail.pinned": "置頂",
+            "ch.activity.title": "溝通與操作記錄（{n}）",
+            "ch.activity.all": "全部",
+            "ch.activity.comments": "會話",
+            "ch.activity.events": "操作記錄",
+            "ch.activity.refresh": "重新載入會話與操作記錄",
+            "ch.activity.issuesRemoved": "Bitbucket Cloud 原生 Issues 已被平台移除，無法載入操作記錄；建議遷移到 Jira。",
+            "ch.activity.commentError": "會話載入失敗：{err}",
+            "ch.activity.activityError": "操作記錄載入失敗：{err}",
+            "ch.activity.noActivity": "該平台未提供工作項操作記錄。",
+            "ch.activity.noEvents": "暫無操作記錄",
+            "ch.activity.empty": "暫無溝通或操作記錄",
+            "ch.activity.truncated": "僅顯示最近 200 筆；完整記錄請到平台頁面檢視。",
+            "ch.activity.action.created": "建立",
+            "ch.activity.action.updated": "更新",
+            "ch.activity.action.transitioned": "狀態流轉",
+            "ch.activity.action.associated": "關聯",
+            "ch.activity.action.attachment_changed": "附件變更",
+            "ch.activity.action.labeled": "新增標籤",
+            "ch.activity.action.unlabeled": "移除標籤",
+            "ch.activity.action.assigned": "指派",
+            "ch.activity.action.unassigned": "取消指派",
+            "ch.activity.action.closed": "關閉",
+            "ch.activity.action.reopened": "重新開啟",
+            "ch.activity.action.renamed": "重新命名",
+            "ch.activity.action.referenced": "引用",
+            "ch.activity.action.committed": "提交",
+            "ch.activity.action.commented": "留言",
+            "ch.activity.action.subscribed": "訂閱",
+            "ch.activity.action.milestone": "里程碑",
+            "ch.activity.action.content_edited": "修改內容",
+            "ch.activity.action.title": "標題",
+            "ch.activity.action.other": "更新",
             "ch.detail.needWorkspace": "請先在工作階段中開啟一個工作區",
             "ch.detail.newPrepared": "已暫存到新工作階段——在輸入框檢查修改後再發送。",
             "ch.detail.noteSaved": "已儲存到 {path}，輸入框已引用該檔案。",
@@ -20670,6 +20886,12 @@
             "ch.prov.platform.gitea": "Gitea / Forgejo",
             "ch.prov.platform.bitbucket": "Bitbucket",
             "ch.prov.platform.cnb": "CNB",
+            "ch.prov.platform.jira": "Jira",
+            "ch.prov.platform.linear": "Linear",
+            "ch.prov.platform.azureboards": "Azure Boards",
+            "ch.prov.platform.tapd": "TAPD",
+            "ch.prov.platform.youtrack": "YouTrack",
+            "ch.prov.platform.feishu-project": "飛書項目",
             "ch.prov.coding.field.token.label": "存取權杖",
             "ch.prov.coding.field.token.helpText": "團隊設定 > 存取權杖；權限：專案（讀）、專案協同（讀）、程式碼倉庫（讀）、合併請求（讀寫）。",
             "ch.prov.cnb.field.token.label": "存取權杖",
@@ -20740,6 +20962,14 @@
         "codeberg",
         "bitbucket",
         "sourceforge",
+        "jira",
+        "linear",
+        "azureboards",
+        "azure boards",
+        "tapd",
+        "youtrack",
+        "feishu-project",
+        "飞书项目",
         "工作项",
         "work item",
         "issue",
@@ -20789,7 +21019,7 @@
     {
       "id": "aiti-containers",
       "name": "容器管理（Docker / Podman / nerdctl）",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "clientUrl": "/api/extensions/aiti-containers/assets/dist/aiti-containers-client.mjs?v=ef20c51ad0d8",
       "ui": {
         "toolbar": [
@@ -20931,7 +21161,13 @@
             "ac.prune.cat.volumes": "未使用卷",
             "ac.prune.cat.networks": "未使用网络",
             "ac.prune.cat.cache": "构建缓存",
-            "ac.prune.cacheHint": "整块清除（无法逐条选择），下次构建会变慢",
+            "ac.prune.cacheHint": "按最后使用时间清理（BuildKit 不支持按条目 ID 删除）；不勾分桶 = 全部清除",
+            "ac.prune.cacheBucketsHint": "勾选年龄分桶（累计范围，执行时按最宽的一档清理一次；新构建会被保留）",
+            "ac.prune.cacheOlder": "最后使用早于 {age}",
+            "ac.prune.age.year": "1 年前",
+            "ac.prune.age.half": "半年前",
+            "ac.prune.age.month": "30 天前",
+            "ac.prune.age.week": "7 天前",
             "ac.prune.selected": "已选 {count} 项 · 约 {size}",
             "ac.prune.selectedNoSize": "已选 {count} 项",
             "ac.prune.run": "清理所选",
@@ -21067,7 +21303,13 @@
             "ac.prune.cat.volumes": "Unused volumes",
             "ac.prune.cat.networks": "Unused networks",
             "ac.prune.cat.cache": "Build cache",
-            "ac.prune.cacheHint": "Cleared as a whole (no per-item selection); the next build will be slower",
+            "ac.prune.cacheHint": "Cleaned by last-used time (BuildKit cannot delete individual cache IDs); no bucket selected = clear everything",
+            "ac.prune.cacheBucketsHint": "Pick age buckets (cumulative; one prune at the widest boundary). Recent builds are kept.",
+            "ac.prune.cacheOlder": "Last used before {age}",
+            "ac.prune.age.year": "1 year ago",
+            "ac.prune.age.half": "6 months ago",
+            "ac.prune.age.month": "30 days ago",
+            "ac.prune.age.week": "7 days ago",
             "ac.prune.selected": "{count} selected · ~{size}",
             "ac.prune.selectedNoSize": "{count} selected",
             "ac.prune.run": "Prune selected",
@@ -21225,7 +21467,7 @@
     {
       "id": "aiti-proc-tree",
       "name": "子进程管理",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "clientUrl": "/api/extensions/aiti-proc-tree/assets/dist/aiti-proc-tree-client.mjs?v=4716162bf691",
       "ui": {
         "clientImmediately": true,
@@ -21660,7 +21902,7 @@
     {
       "id": "aiti-model-gateway",
       "name": "Model Gateway",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "clientUrl": "/api/extensions/aiti-model-gateway/assets/dist/aiti-model-gateway-client.mjs?v=6b74fb5162ea",
       "ui": {
         "clientImmediately": false,
