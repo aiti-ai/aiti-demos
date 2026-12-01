@@ -294,6 +294,19 @@ try {
     } else {
       console.log("[tour] skip aiti-updater panel (catalog-only in this tier)");
     }
+    // 0.20 train: the toolbox lives in the composerTools slot (not toolbar),
+    // over the hand-written mocks (agent tools / skills / mcp / helper).
+    if (hasClient("aiti-toolbox")) {
+      await page.click("button[title*='Toolbox']");
+      await page.waitForFunction(
+        (text) => document.body.textContent.includes(text),
+        "Built-in tools",
+        { timeout: 30_000 },
+      );
+      await closeFloats();
+    } else {
+      console.log("[tour] skip aiti-toolbox panel (catalog-only in this tier)");
+    }
   });
 } finally {
   await browser.close();

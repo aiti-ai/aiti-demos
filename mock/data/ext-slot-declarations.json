@@ -216,5 +216,8 @@
   ],
   "newSessionWorkspacePicker": [
     "session-manager"
+  ],
+  "composerTools": [
+    "aiti-toolbox"
   ]
 }
