@@ -13,6 +13,7 @@ import { AUTH_PROVIDERS_RESPONSE, ENABLED_MODELS_RESPONSE, MODELS_CONFIG, MODELS
 import { PLUGINS_RESPONSE, SKILL_SEARCH_RESULTS } from "./data/extensions";
 import { settings } from "./settings-state";
 import { demoOnlyMessage } from "./unavailable";
+import mcpCatalogJson from "./model/catalog/mcp.json";
 
 type EnabledView = typeof ENABLED_MODELS_RESPONSE;
 type EnabledProvider = EnabledView["providers"][number];
@@ -290,6 +291,26 @@ const MCP_REGISTRY_RESULTS = [
   },
 ];
 
+const mcpCatalogState = structuredClone(mcpCatalogJson) as { servers: Array<Record<string, unknown>> } & Record<string, unknown>;
+const DEMO_MCP_SERVER = {
+  name: "demo-labs-fetch",
+  scope: "global",
+  sourcePath: "/Users/demo/.pi/agent/mcp.json",
+  configKey: "demo-labs-fetch",
+  enabled: true,
+  excludedTools: [],
+  validated: true,
+  envNames: [],
+  headerNames: [],
+  usesOAuth: false,
+  commandFields: [],
+  variableReferences: [],
+  masked: false,
+  transport: "http",
+  exposure: "codemode",
+  description: "Demo MCP server (static mock) — HTTP fetch over canned payloads.",
+};
+
 async function mcpRoute(request: MockRequest): Promise<Response> {
   if (request.segments[2] === "search" && request.method === "POST") {
     await delay(600);
@@ -298,10 +319,16 @@ async function mcpRoute(request: MockRequest): Promise<Response> {
     const results = MCP_REGISTRY_RESULTS.filter((server) => !query || `${server.name} ${server.title} ${server.description}`.toLowerCase().includes(query));
     return json({ results: results.length ? results : MCP_REGISTRY_RESULTS.slice(0, 3) });
   }
-  // GET list and unmocked verbs: 404 lets the recorded replay table keep
-  // answering GET /api/mcp; writes surface the demo-only message.
-  if (request.method !== "GET") return error(demoOnlyMessage(), 501);
-  return error("Not found", 404);
+  // Toolbox list variant: GET /api/mcp with an x-mcp-cwd HEADER (no query),
+  // which the recorded replay table never matches. Answer both callers with
+  // the recorded catalog plus one fictional demo server.
+  if (request.method === "GET") {
+    await delay(300);
+    const body = structuredClone(mcpCatalogState);
+    body.servers = [DEMO_MCP_SERVER];
+    return json(body);
+  }
+  return error(demoOnlyMessage(), 501);
 }
 
 async function pluginsRoute(request: MockRequest): Promise<Response> {
