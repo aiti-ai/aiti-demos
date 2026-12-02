@@ -120,14 +120,15 @@ for (const rel of ["lib/subagent-extension.ts", "lib/terminal-manager.ts"]) {
 }
 
 // Client utilities the synced UI imports from @aiti-ai/ext-shared. The npm
-// release of that package can lag main (new exports land in _shared first),
-// so copy the real sources (pure client modules, no node builtins) and let
-// the tsconfig "paths" alias resolve the package to them.
+// release of that package (and even the aiti-ai ref CI checks out) can lag
+// main, where new exports land in _shared first — copy whatever of the known
+// client modules exists and let the tsconfig "paths" alias resolve the
+// package to them. A missing module only matters when an import actually
+// references it; that fails loudly at build time with module-not-found.
 mkdirSync(join(generated, "ext-shared"), { recursive: true });
 for (const f of ["file-name.ts", "file-type-icons.ts", "dock-icons.ts"]) {
   const src = join(sourceRoot, "extensions", "_shared", f);
-  if (!existsSync(src)) throw new Error(`missing ext-shared client utility: ${f}`);
-  cpSync(src, join(generated, "ext-shared", f));
+  if (existsSync(src)) cpSync(src, join(generated, "ext-shared", f));
 }
 
 // Public assets referenced by the UI (served from /icons and /provider-icons.svg).
