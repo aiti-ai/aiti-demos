@@ -3,7 +3,7 @@
     {
       "id": "aiti-acp-agent",
       "name": "ACP Agents (通用 ACP 驱动)",
-      "version": "0.3.18",
+      "version": "0.3.19",
       "clientUrl": "/api/extensions/aiti-acp-agent/assets/dist/acp-manager.mjs?v=22849844cf8f",
       "ui": {
         "clientImmediately": true,
@@ -1527,7 +1527,7 @@
     {
       "id": "aiti-ai-speek",
       "name": "跟读模式（AI 输出朗读）",
-      "version": "0.2.9",
+      "version": "0.2.10",
       "clientUrl": "/api/extensions/aiti-ai-speek/assets/dist/aiti-ai-speek-client.mjs?v=616c48b72002",
       "ui": {
         "toolbar": [
@@ -2446,7 +2446,7 @@
     {
       "id": "aiti-app-center",
       "name": "应用中心",
-      "version": "0.2.19",
+      "version": "0.2.20",
       "clientUrl": "/api/extensions/aiti-app-center/assets/dist/aiti-app-center-client.mjs?v=1a01108b993c",
       "ui": {
         "clientImmediately": false,
@@ -2639,7 +2639,7 @@
     {
       "id": "aiti-attach-agent",
       "name": "Session Attach (socket 附着后端)",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -2671,7 +2671,7 @@
     {
       "id": "aiti-backup",
       "name": "数据备份（快照）",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -2722,7 +2722,7 @@
     {
       "id": "aiti-channels",
       "name": "IM 渠道（cc-connect 大前端）",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-channels/assets/dist/aiti-channels-client.mjs?v=eb0ef06c5640",
       "ui": {
         "clientImmediately": false,
@@ -3139,7 +3139,7 @@
             "或直接输入路径": "or type a path directly",
             "跟随 pi CLI 默认": "Follow the pi CLI default",
             "Backend": "Backend",
-            "Pi 本地进程（默认）": "Pi local process (default)",
+            "Pi 内置（默认）": "Pi built-in (default)",
             "Model": "Model",
             "跟随 pi-web 默认": "Follow the pi-web default",
             "Thinking": "Thinking",
@@ -3440,7 +3440,7 @@
             "cc-connect 运行日志": "cc-connect 运行日志",
             "跟随 pi CLI 默认": "跟随 pi CLI 默认",
             "Backend": "后端",
-            "Pi 本地进程（默认）": "Pi 本地进程（默认）",
+            "Pi 内置（默认）": "Pi 内置（默认）",
             "Model": "模型",
             "跟随 pi-web 默认": "跟随 pi-web 默认",
             "Thinking": "思考级别",
@@ -3842,7 +3842,7 @@
     {
       "id": "aiti-claude-code-agent",
       "name": "Claude Code (resume)",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -3903,7 +3903,7 @@
     {
       "id": "aiti-cmd",
       "name": "aiti 命令管理器（真 TTY 终端 + 常用命令）",
-      "version": "0.3.8",
+      "version": "0.3.9",
       "clientUrl": "/api/extensions/aiti-cmd/assets/dist/aiti-cmd-client.mjs?v=c30403ddbdca",
       "ui": {
         "clientImmediately": true,
@@ -4897,7 +4897,7 @@
     {
       "id": "aiti-codebuddy-agent",
       "name": "CodeBuddy Code (腾讯)",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5057,7 +5057,7 @@
     {
       "id": "aiti-codex-agent",
       "name": "Codex CLI",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5118,7 +5118,7 @@
     {
       "id": "aiti-configs",
       "name": "配置版本化 + 崩溃自检（安全网）",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-configs/assets/dist/aiti-configs-client.mjs?v=e235509a34d3",
       "ui": {
         "clientImmediately": false,
@@ -5430,7 +5430,7 @@
     {
       "id": "aiti-cursor-agent",
       "name": "Cursor Agent",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5491,7 +5491,7 @@
     {
       "id": "aiti-custom-agent",
       "name": "自定义 Agent",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-custom-agent/assets/dist/custom-agent-client.mjs?v=1d7f11ea2d8a",
       "ui": {
         "i18n": {
@@ -6321,7 +6321,7 @@
     {
       "id": "aiti-editor",
       "name": "aiti-editor",
-      "version": "1.0.21",
+      "version": "1.0.22",
       "clientUrl": "/api/extensions/aiti-editor/assets/dist/aiti-editor-client.mjs?v=c6332b37bb35",
       "ui": {
         "clientImmediately": false,
@@ -8019,7 +8019,7 @@
     {
       "id": "aiti-folder",
       "name": "aiti-folder",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-folder/assets/dist/aiti-folder-client.mjs?v=2895d43aa2a4",
       "ui": {
         "fileViewer": [
@@ -8323,7 +8323,7 @@
     {
       "id": "aiti-git-ops",
       "name": "Git Ops（共享 Git 操作引擎）",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -8340,7 +8340,7 @@
     {
       "id": "aiti-git-review",
       "name": "Git 代码审核",
-      "version": "0.2.16",
+      "version": "0.2.17",
       "clientUrl": "/api/extensions/aiti-git-review/assets/dist/aiti-git-review-client.mjs?v=31c50dabf1a2",
       "ui": {
         "clientImmediately": false,
@@ -8468,7 +8468,7 @@
     {
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
-      "version": "0.2.21",
+      "version": "0.2.22",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
         "toolbar": [
@@ -9063,7 +9063,7 @@
     {
       "id": "aiti-helper",
       "name": "AI Helper（扩展的一句话 AI 能力）",
-      "version": "0.5.19",
+      "version": "0.5.20",
       "clientUrl": "/api/extensions/aiti-helper/assets/dist/aiti-helper-client.mjs?v=09ca23bbda64",
       "ui": {
         "clientImmediately": true,
@@ -9467,7 +9467,7 @@
     {
       "id": "aiti-model-check",
       "name": "模型可用性管理（探测 / 429 限流识别）",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-model-check/assets/dist/aiti-model-check-client.mjs?v=26f69f442501",
       "ui": {
         "clientImmediately": true,
@@ -10171,7 +10171,7 @@
     {
       "id": "aiti-model-wizard",
       "name": "模型添加向导（目录搜索 / 反向匹配 / 自动探测）",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "clientUrl": "/api/extensions/aiti-model-wizard/assets/dist/aiti-model-wizard-client.mjs?v=ec0d5c801b52",
       "ui": {
         "toolbar": [
@@ -13345,7 +13345,7 @@
     {
       "id": "aiti-omp-agent",
       "name": "Oh My Pi (omp 子进程后端)",
-      "version": "0.1.17",
+      "version": "0.1.19",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -13534,7 +13534,7 @@
     {
       "id": "aiti-pi-agent",
       "name": "Pi Spawn (子进程后端)",
-      "version": "0.1.16",
+      "version": "0.1.19",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -14520,7 +14520,7 @@
     {
       "id": "aiti-qoder-agent",
       "name": "Qoder CLI (国际/CN 独立 CLI·非 IDE)",
-      "version": "0.4.18",
+      "version": "0.4.19",
       "clientUrl": null,
       "ui": {
         "provides": [
@@ -14767,7 +14767,7 @@
     {
       "id": "aiti-quickstart",
       "name": "快速上手",
-      "version": "0.2.10",
+      "version": "0.2.11",
       "clientUrl": "/api/extensions/aiti-quickstart/assets/dist/aiti-quickstart-client.mjs?v=2a068a8ac3d0",
       "ui": {
         "clientImmediately": false,
@@ -15298,7 +15298,7 @@
     {
       "id": "aiti-session-cards",
       "name": "会话请求卡（审批/问答/授权）",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-session-cards/assets/dist/aiti-session-cards.mjs?v=4c228dff1688",
       "ui": {
         "i18n": {
@@ -16016,7 +16016,7 @@
     {
       "id": "aiti-ui-env",
       "name": "UI 环境（桌面/无头虚拟屏）",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "clientUrl": "/api/extensions/aiti-ui-env/assets/dist/aiti-ui-env-client.mjs?v=9783ed4eb84a",
       "ui": {
         "clientImmediately": false,
@@ -17141,7 +17141,7 @@
     {
       "id": "aiti-zcode-agent",
       "name": "ZCode CLI",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-zcode-agent/assets/dist/aiti-zcode-cards.mjs?v=37a148244b44",
       "ui": {
         "i18n": {
@@ -17299,7 +17299,7 @@
     {
       "id": "service-tunnels",
       "name": "Service Tunnels",
-      "version": "0.3.96",
+      "version": "0.3.97",
       "clientUrl": "/api/extensions/service-tunnels/assets/dist/service-tunnels.mjs?v=607c29fadb85",
       "ui": {
         "clientImmediately": false,
@@ -18285,7 +18285,7 @@
     {
       "id": "session-manager",
       "name": "Session Manager",
-      "version": "0.2.28",
+      "version": "0.2.29",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
         "provides": [
@@ -18577,8 +18577,9 @@
             "sm.cancel": "Cancel",
             "sm.manageWorkspaces": "Manage workspaces",
             "sm.manageWorkspacesTitle": "Manage workspace list — select, hide, or delete a workspace",
-            "sm.manageWorkspacesHint": "Select a workspace to open it. Hide removes it from the sidebar dropdown (sessions are kept). Delete asks how to handle its sessions: move all to a new directory, or archive them.",
+            "sm.manageWorkspacesHint": "Select a workspace to open it. Hide removes it from the sidebar dropdown (sessions are kept). Delete asks how to handle its sessions: move all to a new directory, or archive them. Search filters the list; tick rows to batch hide or archive.",
             "sm.manageNoWorkspaces": "No workspaces yet",
+            "sm.manageNoMatch": "No workspaces match the filter",
             "sm.manageHidden": "hidden",
             "sm.manageSelect": "Select",
             "sm.manageHide": "Hide",
@@ -18594,6 +18595,20 @@
             "sm.manageMoveFailed": "Move failed",
             "sm.manageArchived": "Archived {archived} session(s).",
             "sm.manageArchiveFailed": "Archive failed",
+            "sm.manageSearch": "Filter by path…",
+            "sm.manageSelAll": "All",
+            "sm.manageSelInv": "Invert",
+            "sm.manageSelNone": "None",
+            "sm.manageSelCount": "{count} selected",
+            "sm.manageBatchHide": "Hide {count}",
+            "sm.manageBatchShow": "Show {count}",
+            "sm.manageBatchDelete": "Delete {count}",
+            "sm.manageBatchDeleteTitle": "Delete {count} workspaces",
+            "sm.manageBatchScope": "{workspaces} workspaces · {count} live sessions",
+            "sm.manageShowHidden": "Hidden {count}",
+            "sm.manageHideHidden": "Hide hidden",
+            "sm.manageAllHidden": "All matched workspaces are hidden",
+            "sm.manageSkippedNote": "({count} running/open skipped)",
             "sm.more": "More actions",
             "sm.pin": "Pin to top",
             "sm.unpin": "Unpin",
@@ -19173,8 +19188,9 @@
             "sm.cancel": "取消",
             "sm.manageWorkspaces": "管理工作区",
             "sm.manageWorkspacesTitle": "管理工作区列表——选择 / 隐藏 / 删除",
-            "sm.manageWorkspacesHint": "选择项目直接打开。隐藏把它从侧边栏下拉里移除（会话保留）。删除需先选择处置方式：把全部会话移动到新目录，或全部归档。",
+            "sm.manageWorkspacesHint": "选择项目直接打开。隐藏把它从侧边栏下拉里移除（会话保留）。删除需先选择处置方式：把全部会话移动到新目录，或全部归档。支持搜索过滤与多选批量操作（隐藏/归档）。",
             "sm.manageNoWorkspaces": "还没有工作区",
+            "sm.manageNoMatch": "没有匹配过滤条件的工作区",
             "sm.manageHidden": "已隐藏",
             "sm.manageSelect": "选择",
             "sm.manageHide": "隐藏",
@@ -19190,6 +19206,20 @@
             "sm.manageMoveFailed": "移动失败",
             "sm.manageArchived": "已归档 {archived} 个会话。",
             "sm.manageArchiveFailed": "归档失败",
+            "sm.manageSearch": "按路径过滤…",
+            "sm.manageSelAll": "全选",
+            "sm.manageSelInv": "反选",
+            "sm.manageSelNone": "清空",
+            "sm.manageSelCount": "已选 {count} 个",
+            "sm.manageBatchHide": "隐藏 {count}",
+            "sm.manageBatchShow": "显示 {count}",
+            "sm.manageBatchDelete": "删除 {count}",
+            "sm.manageBatchDeleteTitle": "删除 {count} 个工作区",
+            "sm.manageBatchScope": "{workspaces} 个工作区 · {count} 个 live 会话",
+            "sm.manageShowHidden": "已隐藏 {count}",
+            "sm.manageHideHidden": "收起已隐藏",
+            "sm.manageAllHidden": "匹配项已全部隐藏",
+            "sm.manageSkippedNote": "（{count} 个运行中/打开中已跳过）",
             "sm.more": "更多操作",
             "sm.pin": "置顶",
             "sm.unpin": "取消置顶",
@@ -21058,7 +21088,7 @@
     {
       "id": "aiti-containers",
       "name": "容器管理（Docker / Podman / nerdctl）",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "clientUrl": "/api/extensions/aiti-containers/assets/dist/aiti-containers-client.mjs?v=ef20c51ad0d8",
       "ui": {
         "toolbar": [
@@ -21856,7 +21886,7 @@
     {
       "id": "aiti-updater",
       "name": "aiti-updater",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "clientUrl": "/api/extensions/aiti-updater/assets/dist/aiti-updater-client-v2.mjs?v=c0e8cebb750a",
       "ui": {
         "clientImmediately": true,
@@ -22114,7 +22144,7 @@
     {
       "id": "aiti-codehub-joplin",
       "name": "Codehub Joplin",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "clientUrl": null,
       "ui": null,
       "source": "user",
@@ -22143,7 +22173,7 @@
     {
       "id": "aiti-toolbox",
       "name": "Toolbox（工具箱）",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "clientUrl": "/api/extensions/aiti-toolbox/assets/dist/aiti-toolbox.mjs?v=5d4006dcff49",
       "ui": {
         "composerTools": [
@@ -22175,6 +22205,21 @@
             "tb.empty.noHelper": "未安装 aiti-helper（帮助点不可用）",
             "tb.empty.noAppCenter": "未安装 aiti-app-center（功能不可用）",
             "tb.empty.repoHint": "搜索 skills.sh 聚合索引（GitHub 全生态 skills 仓库；回车开始搜索）",
+            "tb.repo.source": "数据源",
+            "tb.repo.source.skills": "Skills（skills.sh）",
+            "tb.repo.source.mcp": "MCP 官方仓库",
+            "tb.mcp.repoHint": "搜索 MCP 官方仓库 registry.modelcontextprotocol.io（回车开始搜索）",
+            "tb.mcp.sourceHint": "搜索官方 MCP Registry（registry.modelcontextprotocol.io）：远程 server 可一键接入，含认证字段的请到 设置 › MCP 添加",
+            "tb.group.mcpRepo": "MCP 仓库结果",
+            "tb.mcp.connectedBadge": "已接入",
+            "tb.mcp.noRemote": "该 server 没有远程端点，请用命令行/包方式接入",
+            "tb.mcp.add.ok": "已接入 MCP server「{name}」（{scope}）；MCP 页签刷新可见",
+            "tb.mcp.add.fieldsHint": "（需要认证字段，请到 设置 › MCP 添加）",
+            "tb.action.add": "接入",
+            "tb.action.addRefer": "参照接入",
+            "tb.copyUrl": "复制 URL",
+            "tb.tpl.mcp.addRefer": "请把 MCP server {name} 接入 pi 的 mcp.json（{scope}）：远程 URL {url}，传输 {transport}。",
+            "tb.tpl.mcp.addReferPkg": "请把 MCP server {name} 接入 pi 的 mcp.json（{scope}）：命令 `npx -y {command}`。",
             "tb.empty.appsHint": "输入关键词搜索功能（空 = 常用置顶项）",
             "tb.repo.directInstall": "直接安装任意源",
             "tb.repo.directInstall.ph": "owner/repo · owner/repo@skill · npm 包名 · 任意 URL",
@@ -22250,6 +22295,21 @@
             "tb.empty.noHelper": "aiti-helper is not installed (help points unavailable)",
             "tb.empty.noAppCenter": "aiti-app-center is not installed (actions unavailable)",
             "tb.empty.repoHint": "Search the skills.sh aggregate index (skills repos across GitHub; press Enter)",
+            "tb.repo.source": "Source",
+            "tb.repo.source.skills": "Skills (skills.sh)",
+            "tb.repo.source.mcp": "MCP registry",
+            "tb.mcp.repoHint": "Search the official MCP registry (registry.modelcontextprotocol.io); press Enter",
+            "tb.mcp.sourceHint": "Search the official MCP Registry (registry.modelcontextprotocol.io): remote servers connect in one click; servers needing auth fields go through Settings › MCP",
+            "tb.group.mcpRepo": "MCP registry results",
+            "tb.mcp.connectedBadge": "connected",
+            "tb.mcp.noRemote": "No remote endpoint — connect via the package command line instead",
+            "tb.mcp.add.ok": "MCP server \"{name}\" added ({scope}); refresh the MCP tab to see it",
+            "tb.mcp.add.fieldsHint": "(needs auth fields — add it via Settings › MCP)",
+            "tb.action.add": "Connect",
+            "tb.action.addRefer": "How to connect",
+            "tb.copyUrl": "Copy URL",
+            "tb.tpl.mcp.addRefer": "Add the MCP server {name} to pi's mcp.json ({scope}): remote URL {url}, transport {transport}.",
+            "tb.tpl.mcp.addReferPkg": "Add the MCP server {name} to pi's mcp.json ({scope}): command `npx -y {command}`.",
             "tb.empty.appsHint": "Type to search actions (empty = pinned favourites)",
             "tb.repo.directInstall": "Install any source",
             "tb.repo.directInstall.ph": "owner/repo · owner/repo@skill · npm name · any URL",

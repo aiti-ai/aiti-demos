@@ -27,6 +27,9 @@
       ],
       "@demo/*": [
         "./*"
+      ],
+      "@aiti-ai/ext-shared/*": [
+        "./generated/ext-shared/*.ts"
       ]
     },
     "target": "ES2017",

@@ -237,7 +237,71 @@ async function skillsRoute(request: MockRequest): Promise<Response> {
     return json({ results: results.length ? results : SKILL_SEARCH_RESULTS.slice(0, 4) });
   }
   if (sub === "check") return json({ results: [] });
+  if (sub === "preview") {
+    // Toolbox 0.2.0: per-package manual preview (the search API carries no
+    // description; the real host pulls the SKILL.md via the skills CLI).
+    await delay(500);
+    const body = await request.json<{ package?: string }>();
+    const name = (body.package ?? "").split("@").pop() || body.package || "skill";
+    return json({
+      description: `# ${name}\n\nUse this skill when the user asks for “${name}” work.\n\n## Steps\n\n1. Read the task and pick the smallest matching path.\n2. Apply the checklist below before answering.\n3. Summarize what changed and what to verify next.\n\n## Checklist\n\n- Inputs validated\n- Output format agreed\n- Follow-ups listed\n`,
+    });
+  }
+  if (sub === "content") {
+    // Installed-skill body view: the demo catalog has no real SKILL.md files.
+    const body = await request.json<{ filePath?: string }>();
+    const skill = skillsState.skills.find((candidate) => candidate.filePath === body.filePath);
+    return json({ content: `# ${skill?.name ?? "Demo skill"}\n\n${skill?.description ?? "Static demo placeholder — the real SKILL.md lives on the machine that installed the skill."}\n` });
+  }
   return error(demoOnlyMessage(), 501);
+}
+
+/** Official MCP registry (registry.modelcontextprotocol.io) — canned server
+ *  search for the toolbox 0.2.0 registry source. Entries are fictional
+ *  demo-labs servers in the real registry response shape. */
+const MCP_REGISTRY_RESULTS = [
+  {
+    name: "demo-labs/fetch",
+    title: "Fetch",
+    description: "HTTP fetch server — pull pages and JSON APIs into the session.",
+    version: "1.4.2",
+    remote: { type: "http", url: "https://mcp.demo-labs.dev/fetch" },
+    repository: "https://github.com/demo-labs/fetch-mcp",
+    websiteUrl: "https://demo-labs.dev/fetch",
+    packages: ["npm:@demo-labs/fetch-mcp"],
+  },
+  {
+    name: "demo-labs/memory",
+    title: "Memory",
+    description: "Knowledge-graph memory store with project-scoped namespaces.",
+    version: "0.9.3",
+    remote: { type: "stdio", url: "" },
+    repository: "https://github.com/demo-labs/memory-mcp",
+    packages: ["npm:@demo-labs/memory-mcp"],
+  },
+  {
+    name: "demo-labs/git-inspect",
+    title: "Git Inspect",
+    description: "Read-only git inspection tools for review workflows.",
+    version: "2.1.0",
+    remote: { type: "stdio", url: "" },
+    repository: "https://github.com/demo-labs/git-inspect-mcp",
+    packages: [],
+  },
+];
+
+async function mcpRoute(request: MockRequest): Promise<Response> {
+  if (request.segments[2] === "search" && request.method === "POST") {
+    await delay(600);
+    const body = await request.json<{ query?: string }>();
+    const query = (body.query ?? "").toLowerCase();
+    const results = MCP_REGISTRY_RESULTS.filter((server) => !query || `${server.name} ${server.title} ${server.description}`.toLowerCase().includes(query));
+    return json({ results: results.length ? results : MCP_REGISTRY_RESULTS.slice(0, 3) });
+  }
+  // GET list and unmocked verbs: 404 lets the recorded replay table keep
+  // answering GET /api/mcp; writes surface the demo-only message.
+  if (request.method !== "GET") return error(demoOnlyMessage(), 501);
+  return error("Not found", 404);
 }
 
 async function pluginsRoute(request: MockRequest): Promise<Response> {
@@ -293,6 +357,7 @@ export async function settingsRoutes(request: MockRequest): Promise<Response> {
       return json(usageReport(body.providerId ?? ""));
     }
     case "skills": return skillsRoute(request);
+    case "mcp": return mcpRoute(request);
     case "plugins": return pluginsRoute(request);
     case "subagents": return subagentsRoute(request);
     case "tools": {

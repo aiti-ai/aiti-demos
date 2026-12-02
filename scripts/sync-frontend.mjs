@@ -119,6 +119,17 @@ for (const rel of ["lib/subagent-extension.ts", "lib/terminal-manager.ts"]) {
   if (existsSync(stub)) cpSync(stub, join(generated, rel));
 }
 
+// Client utilities the synced UI imports from @aiti-ai/ext-shared. The npm
+// release of that package can lag main (new exports land in _shared first),
+// so copy the real sources (pure client modules, no node builtins) and let
+// the tsconfig "paths" alias resolve the package to them.
+mkdirSync(join(generated, "ext-shared"), { recursive: true });
+for (const f of ["file-name.ts", "file-type-icons.ts", "dock-icons.ts"]) {
+  const src = join(sourceRoot, "extensions", "_shared", f);
+  if (!existsSync(src)) throw new Error(`missing ext-shared client utility: ${f}`);
+  cpSync(src, join(generated, "ext-shared", f));
+}
+
 // Public assets referenced by the UI (served from /icons and /provider-icons.svg).
 rmSync(join(demoDir, "public", "icons"), { recursive: true, force: true });
 cpSync(join(sourceRoot, "public", "icons"), join(demoDir, "public", "icons"), { recursive: true });
