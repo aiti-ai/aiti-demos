@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build and publish the static showcase to demo.aiti.pw on this host.
+# Build and publish the static export to a self-hosted static root (optional).
 #
 #   bash scripts/deploy-demo.sh            # build + rsync + reload nginx
 #   bash scripts/deploy-demo.sh --skip-build
@@ -30,4 +30,4 @@ sudo mkdir -p "$TARGET"
 sudo rsync -a --delay-updates --delete-after "$HERE/out/" "$TARGET/"
 sudo nginx -t
 sudo systemctl reload nginx
-echo "[demo] published to https://demo.aiti.pw/ (root: $TARGET)"
+echo "[demo] published to the local static root: $TARGET"

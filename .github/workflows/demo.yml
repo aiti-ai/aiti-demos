@@ -1,8 +1,7 @@
 name: Demo
 
 # Builds the static showcase and publishes it to two targets:
-#   · primary  https://demo.aiti.pw    — EdgeOne Makers (`edgeone` job; the LAN
-#     operator host serves the same out/ from nginx);
+#   · primary  https://demo.aiti.pw    — EdgeOne Makers (`edgeone` job);
 #   · backup   https://demo-gh.aiti.pw — GitHub Pages (`deploy` job; custom domain
 #     in repo Settings → Pages, recorded in public/CNAME). The Pages deployment is
 #     kept on purpose: it is an independent copy if EdgeOne/DNS misbehaves.

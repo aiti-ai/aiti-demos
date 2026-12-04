@@ -29,8 +29,8 @@ const arg = (name, fallback) => {
 };
 const runs = Number(arg("runs", "1"));
 const urlArg = arg("url");
-// --resolve-ip: pin the host to an address (measure the Pages copy from a LAN
-// whose DNS points at the operator host).
+// --resolve-ip: pin the host to an address (measure a deploy when local DNS
+// resolves the domain elsewhere).
 const resolveIp = arg("resolve-ip");
 
 const MIME = {

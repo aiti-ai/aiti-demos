@@ -11,7 +11,6 @@ Both are published by `.github/workflows/demo.yml` on every push to `main`.
 |---|---|
 | Primary entry | `https://demo.aiti.pw` → EdgeOne Makers (custom domain on the `aiti-demos-cn` project) |
 | Backup entry | `https://demo-gh.aiti.pw` → GitHub Pages (custom domain in repo Settings → Pages; `public/CNAME`) |
-| LAN copy | the operator host's nginx serves the same `out/` at `demo.aiti.pw` (`scripts/deploy-demo.sh`) |
 | Makers project | `aiti-demos-cn` · area `global` · provider `Upload` (direct upload) |
 | Makers project id | `makers-3eufsxrmkaux` |
 | Console | `console.cloud.tencent.com/edgeone/pages/project/makers-3eufsxrmkaux` |
