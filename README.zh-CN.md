@@ -125,7 +125,7 @@ scripts/                 同步、扩展层、审计、覆盖检查、tour、部
 ## 文档
 
 - 文档站: <https://aiti.pw/>
-- 扩展注册表: <https://aiti.pw/extensions.html> · 机器可读 <https://aiti.pw/extensions.json>
+- 扩展注册表: <https://aiti.pw/extensions/> · 机器可读 <https://aiti.pw/extensions.json>
 - 本演示的内部方案（中文）：策略仓中的 aiti-demos 方案文档
 
 ## License
