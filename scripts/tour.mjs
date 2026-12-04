@@ -19,8 +19,8 @@ const outDir = join(demoDir, "out");
 const args = process.argv.slice(2);
 const urlArg = args.find((a) => a.startsWith("--url="))?.slice("--url=".length)
   ?? (args.includes("--url") ? args[args.indexOf("--url") + 1] : undefined);
-// --resolve-ip: pin the host to one address (e.g. test the Pages copy from a LAN
-// where DNS points at the operator host instead).
+// --resolve-ip: pin the host to one address (e.g. test a deploy when local DNS
+// resolves the domain elsewhere).
 const resolveIp = args.find((a) => a.startsWith("--resolve-ip="))?.slice("--resolve-ip=".length)
   ?? (args.includes("--resolve-ip") ? args[args.indexOf("--resolve-ip") + 1] : undefined);
 

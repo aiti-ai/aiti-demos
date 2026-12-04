@@ -58,13 +58,13 @@ npm run extensions           # rebuild the static extension tier from ../aiti-ai
 npm run audit                # fixture / secret audit (paths, tokens, private IPs)
 npm run tour                 # Playwright regression against out/
 npm run perf                 # boot-performance run (requests / JS / ready time)
-npm run deploy               # optional: also publish to this host's nginx copy
+npm run deploy               # optional: publish the export to a self-hosted static root
 ```
 
 ## Deployment
 
-`demo.aiti.pw` is the primary demo (EdgeOne Makers CDN; the operator host's nginx serves the same
-`out/` on the LAN). **`demo-gh.aiti.pw` is a GitHub Pages backup** of the identical build — kept on
+`demo.aiti.pw` is the primary demo (EdgeOne Makers CDN). **`demo-gh.aiti.pw` is a GitHub Pages
+backup** of the identical build — kept on
 purpose so the demo survives an EdgeOne/DNS outage. The `Demo` workflow produces both on every push
 to `main`:
 
@@ -80,8 +80,8 @@ Two notes about the CI build: extension client bundles come from the published n
 are not on npm still appear in the catalog without a client; and the export runs with an empty base
 path because both custom domains serve from the root (`public/CNAME`).
 
-`scripts/deploy-demo.sh` still exists for publishing the same `out/` to a local nginx copy (useful on
-a LAN where DNS points at the operator host).
+`scripts/deploy-demo.sh` publishes the same `out/` to a self-hosted static root. The export has no
+server-side runtime, so any static host works; `docs/edgeone-deploy.md` covers the CDN specifics.
 
 ### Boot performance
 
@@ -101,10 +101,10 @@ idle priority, so they never compete with the demo's own boot.
 populated, request count, JS transfer, and whether the batch bundle is in use); pass `--url` and
 `--resolve-ip` to measure a deployed copy through a pinned address.
 
-When the demo is published to a local nginx (`scripts/deploy-demo.sh`), `deploy/aiti-demos.conf`
-caches the hashed build output for a year and gives the recorded `/api/*` and `/demo-files/*` trees a
-10-minute TTL, so a reload reuses ~30 extension assets instead of revalidating them. GitHub Pages
-ignores those headers and pins its own (10 minutes) for the public copy.
+`deploy/aiti-demos.conf` is a reference nginx config for self-hosting the export: it caches the
+hashed build output for a year and gives the recorded `/api/*` and `/demo-files/*` trees a 10-minute
+TTL, so a reload reuses ~30 extension assets instead of revalidating them. GitHub Pages ignores those
+headers and pins its own (10 minutes).
 
 ## How it is built
 

@@ -58,13 +58,12 @@ npm run extensions           # 从 ../aiti-ai/extensions 重建静态扩展层
 npm run audit                # fixture / 密钥审计（路径、token、内网 IP）
 npm run tour                 # 对 out/ 跑 Playwright 回归
 npm run perf                 # 启动性能测量（首绘 / 请求数 / JS 体积 / 就绪时间）
-npm run deploy               # 可选：同时发布到本机 nginx 副本
+npm run deploy               # 可选：把导出发布到自建静态根目录
 ```
 
 ## 部署
 
-`demo.aiti.pw` 是主演示站（EdgeOne Makers CDN；本机 nginx 在内网提供同一份 `out/`）。
-**`demo-gh.aiti.pw` 是 GitHub Pages 备份**，与主站是同一份构建——故意保留，EdgeOne/DNS 出问题时
+`demo.aiti.pw` 是主演示站（EdgeOne Makers CDN）。**`demo-gh.aiti.pw` 是 GitHub Pages 备份**，与主站是同一份构建——故意保留，EdgeOne/DNS 出问题时
 演示站仍可用。每次 push 到 `main`，`Demo` workflow 同时产出两个目标：
 
 1. 检出本仓 **以及** `aiti-ai/aiti-ai`（界面从它同步）；
@@ -75,7 +74,7 @@ npm run deploy               # 可选：同时发布到本机 nginx 副本
 
 CI 构建的两点说明：扩展 client bundle 取自 npm 已发布 tarball（`AITI_DIST_SOURCE=npm`），因为全新克隆没有构建好的 `dist/`——只在包内分发、未上 npm 的扩展仍会出现在目录里，但没有 client；导出使用空 basePath，因为两个自定义域都在根路径服务（`public/CNAME`）。
 
-`scripts/deploy-demo.sh` 仍保留，用于把同一份 `out/` 同步到本机 nginx 副本（内网 DNS 指向本机时有用）。
+`scripts/deploy-demo.sh` 可以把同一份 `out/` 发布到自建静态根目录——导出是纯静态产物，不依赖服务端；CDN 相关细节见 `docs/edgeone-deploy.md`。
 
 ### 启动性能
 
@@ -88,11 +87,11 @@ CI 构建的两点说明：扩展 client bundle 取自 npm 已发布 tarball（`
 100 个请求 / 10MB）。第三方统计（百度 + Counterscale）改为 `load` 之后空闲加载，不与界面抢连接。
 
 `npm run perf` 用于测量（首次内容绘制、DOMContentLoaded、侧栏会话出现的时刻、请求数、JS 传输量、
-是否命中批量 bundle）；加 `--url` 与 `--resolve-ip` 可测线上副本（绕过内网 DNS）。
+是否命中批量 bundle）；加 `--url` 与 `--resolve-ip` 可测线上副本（可指定解析地址）。
 
-发布到本机 nginx 时（`scripts/deploy-demo.sh`），`deploy/aiti-demos.conf` 对带 hash 的构建产物设一年
-immutable，对 `/api/*`、`/demo-files/*` 这两个静态 mock 树设 10 分钟 TTL，刷新时约 30 个扩展资源直接复用
-而不再逐个复验。GitHub Pages 会忽略这些头，public 副本用它自己的 10 分钟缓存。
+`deploy/aiti-demos.conf` 是自建托管时的 nginx 参考配置：对带 hash 的构建产物设一年 immutable，
+对 `/api/*`、`/demo-files/*` 这两个静态 mock 树设 10 分钟 TTL，刷新时约 30 个扩展资源直接复用而
+不再逐个复验。GitHub Pages 会忽略这些头，用它自己的 10 分钟缓存。
 
 ## 实现方式
 
