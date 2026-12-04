@@ -1,8 +1,11 @@
 name: Demo
 
-# Builds the static showcase and publishes it to GitHub Pages, which serves it at
-# https://demo.aiti.pw (custom domain; repo Settings → Pages → Source: GitHub
-# Actions, CNAME recorded in public/CNAME).
+# Builds the static showcase and publishes it to two targets:
+#   · primary  https://demo.aiti.pw    — EdgeOne Makers (`edgeone` job; the LAN
+#     operator host serves the same out/ from nginx);
+#   · backup   https://demo-gh.aiti.pw — GitHub Pages (`deploy` job; custom domain
+#     in repo Settings → Pages, recorded in public/CNAME). The Pages deployment is
+#     kept on purpose: it is an independent copy if EdgeOne/DNS misbehaves.
 #
 # The build needs the aiti-ai source tree: the UI is synced from it and the
 # extension tier is copied from its packages. It is checked out next to this repo
@@ -78,6 +81,13 @@ jobs:
       # installs cleanly locally). The lockfile still pins every version; this
       # step only lets npm repair that subtree instead of refusing to install.
       - run: npm install --no-audit --no-fund
+      # The Pages artifact carries a CNAME for the backup domain. A stale value
+      # (e.g. pointing at the primary) would make GitHub retarget/verify the
+      # wrong host, so fail the build until the file matches the Pages setting.
+      - name: Verify the Pages backup domain
+        run: |
+          test "$(cat public/CNAME)" = "demo-gh.aiti.pw" || {
+            echo "::error::public/CNAME must be demo-gh.aiti.pw (the Pages backup domain)"; exit 1; }
       # prebuild: sync the UI from aiti-ai, rebuild the extension tier, snapshot
       # the repository files for the explorer, then next build → out/
       - run: npm run build
