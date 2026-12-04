@@ -1,22 +1,26 @@
-# EdgeOne Makers deployment (demo.aiti.pw)
+# EdgeOne Makers deployment (demo.aiti.pw) + GitHub Pages backup
 
-How the demo is published today, and the exact steps to move `demo.aiti.pw` from
-GitHub Pages to EdgeOne Makers once ICP filing for `aiti.pw` clears.
+How the demo is published today: **`demo.aiti.pw` is the primary entry on
+EdgeOne Makers**, and **`demo-gh.aiti.pw` is a GitHub Pages backup** of the same
+build (kept on purpose — an independent copy if EdgeOne or DNS misbehaves).
+Both are published by `.github/workflows/demo.yml` on every push to `main`.
 
 ## Current setup
 
 | Item | Value |
 |---|---|
-| Public entry | `https://demo.aiti.pw` → GitHub Pages (custom domain, `public/CNAME`) |
+| Primary entry | `https://demo.aiti.pw` → EdgeOne Makers (custom domain on the `aiti-demos-cn` project) |
+| Backup entry | `https://demo-gh.aiti.pw` → GitHub Pages (custom domain in repo Settings → Pages; `public/CNAME`) |
+| LAN copy | the operator host's nginx serves the same `out/` at `demo.aiti.pw` (`scripts/deploy-demo.sh`) |
 | Makers project | `aiti-demos-cn` · area `global` · provider `Upload` (direct upload) |
 | Makers project id | `makers-3eufsxrmkaux` |
 | Console | `console.cloud.tencent.com/edgeone/pages/project/makers-3eufsxrmkaux` |
-| Workflow | `.github/workflows/demo.yml` — `build` → `deploy` (Pages) + `edgeone` (Makers) |
+| Workflow | `.github/workflows/demo.yml` — `build` → `deploy` (Pages backup) + `edgeone` (Makers) |
 | Secret | `EDGEONE_API_TOKEN` (account-level Makers API token, max 1 year) |
 
-Both targets publish from the same build. The `edgeone` job is skipped when the
-secret is missing or the run is a pull request, so the Pages path never depends
-on it.
+Both targets publish from the same build, and the Pages `deploy` job is **kept
+on purpose** (the backup). The `edgeone` job is skipped when the secret is
+missing or the run is a pull request, so the Pages path never depends on it.
 
 ### The 25 MB per-file cap (and why nothing is dropped any more)
 
@@ -87,43 +91,40 @@ On mainland networks, `<project>.edgeone.cool` only answers with a **preview
 link** (`?eo_token=…`, valid 3 hours); plain requests return `401`. Do not share
 it as the site URL. A custom domain is required for public access.
 
-## Switching `demo.aiti.pw` to EdgeOne
+## GitHub Pages backup (`demo-gh.aiti.pw`)
 
-Do this only after the ICP filing for `aiti.pw` is approved.
+The demo used to be served by Pages at `demo.aiti.pw`; after the EdgeOne switch
+the Pages deployment was **not** removed — it now serves the backup domain:
 
-1. **Bind the domain** — console → `aiti-demos-cn` → 域名管理 → add
-   `demo.aiti.pw`. Confirm the acceleration area includes mainland China (the
-   project is `global`). Copy the CNAME target EdgeOne shows.
-2. **Repoint DNS** — change `demo.aiti.pw` from `aiti-ai.github.io` to the EdgeOne
-   CNAME target. Keep TTL low until the certificate is issued.
-3. **Remove the Pages custom domain** — repository Settings → Pages → clear the
-   custom domain. A CNAME can only point at one place; leaving it set makes
-   GitHub keep trying to verify a domain it no longer serves.
-4. **Delete `public/CNAME`** — otherwise every build copies it into `out/` again.
+- Pages source: **GitHub Actions** (`build_type: workflow`), custom domain
+  `demo-gh.aiti.pw`, HTTPS enforced (GitHub-issued certificate, auto-renewed);
+- DNS: `demo-gh.aiti.pw` → `aiti-ai.github.io` (CNAME);
+- the build artifact carries `public/CNAME` = `demo-gh.aiti.pw`; a build step
+  fails if that file drifts (a stale value makes GitHub retarget the domain);
+- `https://demo.aiti.pw` must **not** be the Pages custom domain — it points at
+  EdgeOne, and GitHub cannot serve a domain whose DNS it does not own.
 
-Certificate: EdgeOne issues and renews its own DV certificate for the bound
-domain. It is independent from the one GitHub issues; nothing needs to be
-imported or shared.
+The Pages artifact is uploaded from the **unpruned** build (before the 25 MB
+prune step), so the backup always has the complete extension tier; the EdgeOne
+artifact is the pruned rebuild. Do not "simplify" the workflow by dropping the
+Pages job or the full-build/pruned-build split: that removes the backup and
+forces the 25 MB cap on the primary tier.
 
-### After the switch: reduce the workflow to one target
+## Rollback to Pages as the primary
 
-Once EdgeOne serves the domain, Pages is redundant. Delete from
-`.github/workflows/demo.yml`:
+If EdgeOne misbehaves, both of these are valid:
 
-- the `deploy` job and its `actions/deploy-pages` step;
-- `actions/configure-pages` and `actions/upload-pages-artifact` in `build`;
-- the "full build for Pages, pruned rebuild for EdgeOne" split — one pruned build
-  is enough, so `prune-oversize-extensions.mjs` can run before the single
-  `npm run build`.
-
-Then keep `aiti-ai.github.io/aiti-demos` as a read-only fallback (Pages still
-serves the repository path without a custom domain).
+1. **Same domain**: change the Pages custom domain back to `demo.aiti.pw`
+   (Settings → Pages), point its DNS at `aiti-ai.github.io`, and update
+   `public/CNAME`. The EdgeOne project can stay bound (unused) for a later
+   switch-back.
+2. **Backup domain**: leave EdgeOne alone and share `https://demo-gh.aiti.pw`
+   — it already serves the current build and needs no changes.
 
 ## Rollback
 
-If EdgeOne misbehaves, point DNS back to `aiti-ai.github.io` and re-add the
-custom domain in Settings → Pages. Both the old artifact and this document's
-step list stay valid.
+See "Rollback to Pages as the primary" above. The Pages artifact stays valid and
+the backup domain keeps serving without any action.
 
 ## Error codes seen so far
 

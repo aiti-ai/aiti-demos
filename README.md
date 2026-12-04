@@ -63,17 +63,22 @@ npm run deploy               # optional: also publish to this host's nginx copy
 
 ## Deployment
 
-`demo.aiti.pw` is served by **GitHub Pages**, built by the `Demo` workflow on every push to `main`:
+`demo.aiti.pw` is the primary demo (EdgeOne Makers CDN; the operator host's nginx serves the same
+`out/` on the LAN). **`demo-gh.aiti.pw` is a GitHub Pages backup** of the identical build — kept on
+purpose so the demo survives an EdgeOne/DNS outage. The `Demo` workflow produces both on every push
+to `main`:
 
 1. checks out this repo **and** `aiti-ai/aiti-ai` (the UI is synced from it);
 2. `npm run build` → sync frontend, build the extension tier, snapshot repo files, `next build` → `out/`;
 3. `npm run audit` (fixture / secret audit) and `npm run tour` (Playwright smoke test) must pass;
-4. uploads the Pages artifact and deploys it (main only; pull requests build without publishing).
+4. uploads the Pages artifact and deploys it to the Pages custom domain `demo-gh.aiti.pw`
+   (`public/CNAME`), then mirrors the same `out/` to the EdgeOne project (main only; pull requests
+   build without publishing).
 
 Two notes about the CI build: extension client bundles come from the published npm tarballs
 (`AITI_DIST_SOURCE=npm`) because a fresh clone has no built `dist/` — bundled-only extensions that
 are not on npm still appear in the catalog without a client; and the export runs with an empty base
-path because the custom domain serves from the root (`public/CNAME`).
+path because both custom domains serve from the root (`public/CNAME`).
 
 `scripts/deploy-demo.sh` still exists for publishing the same `out/` to a local nginx copy (useful on
 a LAN where DNS points at the operator host).
