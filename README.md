@@ -137,7 +137,7 @@ The demo reports page views like the docs site does: Baidu Analytics (`hm.js`, w
 ## Documentation
 
 - Documentation: <https://aiti.pw/>
-- Extension registry: <https://aiti.pw/extensions.html> · machine-readable <https://aiti.pw/extensions.json>
+- Extension registry: <https://aiti.pw/extensions/> · machine-readable <https://aiti.pw/extensions.json>
 - Internal plan for this demo (Chinese): `aiti-demos` plan in the policy workspace
 
 ## License
