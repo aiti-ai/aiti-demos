@@ -52,10 +52,20 @@ function seedProviderUsage(): void {
   }
 }
 
+/** Give the Git History page a repository to open on its first visit. */
+function seedGitHistoryRepo(): void {
+  try {
+    if (!window.localStorage.getItem("gh.repo")) window.localStorage.setItem("gh.repo", "/Users/demo/code/pi-web");
+  } catch {
+    // Storage unavailable: the page asks for a path and probes it.
+  }
+}
+
 if (typeof window !== "undefined" && !window.__piWebDemoInstalled) {
   window.__piWebDemoInstalled = true;
   openWelcomeSessionOnFirstVisit();
   seedProviderUsage();
+  seedGitHistoryRepo();
   const realFetch = window.fetch.bind(window);
   setRealFetch(realFetch);
 

@@ -28,8 +28,17 @@ import { channelsRoute } from "./channels";
 import { modelGatewayRoute } from "./model-gateway";
 import { updaterRoute } from "./updater";
 import { aitiHelperRoute } from "./aiti-helper";
+import { folderNestedGitRoute, gitOpsRoute } from "./git-ops";
+import { demoOnlyMessage } from "./unavailable";
 
 let demoCounter = 0;
+
+/** aiti-ai-speek's shared polyphone mapping (settings dialog reads/writes it). */
+let polyphoneRules: Array<{ from: string; to: string; regex?: boolean; note?: string }> = [
+  { from: "重庆", to: "chóng qìng", note: "city name" },
+  { from: "银行", to: "yín háng", note: "financial institution" },
+];
+let polyphoneRulesAt: number | null = null;
 
 type ExtensionManifest = Awaited<ReturnType<typeof loadExtensionManifest>>;
 type ManifestExtension = ExtensionManifest["extensions"][number];
@@ -104,6 +113,15 @@ function localeFiltered(manifest: ExtensionManifest): ExtensionManifest {
 
 export async function extensionsRoute(request: MockRequest): Promise<Response> {
   const action = request.segments[2];
+  // First-run / reconcile machinery: the static demo has nothing to install.
+  if (action === "boot-status") {
+    return json({ reconcile: { state: "idle", root: "/Users/demo/.pi/web", at: 0, count: 0 } });
+  }
+  if (action === "reconcile-deps") {
+    if (request.method === "POST") return json({ started: true });
+    return json({ status: { state: "idle" }, pkgDir: "/Users/demo/.pi/web" });
+  }
+  if (action === "client-errors") return json({ ok: true });
   // The manifest is 1.1MB of JSON: load it on the first request instead of
   // bundling it into the main chunk (see extension-manifest-loader.ts). The
   // response narrows ui.i18n to the current locale (see localeFiltered).
@@ -145,7 +163,40 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
   if (action === "aiti-model-gateway") return modelGatewayRoute(request);
   if (action === "aiti-channels") return channelsRoute(request);
   if (action === "aiti-updater") return updaterRoute(request);
+  if (action === "aiti-ai-speek") {
+    // The read-aloud extension's settings share a polyphone mapping file; the
+    // demo keeps one example rule in memory (TTS itself is not executed).
+    if (request.segments[3] === "polyphone" && request.segments[4] === "rules") {
+      if (request.method === "GET") {
+        return json({
+          ok: true,
+          rules: polyphoneRules,
+          updatedAt: polyphoneRulesAt,
+          path: "/Users/demo/.pi/web/data/aiti-ai-speek/polyphone-rules.json",
+        });
+      }
+      const body = await request.json<{ rules?: Array<{ from?: string; to?: string; regex?: boolean; note?: string }> }>();
+      if (!Array.isArray(body.rules)) return json({ ok: false, error: "body.rules must be an array" }, 400);
+      polyphoneRules = body.rules
+        .map((rule) => ({
+          from: String(rule?.from ?? "").trim(),
+          to: String(rule?.to ?? "").trim(),
+          ...(rule?.regex ? { regex: true } : {}),
+          ...(String(rule?.note ?? "").trim() ? { note: String(rule?.note).trim() } : {}),
+        }))
+        .filter((rule) => rule.from);
+      polyphoneRulesAt = Date.now();
+      return json({ ok: true, rules: polyphoneRules, updatedAt: polyphoneRulesAt });
+    }
+    // Speech generation / voices need a real host: acknowledge, then refuse
+    // with the demo notice so the UI shows its normal unavailable state.
+    return json({ ok: false, error: demoOnlyMessage() }, 200);
+  }
   if (action === "aiti-helper") return aitiHelperRoute(request);
+  // Shared git engine: folder GitBar / branch panel / commit graph and the
+  // git-history extension all read through this surface.
+  if (action === "aiti-git-ops") return gitOpsRoute(request);
+  if (action === "aiti-folder" && request.segments[3] === "nested-git") return folderNestedGitRoute(request);
   // The reference "demo" extension's self-check API (it is a real extension
   // bundle in the curated tier; its server hooks are replayed from constants).
   if (action === "demo") {

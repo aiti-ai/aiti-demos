@@ -83,6 +83,19 @@ async function modelsRoute(request: MockRequest): Promise<Response> {
     await delay(1200);
     return json({ completed: true, changed: false });
   }
+  if (sub === "disabled") return disabledModelsRoute(request);
+  if (sub === "default") {
+    // The star in the model selector: remember the default the demo page starts with.
+    if (request.method === "PUT") {
+      const body = await request.json<{ provider?: string; modelId?: string; thinkingLevel?: string }>();
+      return json({
+        ok: true,
+        ...(body.provider && body.modelId ? { defaultModel: { provider: body.provider, modelId: body.modelId } } : {}),
+        ...(body.thinkingLevel ? { defaultThinkingLevel: body.thinkingLevel } : {}),
+      });
+    }
+    return json({});
+  }
   if (sub === "enabled") {
     if (request.method === "GET") return json(recomputeEnabledView());
     const body = await request.json<{ op?: string; refs?: string[]; provider?: string; enabled?: boolean }>();
@@ -99,6 +112,91 @@ async function modelsRoute(request: MockRequest): Promise<Response> {
     return json(recomputeEnabledView());
   }
   return error("Not found", 404);
+}
+
+/**
+ * /api/models/disabled — the model wizard's enable/disable card (denylist
+ * semantics: every model is on unless it is explicitly listed). The demo keeps
+ * the list in memory so unchecking a model redraws the card immediately.
+ */
+interface DisabledModelRow { id: string; name: string; ref: string; enabled: boolean; contextWindow?: number }
+interface DisabledProviderView { id: string; name: string; kind: "builtin" | "custom"; enabledCount: number; models: DisabledModelRow[] }
+const disabledState = {
+  providers: [
+    { id: "demo", name: "Demo Gateway", kind: "custom" as const, models: [
+      { id: "demo-large", name: "Demo Large", ref: "demo/demo-large", enabled: true },
+      { id: "demo-small", name: "Demo Small", ref: "demo/demo-small", enabled: true },
+    ] },
+    { id: "claude-gateway", name: "Claude Gateway", kind: "custom" as const, models: [
+      { id: "claude-opus-5", name: "Claude Opus 5", ref: "claude-gateway/claude-opus-5", enabled: true, contextWindow: 1_000_000 },
+      { id: "claude-sonnet-5", name: "Claude Sonnet 5", ref: "claude-gateway/claude-sonnet-5", enabled: true, contextWindow: 1_000_000 },
+      { id: "claude-haiku-4-5", name: "Claude Haiku 4.5", ref: "claude-gateway/claude-haiku-4-5", enabled: true, contextWindow: 200_000 },
+    ] },
+    { id: "openai-codex", name: "OpenAI Codex", kind: "builtin" as const, models: [
+      { id: "gpt-5.5", name: "GPT-5.5", ref: "openai-codex/gpt-5.5", enabled: true },
+      { id: "gpt-5.3-codex-spark", name: "GPT-5.3 Codex Spark", ref: "openai-codex/gpt-5.3-codex-spark", enabled: true },
+      { id: "gpt-5.6-luna", name: "GPT-5.6 Luna", ref: "openai-codex/gpt-5.6-luna", enabled: true },
+    ] },
+    { id: "deepseek", name: "DeepSeek", kind: "builtin" as const, models: [
+      { id: "deepseek-flash", name: "DeepSeek Flash", ref: "deepseek/deepseek-flash", enabled: true },
+      { id: "deepseek-v4-pro", name: "DeepSeek V4 Pro", ref: "deepseek/deepseek-v4-pro", enabled: true },
+    ] },
+  ] as DisabledProviderView[],
+  stalePatterns: [] as string[],
+};
+
+function disabledModelsView() {
+  const providers = disabledState.providers.map((provider) => ({
+    ...provider,
+    models: provider.models.map((model) => ({ ...model })),
+    enabledCount: provider.models.filter((model) => model.enabled).length,
+  }));
+  const disabled = providers.flatMap((provider) => provider.models.filter((model) => !model.enabled).map((model) => model.ref));
+  const enabledTotal = providers.reduce((sum, provider) => sum + provider.enabledCount, 0);
+  const availableTotal = providers.reduce((sum, provider) => sum + provider.models.length, 0);
+  return {
+    allEnabled: disabled.length === 0,
+    disabled,
+    stalePatterns: [...disabledState.stalePatterns],
+    enabledTotal,
+    availableTotal,
+    providers,
+    settingsPath: "/Users/demo/.pi/agent/models.json",
+    editable: true,
+  };
+}
+
+/** Apply one denylist mutation; returns the 409 body when the last model would go. */
+function toggleDisabledReports(refs: Set<string>, enabled: boolean): Response | null {
+  const current = disabledModelsView();
+  const toggles = disabledState.providers.flatMap((provider) => provider.models).filter((model) => model.enabled !== enabled && refs.has(model.ref));
+  if (!enabled && current.enabledTotal - toggles.length < 1) {
+    return json({ error: "Keep at least one model enabled", reason: "last-model" }, 409);
+  }
+  for (const provider of disabledState.providers) {
+    for (const model of provider.models) if (refs.has(model.ref)) model.enabled = enabled;
+  }
+  return null;
+}
+
+async function disabledModelsRoute(request: MockRequest): Promise<Response> {
+  if (request.method === "GET" || request.method === "POST") return json(disabledModelsView());
+  const body = await request.json<{ op?: string; provider?: string; refs?: string[]; enabled?: boolean }>();
+  if (body.op === "models" && Array.isArray(body.refs)) {
+    const refused = toggleDisabledReports(new Set(body.refs), Boolean(body.enabled));
+    if (refused) return refused;
+  } else if (body.op === "provider" && body.provider) {
+    const provider = disabledState.providers.find((candidate) => candidate.id === body.provider);
+    const refused = toggleDisabledReports(new Set(provider?.models.map((model) => model.ref) ?? []), Boolean(body.enabled));
+    if (refused) return refused;
+  } else if (body.op === "clear") {
+    for (const provider of disabledState.providers) for (const model of provider.models) model.enabled = true;
+  } else if (body.op === "prune") {
+    disabledState.stalePatterns = [];
+  } else if (body.op === "resync") {
+    // Provider renames rewrite stored patterns; the demo stores refs, not patterns.
+  }
+  return json(disabledModelsView());
 }
 
 async function authRoute(request: MockRequest): Promise<Response> {
@@ -373,9 +471,55 @@ async function subagentsRoute(request: MockRequest): Promise<Response> {
   return error("Not found", 404);
 }
 
+/**
+ * /api/queue-modes — Settings › General's steering / follow-up modes. Session
+ * scoped choices are not shown; the demo keeps the global pair in memory.
+ */
+const queueModes = { steeringMode: "one-at-a-time" as "one-at-a-time" | "all", followUpMode: "all" as "one-at-a-time" | "all" };
+async function queueModesRoute(request: MockRequest): Promise<Response> {
+  if (request.method === "PUT") {
+    const body = await request.json<{ steeringMode?: string; followUpMode?: string }>();
+    if (body.steeringMode === "one-at-a-time" || body.steeringMode === "all") queueModes.steeringMode = body.steeringMode;
+    if (body.followUpMode === "one-at-a-time" || body.followUpMode === "all") queueModes.followUpMode = body.followUpMode;
+  }
+  return json({ ...queueModes });
+}
+
+/**
+ * /api/file-recents — the right dock's MRU list (Recent files / Recent folders).
+ * Seeded with the tutorial's own files so the dropdowns have something to open.
+ */
+const fileRecents: Array<{ path: string; kind: "file" | "folder"; at: number }> = [
+  { path: "/Users/demo/code/pi-web/README.md", kind: "file", at: Date.now() - 5 * 60_000 },
+  { path: "/Users/demo/code/pi-web/components/AppShell.tsx", kind: "file", at: Date.now() - 26 * 60_000 },
+  { path: "/Users/demo/code/pi-web/lib/format-duration.ts", kind: "file", at: Date.now() - 3 * 3600_000 },
+  { path: "/Users/demo/code/pi-web/examples/aiti-vite-demo", kind: "folder", at: Date.now() - 4 * 3600_000 },
+];
+async function fileRecentsRoute(request: MockRequest): Promise<Response> {
+  if (request.method === "GET") return json({ entries: fileRecents });
+  const body = await request.json<{ path?: string; kind?: "file" | "folder"; action?: string }>();
+  const path = typeof body.path === "string" ? body.path : "";
+  if (path) {
+    const kind = body.kind === "folder" ? "folder" : "file";
+    if (body.action === "forget") {
+      const index = fileRecents.findIndex((entry) => entry.path === path && entry.kind === kind);
+      if (index >= 0) fileRecents.splice(index, 1);
+    } else {
+      const existing = fileRecents.findIndex((entry) => entry.path === path && entry.kind === kind);
+      const entry: { path: string; kind: "file" | "folder"; at: number } = { path, kind, at: Date.now() };
+      if (existing >= 0) fileRecents.splice(existing, 1);
+      fileRecents.unshift(entry);
+      if (fileRecents.length > 20) fileRecents.length = 20;
+    }
+  }
+  return json({ entries: fileRecents });
+}
+
 export async function settingsRoutes(request: MockRequest): Promise<Response> {
   switch (request.segments[1]) {
     case "models": return modelsRoute(request);
+    case "queue-modes": return queueModesRoute(request);
+    case "file-recents": return fileRecentsRoute(request);
     case "auth": return authRoute(request);
     case "models-config": return modelsConfigRoute(request);
     case "provider-usage": {

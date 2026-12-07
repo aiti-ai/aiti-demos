@@ -57,6 +57,28 @@ const PROJECTS = [
 
 const BOOT_MS = Date.now() - 3 * 3600_000;
 
+/** The raw config.toml the Config tab displays (one project per bot). */
+const CONFIG_TOML = `[management]
+port = 9820
+
+[bridge]
+port = 9810
+
+[[projects]]
+name = "demo-bot"
+agent = "claudecode"
+work_dir = "/Users/demo/code/pi-web"
+heartbeat_enabled = true
+platforms = ["feishu", "bridge"]
+
+[[projects]]
+name = "release-watch"
+agent = "piweb"
+work_dir = "/Users/demo/code/pi-web"
+heartbeat_enabled = false
+platforms = ["dingtalk"]
+`;
+
 function botsPayload() {
   return {
     ok: true,
@@ -201,6 +223,45 @@ export async function channelsRoute(request: MockRequest): Promise<Response> {
       return json({ data: { projects: PROJECTS.map((p) => ({ name: p.name, agent_type: p.agent, platforms: p.platforms.map((x) => x.type), sessions_count: p.sessions_count, heartbeat_enabled: p.heartbeat_enabled })) } });
     }
   }
+
+  if (action === "log" && method === "GET") {
+    return json({
+      ok: true,
+      file: "/Users/demo/.local/share/cc-connect/cc-connect.log",
+      exists: true,
+      lines: [
+        "[cc-connect] management API listening on 127.0.0.1:9820",
+        "[cc-connect] bridge socket ready at /Users/demo/.cc-connect/cc.sock",
+        "[demo-bot] feishu: long connection established",
+        "[release-watch] dingtalk: long connection established",
+        "[demo-bot] agent turn finished in 3.2s",
+      ],
+    });
+  }
+
+  if (action === "config") {
+    if (method === "POST") {
+      return json({ ok: true, path: "/Users/demo/.cc-connect/config.toml", note: "Written back to config.toml — the static demo keeps the previous text; restart to apply in a real instance" });
+    }
+    return json({
+      ok: true,
+      cfg: {
+        management: { port: 9820 },
+        bridge: { port: 9810 },
+        projects: PROJECTS,
+      },
+      raw: CONFIG_TOML,
+    });
+  }
+
+  if (action === "bootstrap" && method === "POST") {
+    return json({ ok: true, created: false, config: "/Users/demo/.cc-connect/config.toml", note: "Static demo — a real instance writes a management-only config here" });
+  }
+
+  // Per-cwd model preference the bot wizard remembers (wizard model picker).
+  if (action === "model-pref-get") return json({ ok: true, cwd: "/Users/demo/code/pi-web", pref: null });
+  if (action === "model-pref-set" && method === "POST") return json({ ok: true });
+  if (action === "model-pref-clear" && method === "POST") return json({ ok: true });
 
   // ---- writes: nothing to operate in a static demo ------------------------
   if (method !== "GET") return json({ ok: false, error: demoOnlyMessage() }, 200);

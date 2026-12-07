@@ -261,6 +261,17 @@ export async function listDirectory(filePath: string): Promise<{ name: string; i
   const files = found.root === PROJECT_ROOT ? await shardView(found.relative) : await projectFiles(found.root);
   const prefix = found.relative ? `${found.relative}/` : "";
   const children = new Map<string, boolean>();
+  // The shard store holds one file per top-level directory: the root listing
+  // must surface those directories themselves (the root shard only carries the
+  // top-level files, so without this the explorer stops at the repository root).
+  if (found.root === PROJECT_ROOT && found.relative === "") {
+    const index = await loadShardIndex();
+    for (const shard of index.shards) {
+      if (shard.id === "root") continue;
+      const name = shard.id.startsWith("dot-") ? `.${shard.id.slice(4)}` : shard.id;
+      children.set(name, true);
+    }
+  }
   for (const file of files) {
     if (!file.path.startsWith(prefix)) continue;
     const rest = file.path.slice(prefix.length);

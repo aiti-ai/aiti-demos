@@ -33,6 +33,8 @@ import { extensionsRoute } from "./extensions";
 import { replayRoutes } from "./replay";
 import { attachTerminalStream, terminalRoutes } from "./terminal";
 import { hostingRoute } from "./session-hosting";
+import { sessionBackendsRoute } from "./session-backends";
+import { sessionStatsRoute, sessionUiStateRoute } from "./session-meta";
 
 type Handler = (request: MockRequest) => Promise<Response> | Response;
 
@@ -53,6 +55,10 @@ function sessionsPayload() {
 async function sessionsRoute(request: MockRequest): Promise<Response> {
   const [, , id, sub, entryId, leaf] = request.segments; // api / sessions / :id / ...
   if (!id) return json(sessionsPayload());
+  // Sidebar UI state and the agent switcher's stats live beside the session
+  // list, not under one id; handle them before the id lookup.
+  if (id === "ui-state") return sessionUiStateRoute(request);
+  if (id === "stats" && request.method === "POST") return sessionStatsRoute(request);
   if (id === "search") {
     const query = request.query("q") ?? "";
     if (query.length > 200) return error("Search query exceeds 200 characters", 400);
@@ -202,6 +208,10 @@ async function fileIndexRoute(request: MockRequest): Promise<Response> {
 }
 
 async function worktreesRoute(request: MockRequest): Promise<Response> {
+  if (request.method === "POST" && request.segments[2] === "query") {
+    const body = await request.json<{ cwd?: string }>();
+    request = new MockRequest(new URL(`/api/worktrees?cwd=${encodeURIComponent(body.cwd ?? "")}`, request.url), "GET", null, request.signal);
+  }
   if (request.method !== "GET") return error(demoOnlyMessage(), 501);
   const cwd = request.query("cwd");
   const root = projectRoot(cwd);
@@ -260,6 +270,7 @@ async function cwdRoute(request: MockRequest): Promise<Response> {
 
 const ROUTES: Record<string, Handler> = {
   sessions: sessionsRoute,
+  "session-backends": sessionBackendsRoute,
   agent: agentRoute,
   extensions: extensionsRoute,
   files: filesRoute,
@@ -274,8 +285,11 @@ const ROUTES: Record<string, Handler> = {
     return json({ currentVersion: version, latestVersion: version, updateAvailable: false, releaseUrl: `https://github.com/aiti-ai/aiti-ai/releases/tag/v${version}` });
   },
   git: async (request) => {
-    const cwd = request.query("cwd") ?? "";
-    if (request.segments[2] === "diff") return json(await gitDiff(request.query("path") ?? ""));
+    // POST /api/git/status and /api/git/diff carry { cwd } / { path } in the body;
+    // the GET aliases keep the query strings older callers used.
+    const body = request.method === "POST" ? await request.json<any>().catch(() => ({})) : {};
+    const cwd = request.query("cwd") ?? body?.cwd ?? "";
+    if (request.segments[2] === "diff") return json(await gitDiff(request.query("path") ?? body?.path ?? ""));
     return json(await gitStatus(cwd));
   },
   push: () => error("Push notifications are not available in the static demo", 404),

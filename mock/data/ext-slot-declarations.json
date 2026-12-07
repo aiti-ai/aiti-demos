@@ -35,7 +35,8 @@
     "aiti-proc-tree",
     "aiti-secret-vault",
     "aiti-updater",
-    "aiti-model-gateway"
+    "aiti-model-gateway",
+    "aiti-git-history"
   ],
   "sidebarExplorerDock": [
     "aiti-acp-agent",
@@ -127,6 +128,12 @@
     "aiti-ai-speek",
     "aiti-msg-share"
   ],
+  "commands": [
+    "aiti-ai-speek",
+    "aiti-folder",
+    "aiti-msg-share",
+    "aiti-containers"
+  ],
   "terminalDock": [
     "aiti-cmd"
   ],
@@ -141,11 +148,6 @@
   ],
   "pathPicker": [
     "aiti-folder"
-  ],
-  "commands": [
-    "aiti-folder",
-    "aiti-msg-share",
-    "aiti-containers"
   ],
   "banners": [
     "aiti-git-trace",
