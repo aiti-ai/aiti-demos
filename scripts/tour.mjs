@@ -171,7 +171,10 @@ try {
   });
   await check("git", async () => {
     // The folder dock reads the aiti-git-ops engine: dirty rows, branch sync
-    // state and the nested repository inside examples/.
+    // state and nested repositories. Two of them (vendor, patches) sit one
+    // level under the project root, so the tree shows their badges without
+    // expanding anything; examples/aiti-vite-demo and packages/aiti-bridge are
+    // the deeper ones.
     await go(base);
     await page.getByTitle("4 changed files").first().waitFor({ timeout: 30_000 });
     const bar = await page.evaluate(() => ({
@@ -180,12 +183,22 @@ try {
       branch: [...document.querySelectorAll("button, span")].some((el) => (el.textContent || "").trim() === "main"),
     }));
     if (!bar.push || !bar.pull || !bar.branch) throw new Error(`git bar incomplete: ${JSON.stringify(bar)}`);
-    await page.evaluate(() => {
-      const row = [...document.querySelectorAll("*")].find((el) => el.children.length === 0 && (el.textContent || "").trim() === "examples");
-      row?.click();
-    });
+    // Shallow nested repos: the root listing itself carries their badges.
     await page.waitForFunction(
-      () => [...document.querySelectorAll("[title]")].some((el) => /Nested git repository/.test(el.getAttribute("title") || "")),
+      () => [...document.querySelectorAll("[title]")].filter((el) => /Nested git repository/.test(el.getAttribute("title") || "")).length >= 2,
+      undefined,
+      { timeout: 30_000 },
+    );
+    // Deeper ones: expanding examples/packages adds aiti-vite-demo and aiti-bridge.
+    for (const dir of ["examples", "packages"]) {
+      await page.evaluate((name) => {
+        const row = [...document.querySelectorAll("*")].find((el) => el.children.length === 0 && (el.textContent || "").trim() === name);
+        row?.click();
+      }, dir);
+      await page.waitForTimeout(600);
+    }
+    await page.waitForFunction(
+      () => [...document.querySelectorAll("[title]")].filter((el) => /Nested git repository/.test(el.getAttribute("title") || "")).length >= 4,
       undefined,
       { timeout: 30_000 },
     );

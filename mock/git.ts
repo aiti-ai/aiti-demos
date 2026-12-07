@@ -7,8 +7,8 @@
  * with the unified diff from ./worktree-diff.
  */
 import type { GitFileDiffResponse, GitFileStatus, GitStatusResponse } from "@/lib/git-types";
-import { NESTED_REPO_ROOT, repoStateFor } from "./git-state";
-import { PROJECT_ROOT, WORKTREE_ROOT } from "./paths";
+import { allRepoRoots, projectRelative, repoStateFor } from "./git-state";
+import { PROJECT_ROOT } from "./paths";
 import { worktreePatchFor } from "./worktree-diff";
 
 export interface ChangedFile {
@@ -42,7 +42,7 @@ export async function gitStatus(cwd: string): Promise<GitStatusResponse> {
   const files: GitFileStatus[] = [];
   for (const entry of state.dirty) {
     const change = entry.xy === "??" ? "untracked" : "modified";
-    const patch = await worktreePatchFor(entry.path, change);
+    const patch = await worktreePatchFor(projectRelative(state, entry.path), change);
     additions += patch.additions;
     deletions += patch.deletions;
     files.push({ filePath: `${state.root}/${entry.path}`, ...statusOf(entry.xy) });
@@ -52,15 +52,19 @@ export async function gitStatus(cwd: string): Promise<GitStatusResponse> {
 
 async function patchFor(root: string, relative: string): Promise<{ patch: string; additions: number; deletions: number } | null> {
   const state = repoStateFor(root);
-  const entry = state?.dirty.find((file) => file.path === relative);
+  if (!state) return null;
+  const entry = state.dirty.find((file) => file.path === relative);
   if (!entry) return null;
-  return worktreePatchFor(relative, entry.xy === "??" ? "untracked" : "modified");
+  return worktreePatchFor(projectRelative(state, relative), entry.xy === "??" ? "untracked" : "modified");
 }
 
 export async function gitDiff(filePath: string): Promise<GitFileDiffResponse> {
-  for (const root of [PROJECT_ROOT, WORKTREE_ROOT, NESTED_REPO_ROOT]) {
-    if (!filePath.startsWith(`${root}/`)) continue;
-    const relative = filePath.slice(root.length + 1);
+  const normalized = filePath.replace(/\\/g, "/");
+  // Longest root first: a nested repository under vendor/ must win over the
+  // project root that also prefixes the path.
+  for (const root of allRepoRoots()) {
+    if (!normalized.startsWith(`${root}/`)) continue;
+    const relative = normalized.slice(root.length + 1);
     const change = (await changedFiles(root)).find((candidate) => candidate.path === relative);
     if (!change) return { supported: false };
     const patch = await patchFor(root, relative);
