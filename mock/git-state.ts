@@ -1,0 +1,384 @@
+/**
+ * In-memory git state for the demo project.
+ *
+ * The folder tree, its GitBar, the commit graph and the aiti-git-history
+ * extension all read through the aiti-git-ops engine. A static site has no
+ * repository, so this module is that repository: a small, fixed history plus a
+ * mutable worktree (stage / unstage / discard / commit all move it).
+ *
+ * The file contents behind these paths live in ./files (the repository
+ * snapshot); this module only owns metadata, exactly like git's own index does.
+ */
+import { PROJECT_BRANCH, PROJECT_ROOT, WORKTREE_BRANCH, WORKTREE_ROOT } from "./paths";
+
+/** A nested repository living inside the demo project (monorepo-style). */
+export const NESTED_REPO_ROOT = `${PROJECT_ROOT}/examples/aiti-vite-demo`;
+export const NESTED_REPO_NAME = "aiti-vite-demo";
+
+export interface DirtyFile {
+  /** porcelain v1 two-letter status (" M", "M ", "??", ...). */
+  xy: string;
+  path: string;
+}
+
+export interface DemoCommitFile {
+  path: string;
+  status: string;
+  additions: number;
+  deletions: number;
+  oldPath?: string;
+}
+
+export interface DemoCommit {
+  sha: string;
+  parents: string[];
+  author: string;
+  email: string;
+  date: string;
+  subject: string;
+  body?: string;
+  refs: string[];
+  files: DemoCommitFile[];
+}
+
+export interface DemoRefMeta {
+  sha: string;
+  ts: number;
+  up: string;
+}
+
+export interface DemoRepoState {
+  root: string;
+  current: string;
+  detached: boolean;
+  head: string;
+  branches: string[];
+  remotes: string[];
+  tags: string[];
+  branchMeta: Record<string, DemoRefMeta>;
+  aheadBehind: [number, number] | null;
+  dirty: DirtyFile[];
+  commits: DemoCommit[];
+}
+
+const MAINTAINER = { author: "Demo Maintainer", email: "demo@aiti.pw" };
+
+/** Newest first, like `git log`. Shas are stable so ?rev= links keep working. */
+const MAIN_COMMITS: DemoCommit[] = [
+  {
+    sha: "9f2c1ab7d4e0a6b8c1d2e3f4a5b6c7d8e9f0a1b2",
+    parents: ["4d8e302a1b7c6d5e9f0a2b3c4d5e6f7a8b9c0d1e"],
+    author: "Lin",
+    email: "lin@example.com",
+    date: "2026-12-06T09:41:00+08:00",
+    subject: "docs: tutorial tour for the git surfaces",
+    body: "Folder git bar, commit graph, nested repositories and the Git History page.",
+    refs: ["HEAD -> main", "origin/main"],
+    files: [
+      { path: "README.md", status: "M", additions: 18, deletions: 2 },
+      { path: "docs/git-surfaces.md", status: "A", additions: 96, deletions: 0 },
+    ],
+  },
+  {
+    sha: "4d8e302a1b7c6d5e9f0a2b3c4d5e6f7a8b9c0d1e",
+    parents: ["7c1b0a4d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b"],
+    author: "Ada Demo",
+    email: "ada@example.com",
+    date: "2026-12-05T18:12:00+08:00",
+    subject: "feat(history): file history with rename following",
+    body: "git log --follow with a status/numstat pair; merge commits stay at 0/0.",
+    refs: [],
+    files: [
+      { path: "extensions/aiti-git-history/client/src/lib/labels.ts", status: "A", additions: 74, deletions: 0 },
+      { path: "extensions/aiti-git-history/index.ts", status: "M", additions: 31, deletions: 4 },
+    ],
+  },
+  {
+    sha: "7c1b0a4d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b",
+    parents: ["2e6d94f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2", "9b3e518c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a"],
+    author: MAINTAINER.author,
+    email: MAINTAINER.email,
+    date: "2026-12-04T11:05:00+08:00",
+    subject: "Merge branch 'feat/session-timer'",
+    body: "",
+    refs: [],
+    files: [],
+  },
+  {
+    sha: "2e6d94f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c3d2",
+    parents: ["9b3e518c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a"],
+    author: "Ada Demo",
+    email: "ada@example.com",
+    date: "2026-12-03T16:48:00+08:00",
+    subject: "feat(session): live timer in the stats panel",
+    refs: ["feat/session-timer"],
+    files: [
+      { path: "components/SessionStats.tsx", status: "M", additions: 54, deletions: 9 },
+      { path: "lib/format-duration.ts", status: "A", additions: 22, deletions: 0 },
+    ],
+  },
+  {
+    sha: "9b3e518c7d6e5f4a3b2c1d0e9f8a7b6c5d4e3f2a",
+    parents: ["5a07c61e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a"],
+    author: MAINTAINER.author,
+    email: MAINTAINER.email,
+    date: "2026-12-02T10:27:00+08:00",
+    subject: "fix(session): keep queued messages after reconnect",
+    body: "The queue lives in the session file; a fresh page replay must not drop it.",
+    refs: ["fix/queue-recovery"],
+    files: [
+      { path: "components/ChatWindow.tsx", status: "M", additions: 41, deletions: 12 },
+      { path: "lib/pending-queue.ts", status: "M", additions: 8, deletions: 3 },
+    ],
+  },
+  {
+    sha: "5a07c61e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a",
+    parents: ["1f8e2d3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f"],
+    author: "Ada Demo",
+    email: "ada@example.com",
+    date: "2026-11-28T14:36:00+08:00",
+    subject: "feat(git-ops): unified git menu and commit graph",
+    refs: [],
+    files: [
+      { path: "extensions/_shared/git-ops-client/git-menu.tsx", status: "A", additions: 210, deletions: 0 },
+      { path: "extensions/_shared/git-ops-client/graph-view.tsx", status: "A", additions: 348, deletions: 0 },
+      { path: "extensions/_shared/git-ops-client/branch-panel.tsx", status: "M", additions: 62, deletions: 28 },
+    ],
+  },
+  {
+    sha: "1f8e2d3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f",
+    parents: ["8c4a0b2d6e8f1a3c5e7b9d0f2a4c6e8b0d1f3a5c"],
+    author: MAINTAINER.author,
+    email: MAINTAINER.email,
+    date: "2026-11-25T19:02:00+08:00",
+    subject: "chore: refresh the extension tier for the demo",
+    refs: ["tag: v0.21.0"],
+    files: [
+      { path: "extensions/demo/package.json", status: "M", additions: 2, deletions: 2 },
+      { path: "extensions/demo/dist/demo-client.mjs", status: "M", additions: 3, deletions: 3 },
+    ],
+  },
+  {
+    sha: "8c4a0b2d6e8f1a3c5e7b9d0f2a4c6e8b0d1f3a5c",
+    parents: ["3d9f7b1a5c2e8d4f6a0b3c7e9d1f5a8b2c4e6d0f"],
+    author: "Lin",
+    email: "lin@example.com",
+    date: "2026-11-22T08:55:00+08:00",
+    subject: "feat(folder): nested git repositories in the tree",
+    refs: [],
+    files: [
+      { path: "extensions/aiti-folder/client/src/nested-git.ts", status: "A", additions: 88, deletions: 0 },
+      { path: "extensions/aiti-folder/client/src/folder-browser.tsx", status: "M", additions: 120, deletions: 18 },
+    ],
+  },
+  {
+    sha: "3d9f7b1a5c2e8d4f6a0b3c7e9d1f5a8b2c4e6d0f",
+    parents: ["6b2e8d4f0a1c3e5d7f9b2a4c6e8d0f1a3b5c7e9d"],
+    author: "Ada Demo",
+    email: "ada@example.com",
+    date: "2026-11-18T17:31:00+08:00",
+    subject: "feat(models): wizard card for provider pairs",
+    refs: [],
+    files: [
+      { path: "extensions/aiti-model-wizard/client/src/multi-key-status.tsx", status: "M", additions: 46, deletions: 11 },
+    ],
+  },
+  {
+    sha: "6b2e8d4f0a1c3e5d7f9b2a4c6e8d0f1a3b5c7e9d",
+    parents: ["0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b"],
+    author: MAINTAINER.author,
+    email: MAINTAINER.email,
+    date: "2026-11-14T12:10:00+08:00",
+    subject: "docs: files, mentions and the editor",
+    refs: ["tag: v0.20.0"],
+    files: [
+      { path: "README.md", status: "M", additions: 42, deletions: 6 },
+      { path: "docs/files-and-editor.md", status: "A", additions: 88, deletions: 0 },
+    ],
+  },
+  {
+    sha: "0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b",
+    parents: [],
+    author: MAINTAINER.author,
+    email: MAINTAINER.email,
+    date: "2026-11-10T09:00:00+08:00",
+    subject: "feat(ui): workspace selector in the sidebar",
+    refs: [],
+    files: [
+      { path: "components/SessionSidebar.tsx", status: "M", additions: 73, deletions: 14 },
+      { path: "app/globals.css", status: "M", additions: 26, deletions: 2 },
+    ],
+  },
+];
+
+const ts = (iso: string) => Math.floor(Date.parse(iso) / 1000);
+
+function metaFor(commits: DemoCommit[], ref: string, up = ""): DemoRefMeta {
+  const commit = commits.find((row) => row.refs.some((r) => r === ref || r === `tag: ${ref}` || r === `HEAD -> ${ref}`)) ?? commits[0];
+  return { sha: commit.sha.slice(0, 12), ts: ts(commit.date), up };
+}
+
+const MAIN_HEAD = MAIN_COMMITS[0].sha;
+
+const NESTED_COMMITS: DemoCommit[] = [
+  {
+    sha: "d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3",
+    parents: ["a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0"],
+    author: "Ada Demo",
+    email: "ada@example.com",
+    date: "2026-11-20T15:24:00+08:00",
+    subject: "docs: how to embed the launcher",
+    refs: ["HEAD -> main"],
+    files: [{ path: "README.md", status: "M", additions: 9, deletions: 1 }],
+  },
+  {
+    sha: "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+    parents: [],
+    author: MAINTAINER.author,
+    email: MAINTAINER.email,
+    date: "2026-11-19T09:12:00+08:00",
+    subject: "chore: import the standalone vite example",
+    refs: [],
+    files: [
+      { path: "index.html", status: "A", additions: 19, deletions: 0 },
+      { path: "package.json", status: "A", additions: 16, deletions: 0 },
+      { path: "vite.config.js", status: "A", additions: 12, deletions: 0 },
+    ],
+  },
+];
+
+/** The mutable worktree states, keyed by repository root. */
+const REPO_STATES = new Map<string, DemoRepoState>();
+
+function initialState(root: string, commits: DemoCommit[], current: string, dirty: DirtyFile[], aheadBehind: [number, number] | null): DemoRepoState {
+  const branches = [...new Set([
+    current,
+    ...commits.flatMap((c) => c.refs
+      .filter((r) => !r.startsWith("tag:") && !r.startsWith("HEAD") && !r.startsWith("origin/"))
+      .map((r) => r.replace(/\s+$/, ""))),
+  ])].filter(Boolean);
+  const tags = commits.flatMap((c) => c.refs.filter((r) => r.startsWith("tag: ")).map((r) => r.slice(5)));
+  const remotes = ["origin/main"];
+  const branchMeta: Record<string, DemoRefMeta> = {};
+  for (const branch of branches) branchMeta[branch] = metaFor(commits, branch, branch === current ? "origin/main" : "");
+  for (const remote of remotes) branchMeta[remote] = metaFor(commits, remote.replace("origin/", ""));
+  for (const tag of tags) branchMeta[tag] = metaFor(commits, `tag: ${tag}`);
+  return {
+    root,
+    current,
+    detached: false,
+    head: commits[0].sha,
+    branches: branches.sort((a, b) => (a === current ? -1 : b === current ? 1 : a.localeCompare(b))),
+    remotes,
+    tags,
+    branchMeta,
+    aheadBehind,
+    dirty: [...dirty],
+    commits: [...commits],
+  };
+}
+
+REPO_STATES.set(PROJECT_ROOT, initialState(PROJECT_ROOT, MAIN_COMMITS, PROJECT_BRANCH, [
+  // A staged edit plus an unstaged one, so both buckets of the changes panel
+  // have rows; the two untracked files are the tutorial session's new module.
+  { xy: "M ", path: "README.md" },
+  { xy: " M", path: "components/AppShell.tsx" },
+  { xy: "??", path: "lib/format-duration.ts" },
+  { xy: "??", path: "lib/format-duration.test.mjs" },
+], [2, 1]));
+
+REPO_STATES.set(WORKTREE_ROOT, initialState(WORKTREE_ROOT, MAIN_COMMITS, WORKTREE_BRANCH, [], null));
+
+REPO_STATES.set(NESTED_REPO_ROOT, initialState(NESTED_REPO_ROOT, NESTED_COMMITS, "main", [
+  { xy: " M", path: "index.html" },
+], null));
+
+/** The repository that owns `cwd`, longest root first (nested repos win). */
+export function repoStateFor(cwd: string): DemoRepoState | null {
+  const wanted = (cwd || "").replace(/\\/g, "/").replace(/\/+$/, "");
+  if (!wanted) return null;
+  let best: DemoRepoState | null = null;
+  for (const state of REPO_STATES.values()) {
+    const matches = wanted === state.root || wanted.startsWith(`${state.root}/`);
+    if (matches && (!best || state.root.length > best.root.length)) best = state;
+  }
+  return best;
+}
+
+export function mainRepoState(): DemoRepoState {
+  return REPO_STATES.get(PROJECT_ROOT)!;
+}
+
+export function nestedRepoState(): DemoRepoState {
+  return REPO_STATES.get(NESTED_REPO_ROOT)!;
+}
+
+/** Direct child directories of `dir` that carry their own .git. */
+export function nestedReposFor(dir: string): { path: string; name: string }[] {
+  const wanted = (dir || "").replace(/\\/g, "/").replace(/\/+$/, "");
+  if (wanted === `${PROJECT_ROOT}/examples`) {
+    return [{ path: NESTED_REPO_ROOT, name: NESTED_REPO_NAME }];
+  }
+  return [];
+}
+
+export function stagePaths(state: DemoRepoState, paths: string[]): void {
+  const wanted = new Set(paths.map((p) => p.replace(/\\/g, "/")));
+  for (const file of state.dirty) {
+    if (!wanted.has(file.path)) continue;
+    if (file.xy === "??") file.xy = "A ";
+    else if (file.xy === " M") file.xy = "M ";
+  }
+}
+
+export function unstagePaths(state: DemoRepoState, paths: string[]): void {
+  const wanted = new Set(paths.map((p) => p.replace(/\\/g, "/")));
+  for (const file of state.dirty) {
+    if (!wanted.has(file.path)) continue;
+    if (file.xy[0] !== " ") file.xy = ` ${file.xy[1] === " " ? "M" : file.xy[1]}`;
+  }
+}
+
+export function discardPaths(state: DemoRepoState, paths: string[]): void {
+  const wanted = new Set(paths.map((p) => p.replace(/\\/g, "/")));
+  state.dirty = state.dirty.filter((file) => !wanted.has(file.path));
+}
+
+export function commitStaged(state: DemoRepoState, message: string): { ok: true; sha: string; summary: string } {
+  const staged = state.dirty.filter((file) => file.xy[0] !== " " && file.xy[0] !== "?");
+  const files = staged.map((file) => ({
+    path: file.path,
+    status: file.xy[0] === "A" ? "A" : "M",
+    additions: 1,
+    deletions: 0,
+  }));
+  const sha = `${Date.now().toString(16)}${"0".repeat(40)}`.slice(0, 40);
+  state.commits.unshift({
+    sha,
+    parents: [state.head],
+    author: "You (demo)",
+    email: "you@demo.local",
+    date: new Date().toISOString(),
+    subject: message,
+    body: "",
+    refs: ["HEAD -> main"],
+    files,
+  });
+  state.head = sha;
+  state.branchMeta[state.current] = { sha: sha.slice(0, 12), ts: Math.floor(Date.now() / 1000), up: "origin/main" };
+  state.dirty = state.dirty.filter((file) => !staged.includes(file));
+  return { ok: true, sha, summary: `[${state.current} ${sha.slice(0, 7)}] ${message} (${files.length} file${files.length === 1 ? "" : "s"})` };
+}
+
+/** Whole-worktree additions/deletions for the status chips. */
+export function dirtyTotals(state: DemoRepoState): { additions: number; deletions: number } {
+  let additions = 0;
+  let deletions = 0;
+  for (const file of state.dirty) {
+    if (file.xy === "??") additions += 1;
+    else if (file.path === "README.md") { additions += 2; deletions += 0; }
+    else if (file.path === "components/AppShell.tsx") { additions += 2; deletions += 10; }
+    else { additions += 3; deletions += 1; }
+  }
+  return { additions, deletions };
+}

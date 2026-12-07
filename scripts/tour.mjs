@@ -169,6 +169,43 @@ try {
     if (await files.count()) await files.click({ timeout: 5_000 });
     await page.getByText("README.md", { exact: false }).first().waitFor({ timeout: 20_000 });
   });
+  await check("git", async () => {
+    // The folder dock reads the aiti-git-ops engine: dirty rows, branch sync
+    // state and the nested repository inside examples/.
+    await go(base);
+    await page.getByTitle("4 changed files").first().waitFor({ timeout: 30_000 });
+    const bar = await page.evaluate(() => ({
+      push: Boolean(document.querySelector('[title="Push commits"]')),
+      pull: Boolean(document.querySelector('[title="Pull (ff-only)"]')),
+      branch: [...document.querySelectorAll("button, span")].some((el) => (el.textContent || "").trim() === "main"),
+    }));
+    if (!bar.push || !bar.pull || !bar.branch) throw new Error(`git bar incomplete: ${JSON.stringify(bar)}`);
+    await page.evaluate(() => {
+      const row = [...document.querySelectorAll("*")].find((el) => el.children.length === 0 && (el.textContent || "").trim() === "examples");
+      row?.click();
+    });
+    await page.waitForFunction(
+      () => [...document.querySelectorAll("[title]")].some((el) => /Nested git repository/.test(el.getAttribute("title") || "")),
+      undefined,
+      { timeout: 30_000 },
+    );
+  });
+  await check("backends", async () => {
+    // The new-session backend dropdown lists the extension-registered agents
+    // (ACP, pi spawn, ...) plus a disabled not-installed row.
+    await go(base);
+    await page.getByRole("button", { name: "New", exact: true }).first().click({ timeout: 10_000 });
+    await page.waitForFunction(
+      () => [...document.querySelectorAll("select")].some((select) => [...select.options].some((option) => /ACP: claude-code/.test(option.text))),
+      undefined,
+      { timeout: 30_000 },
+    );
+    const counts = await page.evaluate(() => {
+      const select = [...document.querySelectorAll("select")].find((candidate) => [...candidate.options].some((option) => /ACP: claude-code/.test(option.text)));
+      return { total: select ? select.options.length : 0, disabled: select ? [...select.options].filter((option) => option.disabled).length : 0 };
+    });
+    if (counts.total < 10 || counts.disabled < 1) throw new Error(`backend dropdown incomplete: ${JSON.stringify(counts)}`);
+  });
   await check("aiti-pw-entry", async () => {
     // The demo-only extension (extensions/demo-banner) puts a floating pill and a
     // permanent top-bar entry in place; both must point at the site.
@@ -191,8 +228,7 @@ try {
   await check("extension-tier", async () => {
     // Return to the app document first: earlier steps may have left the tab on a
     // viewer URL where the mock network layer is not installed.
-    await go(base);
-    // Data-level proof that the real extension tier loaded: the manifest answers
+    await go(base);    // Data-level proof that the real extension tier loaded: the manifest answers
     // with every catalogued extension and the host mounted extension entries.
     const tier = await page.evaluate(async () => {
       const res = await fetch("/api/extensions/manifest");
@@ -307,6 +343,22 @@ try {
     } else {
       console.log("[tour] skip aiti-toolbox panel (catalog-only in this tier)");
     }
+  });
+
+  await check("git-history", async () => {
+    // The git-history page reads the engine's history / branches / compare
+    // surfaces; it is lazy, so open it through the app center card (the real
+    // materialize path) and assert the recorded commit rows rendered.
+    await go(base);
+    await page.getByRole("button", { name: "App Center" }).first().click({ timeout: 10_000 });
+    await page.locator('[data-app-card="action:aiti-git-history:aiti-git-history-open"] button').first()
+      .click({ timeout: 10_000 });
+    await page.getByText("docs: tutorial tour for the git surfaces").first().waitFor({ timeout: 30_000 });
+    const tabs = await page.evaluate(() => ({
+      tabs: ["Commits", "File history", "Blame", "Compare", "Reflog"].every((label) => document.body.innerText.includes(label)),
+      branches: [...document.querySelectorAll("option")].some((option) => /feat\/session-timer/.test(option.textContent || "")),
+    }));
+    if (!tabs.tabs || !tabs.branches) throw new Error(`git-history chrome incomplete: ${JSON.stringify(tabs)}`);
   });
 } finally {
   await browser.close();
