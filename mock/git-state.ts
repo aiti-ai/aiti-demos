@@ -14,6 +14,11 @@ import { PROJECT_BRANCH, PROJECT_ROOT, WORKTREE_BRANCH, WORKTREE_ROOT } from "./
 /** A nested repository living inside the demo project (monorepo-style). */
 export const NESTED_REPO_ROOT = `${PROJECT_ROOT}/examples/aiti-vite-demo`;
 export const NESTED_REPO_NAME = "aiti-vite-demo";
+/** Shallow nested repositories: one level under the project root. */
+export const VENDOR_REPO_ROOT = `${PROJECT_ROOT}/vendor`;
+export const PATCHES_REPO_ROOT = `${PROJECT_ROOT}/patches`;
+/** A package with its own repository (deeper tree, still a normal submodule shape). */
+export const BRIDGE_REPO_ROOT = `${PROJECT_ROOT}/packages/aiti-bridge`;
 
 export interface DirtyFile {
   /** porcelain v1 two-letter status (" M", "M ", "??", ...). */
@@ -250,7 +255,7 @@ const NESTED_COMMITS: DemoCommit[] = [
 /** The mutable worktree states, keyed by repository root. */
 const REPO_STATES = new Map<string, DemoRepoState>();
 
-function initialState(root: string, commits: DemoCommit[], current: string, dirty: DirtyFile[], aheadBehind: [number, number] | null): DemoRepoState {
+function initialState(root: string, commits: DemoCommit[], current: string, dirty: DirtyFile[], aheadBehind: [number, number] | null, remotes: string[] = ["origin/main"]): DemoRepoState {
   const branches = [...new Set([
     current,
     ...commits.flatMap((c) => c.refs
@@ -258,9 +263,8 @@ function initialState(root: string, commits: DemoCommit[], current: string, dirt
       .map((r) => r.replace(/\s+$/, ""))),
   ])].filter(Boolean);
   const tags = commits.flatMap((c) => c.refs.filter((r) => r.startsWith("tag: ")).map((r) => r.slice(5)));
-  const remotes = ["origin/main"];
   const branchMeta: Record<string, DemoRefMeta> = {};
-  for (const branch of branches) branchMeta[branch] = metaFor(commits, branch, branch === current ? "origin/main" : "");
+  for (const branch of branches) branchMeta[branch] = metaFor(commits, branch, branch === current && remotes.includes("origin/main") ? "origin/main" : "");
   for (const remote of remotes) branchMeta[remote] = metaFor(commits, remote.replace("origin/", ""));
   for (const tag of tags) branchMeta[tag] = metaFor(commits, `tag: ${tag}`);
   return {
@@ -293,6 +297,97 @@ REPO_STATES.set(NESTED_REPO_ROOT, initialState(NESTED_REPO_ROOT, NESTED_COMMITS,
   { xy: " M", path: "index.html" },
 ], null));
 
+// ── Shallow nested repositories ───────────────────────────────────────────
+// These sit one level under the repository root (vendor, patches) so the tree
+// shows the nested-repository badge without expanding examples/ first.
+const VENDOR_COMMITS: DemoCommit[] = [
+  {
+    sha: "a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4",
+    parents: ["0f1e2d3c4b5a69788796a5b4c3d2e1f009182736"],
+    author: "Lin",
+    email: "lin@example.com",
+    date: "2026-11-29T10:18:00+08:00",
+    subject: "chore: sync the npm vendor mirror",
+    refs: ["HEAD -> main"],
+    files: [{ path: "npm/README.md", status: "M", additions: 4, deletions: 1 }],
+  },
+  {
+    sha: "0f1e2d3c4b5a69788796a5b4c3d2e1f009182736",
+    parents: [],
+    author: MAINTAINER.author,
+    email: MAINTAINER.email,
+    date: "2026-11-28T16:02:00+08:00",
+    subject: "chore: import the vendored npm tarball",
+    refs: [],
+    files: [
+      { path: "npm/aiti-ti-ddns-0.2.0.tgz", status: "A", additions: 0, deletions: 0 },
+      { path: "npm/README.md", status: "A", additions: 11, deletions: 0 },
+    ],
+  },
+];
+
+const PATCHES_COMMITS: DemoCommit[] = [
+  {
+    sha: "b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5",
+    parents: ["1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b"],
+    author: "Ada Demo",
+    email: "ada@example.com",
+    date: "2026-12-01T09:44:00+08:00",
+    subject: "patch: next 16.4.6 route-handler headers",
+    refs: ["HEAD -> main"],
+    files: [{ path: "next+16.4.6.patch", status: "A", additions: 38, deletions: 0 }],
+  },
+  {
+    sha: "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b",
+    parents: [],
+    author: MAINTAINER.author,
+    email: MAINTAINER.email,
+    date: "2026-11-26T14:20:00+08:00",
+    subject: "chore: add the agent-core race test",
+    refs: [],
+    files: [{ path: "pi-agent-core-race.test.mjs", status: "A", additions: 64, deletions: 0 }],
+  },
+];
+
+const BRIDGE_COMMITS: DemoCommit[] = [
+  {
+    sha: "c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+    parents: ["2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c"],
+    author: "Lin",
+    email: "lin@example.com",
+    date: "2026-11-27T11:07:00+08:00",
+    subject: "feat(bridge): register MCP shims at boot",
+    refs: ["HEAD -> release/0.2", "tag: bridge-v0.2.0"],
+    files: [
+      { path: "bin/aiti-mcp-register.mjs", status: "M", additions: 22, deletions: 6 },
+      { path: "bin/aiti-mcp-shim.cjs", status: "M", additions: 9, deletions: 3 },
+    ],
+  },
+  {
+    sha: "2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c",
+    parents: [],
+    author: MAINTAINER.author,
+    email: MAINTAINER.email,
+    date: "2026-11-24T18:35:00+08:00",
+    subject: "docs: bridge README and the shim contract",
+    refs: ["main"],
+    files: [{ path: "README.md", status: "M", additions: 17, deletions: 2 }],
+  },
+];
+
+REPO_STATES.set(VENDOR_REPO_ROOT, initialState(VENDOR_REPO_ROOT, VENDOR_COMMITS, "main", [
+  { xy: "??", path: "demo-sdk/README.md" },
+  { xy: "??", path: "demo-sdk/index.js" },
+], null, []));
+
+REPO_STATES.set(PATCHES_REPO_ROOT, initialState(PATCHES_REPO_ROOT, PATCHES_COMMITS, "main", [
+  { xy: "??", path: "0001-demo-widget.patch" },
+], null, []));
+
+REPO_STATES.set(BRIDGE_REPO_ROOT, initialState(BRIDGE_REPO_ROOT, BRIDGE_COMMITS, "release/0.2", [
+  { xy: "??", path: "demo-notes.md" },
+], null, ["origin/main"]));
+
 /** The repository that owns `cwd`, longest root first (nested repos win). */
 export function repoStateFor(cwd: string): DemoRepoState | null {
   const wanted = (cwd || "").replace(/\\/g, "/").replace(/\/+$/, "");
@@ -316,10 +411,26 @@ export function nestedRepoState(): DemoRepoState {
 /** Direct child directories of `dir` that carry their own .git. */
 export function nestedReposFor(dir: string): { path: string; name: string }[] {
   const wanted = (dir || "").replace(/\\/g, "/").replace(/\/+$/, "");
-  if (wanted === `${PROJECT_ROOT}/examples`) {
-    return [{ path: NESTED_REPO_ROOT, name: NESTED_REPO_NAME }];
-  }
-  return [];
+  const rows: Record<string, Array<{ path: string; name: string }>> = {
+    [PROJECT_ROOT]: [
+      { path: VENDOR_REPO_ROOT, name: "vendor" },
+      { path: PATCHES_REPO_ROOT, name: "patches" },
+    ],
+    [`${PROJECT_ROOT}/examples`]: [{ path: NESTED_REPO_ROOT, name: NESTED_REPO_NAME }],
+    [`${PROJECT_ROOT}/packages`]: [{ path: BRIDGE_REPO_ROOT, name: "aiti-bridge" }],
+  };
+  return rows[wanted] ?? [];
+}
+
+/** Every repository root the mocks know about (longest paths are nested repos). */
+export function allRepoRoots(): string[] {
+  return [...REPO_STATES.keys()].sort((a, b) => b.length - a.length);
+}
+
+/** Repository-relative path → the path under the demo project snapshot. */
+export function projectRelative(state: DemoRepoState, rel: string): string {
+  if (state.root === PROJECT_ROOT) return rel.replace(/\\/g, "/");
+  return `${state.root.slice(PROJECT_ROOT.length + 1)}/${rel.replace(/\\/g, "/")}`;
 }
 
 export function stagePaths(state: DemoRepoState, paths: string[]): void {

@@ -19,6 +19,7 @@ import {
   mainRepoState,
   nestedRepoState,
   nestedReposFor,
+  projectRelative,
   repoStateFor,
   stagePaths,
   unstagePaths,
@@ -115,8 +116,7 @@ async function fileText(rel: string): Promise<string | null> {
 
 /** Repo-relative lookup for nested repositories: their files live under the parent snapshot. */
 function nestedRelative(state: DemoRepoState, rel: string): string {
-  if (state.root === PROJECT_ROOT) return rel;
-  return `${state.root.slice(PROJECT_ROOT.length + 1)}/${rel}`;
+  return projectRelative(state, rel);
 }
 
 function historyRows(state: DemoRepoState, body: any) {
