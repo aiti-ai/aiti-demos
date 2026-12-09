@@ -3,7 +3,7 @@
     {
       "id": "aiti-acp-agent",
       "name": "ACP Agents (通用 ACP 驱动)",
-      "version": "0.3.20",
+      "version": "0.3.21",
       "clientUrl": "/api/extensions/aiti-acp-agent/assets/dist/acp-manager.mjs?v=22849844cf8f",
       "ui": {
         "clientImmediately": true,
@@ -2734,7 +2734,7 @@
     {
       "id": "aiti-attach-agent",
       "name": "Session Attach (socket 附着后端)",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -2817,7 +2817,7 @@
     {
       "id": "aiti-channels",
       "name": "IM 渠道（cc-connect 大前端）",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-channels/assets/dist/aiti-channels-client.mjs?v=eb0ef06c5640",
       "ui": {
         "clientImmediately": false,
@@ -5527,7 +5527,7 @@
     {
       "id": "aiti-cpu-meter",
       "name": "主线程流畅度检测器（读秒 + 0-100 分 + 可注入任意站点）",
-      "version": "0.2.16",
+      "version": "0.2.17",
       "clientUrl": "/api/extensions/aiti-cpu-meter/assets/dist/aiti-cpu-meter-client.mjs?v=8b389c20965c",
       "ui": {
         "i18n": {
@@ -5701,7 +5701,7 @@
     {
       "id": "aiti-custom-agent",
       "name": "自定义 Agent",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-custom-agent/assets/dist/custom-agent-client.mjs?v=1d7f11ea2d8a",
       "ui": {
         "i18n": {
@@ -6206,7 +6206,7 @@
     {
       "id": "aiti-doc-center",
       "name": "文档中心",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-doc-center/assets/dist/aiti-doc-center-client.mjs?v=b8396d63e710",
       "ui": {
         "clientImmediately": false,
@@ -6710,6 +6710,8 @@
             "选择图片中的文字": "选择图片中的文字",
             "退出选字（可拖拽平移）": "退出选字（可拖拽平移）",
             "识别到 {n} 个词": "识别到 {n} 个词",
+            "重新识别（未识别到文字）": "重新识别（未识别到文字）",
+            "识别文字": "识别文字",
             "识别文字（纯文本）": "识别文字（纯文本）",
             "直接在图上拖选文字，Ctrl+C 复制": "直接在图上拖选文字，Ctrl+C 复制",
             "已缓存": "已缓存",
@@ -7275,6 +7277,8 @@
             "选择图片中的文字": "Select text in image",
             "退出选字（可拖拽平移）": "Exit text select (pan)",
             "识别到 {n} 个词": "Recognized {n} words",
+            "重新识别（未识别到文字）": "Re-recognize (no text found)",
+            "识别文字": "Recognized text",
             "识别文字（纯文本）": "Recognized text (plain)",
             "直接在图上拖选文字，Ctrl+C 复制": "Drag to select text on the image, then Ctrl+C to copy",
             "已缓存": "cached",
@@ -8712,7 +8716,7 @@
     {
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
-      "version": "0.2.23",
+      "version": "0.2.24",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
         "toolbar": [
@@ -10415,7 +10419,7 @@
     {
       "id": "aiti-model-wizard",
       "name": "模型添加向导（目录搜索 / 反向匹配 / 自动探测）",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "clientUrl": "/api/extensions/aiti-model-wizard/assets/dist/aiti-model-wizard-client.mjs?v=ec0d5c801b52",
       "ui": {
         "toolbar": [
@@ -10470,6 +10474,9 @@
             "mw.st.memberFailTitle": "成员解析失败：{err}",
             "mw.st.unbuildable": "无法构建：{err}",
             "mw.st.virtualModels": "{n} 个虚拟模型 · 首次请求后自动构建槽位",
+            "mw.st.crossProcSlots": "{n} 个槽位由其他进程观测（本进程未构建）",
+            "mw.st.crossProc": "跨进程",
+            "mw.st.crossProcTip": "本进程未构建该聚合（成员 key/provider 未在本进程注册），以下数据来自共享用量日志（其他进程的真实请求）",
             "mw.st.satTitle": "全部槽位持续 429；持续超阈值后代理返回终态错误终止客户端无限重试",
             "mw.st.satChip": "⛔ 全池限流中 {s}s",
             "mw.st.satNear": "即将终态报错",
@@ -11556,6 +11563,9 @@
             "mw.st.memberFailTitle": "Member resolution failed: {err}",
             "mw.st.unbuildable": "Cannot build: {err}",
             "mw.st.virtualModels": "{n} virtual model(s) · slots auto-build on first request",
+            "mw.st.crossProcSlots": "{n} slot(s) observed in other processes (not built here)",
+            "mw.st.crossProc": "cross-proc",
+            "mw.st.crossProcTip": "This process has not built this combo (member key/provider not registered here); the numbers come from the shared usage log (real requests of other processes)",
             "mw.st.satTitle": "All slots returning 429; past the threshold the proxy returns a terminal error to stop infinite client retries",
             "mw.st.satChip": "⛔ pool rate-limited {s}s",
             "mw.st.satNear": "terminal error imminent",
@@ -13137,7 +13147,7 @@
     {
       "id": "aiti-msg-share",
       "name": "消息分享",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-msg-share/assets/dist/aiti-msg-share-client.mjs?v=6d0285979b9e",
       "ui": {
         "i18n": {
@@ -13457,7 +13467,7 @@
     {
       "id": "aiti-msg-smart",
       "name": "消息智能（段落点击识别）",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-msg-smart/assets/dist/aiti-msg-smart-client.mjs?v=4b5ad5cfa0e4",
       "ui": {
         "clientDependsOn": [],
@@ -13809,7 +13819,7 @@
     {
       "id": "aiti-pi-agent",
       "name": "Pi Spawn (子进程后端)",
-      "version": "0.1.21",
+      "version": "0.1.22",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -14795,7 +14805,7 @@
     {
       "id": "aiti-qoder-agent",
       "name": "Qoder CLI (国际/CN 独立 CLI·非 IDE)",
-      "version": "0.4.20",
+      "version": "0.4.21",
       "clientUrl": null,
       "ui": {
         "provides": [
@@ -15142,6 +15152,13 @@
             "qs.demo.copyCmd": "复制命令",
             "qs.demo.created": "已释放",
             "qs.demo.existing": "已存在",
+            "qs.demo.updated": "已更新",
+            "qs.demo.updateHint": "再次点击即检查更新；未改动过的 demo 目录会被更新（旧版留在 .prev-<name>）",
+            "qs.demo.blocked": "有更新 · 未替换",
+            "qs.demo.blockedModified": "本地有 {version} 的新版，但这个目录被改动过，没有替换。强制替换会覆盖改动（旧版仍留在 .prev-<name>）。",
+            "qs.demo.blockedUnowned": "本地有 {version} 的新版，但这个目录不是本工具释放的，没有替换。强制替换会覆盖它（旧版仍留在 .prev-<name>）。",
+            "qs.demo.force": "强制替换",
+            "qs.demo.forcing": "替换中…",
             "qs.demo.openSession": "用此目录新开会话",
             "qs.demo.source": "来源",
             "qs.demo.vue.name": "五子棋 · aiti-devtools 演示",
@@ -15279,6 +15296,13 @@
             "qs.demo.copyCmd": "Copy command",
             "qs.demo.created": "released",
             "qs.demo.existing": "already there",
+            "qs.demo.updated": "updated",
+            "qs.demo.updateHint": "Clicking again checks for updates; untouched demo folders are updated (previous copy kept as .prev-<name>)",
+            "qs.demo.blocked": "update · not replaced",
+            "qs.demo.blockedModified": "{version} is available, but this folder has local changes so it was not replaced. Forcing the replace overwrites them (the previous copy still lands in .prev-<name>).",
+            "qs.demo.blockedUnowned": "{version} is available, but this folder was not released by this tool, so it was not replaced. Forcing the replace overwrites it (the previous copy still lands in .prev-<name>).",
+            "qs.demo.force": "Replace anyway",
+            "qs.demo.forcing": "Replacing…",
             "qs.demo.openSession": "Start a session here",
             "qs.demo.source": "source",
             "qs.demo.vue.name": "Gomoku · aiti-devtools demo",
@@ -15656,7 +15680,7 @@
     {
       "id": "aiti-subagents",
       "name": "子代理（ai 委托 · 多 agent 协作）",
-      "version": "0.4.20",
+      "version": "0.4.21",
       "clientUrl": "/api/extensions/aiti-subagents/assets/dist/aiti-subagents-client.mjs?v=21bed8633810",
       "ui": {
         "i18n": {
@@ -16247,7 +16271,7 @@
     {
       "id": "aiti-testagent-native",
       "name": "testagent-native（Windows API/COM 追踪面板）",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-testagent-native/assets/dist/aiti-testagent-native-client.mjs?v=0d69e2442d4f",
       "ui": {
         "toolbar": [
@@ -17599,7 +17623,7 @@
     {
       "id": "service-tunnels",
       "name": "Service Tunnels",
-      "version": "0.3.98",
+      "version": "0.3.99",
       "clientUrl": "/api/extensions/service-tunnels/assets/dist/service-tunnels.mjs?v=607c29fadb85",
       "ui": {
         "clientImmediately": false,
@@ -18729,7 +18753,7 @@
     {
       "id": "session-manager",
       "name": "Session Manager",
-      "version": "0.2.31",
+      "version": "0.2.32",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
         "provides": [
@@ -22366,7 +22390,7 @@
     {
       "id": "aiti-updater",
       "name": "aiti-updater",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "clientUrl": "/api/extensions/aiti-updater/assets/dist/aiti-updater-client-v2.mjs?v=c0e8cebb750a",
       "ui": {
         "clientImmediately": true,
