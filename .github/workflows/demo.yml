@@ -64,9 +64,9 @@ jobs:
       # (not on npm) still appear in the catalog, just without a client.
       AITI_DIST_SOURCE: npm
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Check out aiti-ai (frontend + extension source)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: aiti-ai/aiti-ai
           path: aiti-ai
