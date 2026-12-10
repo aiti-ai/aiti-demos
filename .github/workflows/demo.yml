@@ -108,7 +108,7 @@ jobs:
       - name: Serve the app shell for unknown paths
         run: cp out/index.html out/404.html
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
       # EdgeOne Makers' free plan rejects any file over 25 MB. Chunked extensions
