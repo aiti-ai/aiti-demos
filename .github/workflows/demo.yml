@@ -107,7 +107,7 @@ jobs:
       # ship the app shell as 404.html — the router takes over from any path.
       - name: Serve the app shell for unknown paths
         run: cp out/index.html out/404.html
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
