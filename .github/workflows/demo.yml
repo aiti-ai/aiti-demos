@@ -70,7 +70,7 @@ jobs:
         with:
           repository: aiti-ai/aiti-ai
           path: aiti-ai
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.24.0
           cache: npm
