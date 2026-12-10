@@ -188,6 +188,10 @@
   "settingsAgentsFeature": [
     "aiti-subagents"
   ],
+  "composerTools": [
+    "service-tunnels",
+    "aiti-toolbox"
+  ],
   "sidebar": [
     "session-manager"
   ],
@@ -217,8 +221,5 @@
   ],
   "newSessionWorkspacePicker": [
     "session-manager"
-  ],
-  "composerTools": [
-    "aiti-toolbox"
   ]
 }
