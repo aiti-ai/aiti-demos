@@ -15,6 +15,10 @@ import { devtoolsSession } from "./content/devtools";
 import { usageSession } from "./content/usage";
 import { gatewaySession } from "./content/gateway";
 import { detachedSession } from "./content/detached";
+import { gitSession } from "./content/git";
+import { opsSession } from "./content/ops";
+import { officeSession } from "./content/office";
+import { safetySession } from "./content/safety";
 
 /** Every tutorial session, in the order they were "created". */
 export const SESSION_SCRIPTS: SessionScript[] = [
@@ -36,6 +40,10 @@ export const SESSION_SCRIPTS: SessionScript[] = [
   welcomeSession,
   usageSession,
   gatewaySession,
+  gitSession,
+  opsSession,
+  officeSession,
+  safetySession,
 ];
 
 /**

@@ -18,6 +18,10 @@ export const SESSION_IDS = {
   usage: "019d8a46-6b72-7d84-9f0a-1b2c3d4e5f06",
   gateway: "019d8a47-7c83-7e95-a01b-2c3d4e5f6a07",
   detached: "019d8a48-8d94-7fa6-b12c-3d4e5f6a7b08",
+  git: "019d8a49-9ea5-70b7-c23d-4e5f6a7b8c09",
+  ops: "019d8a4a-aa1b-71c8-d34e-5f6a7b8c9d0a",
+  office: "019d8a4b-bb2c-72d9-e45f-6a7b8c9d0e1b",
+  safety: "019d8a4c-cc3d-73ea-f560-7b8c9d0e1f2c",
 } as const;
 
 /** The session the demo opens on first visit. */
