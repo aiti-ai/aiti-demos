@@ -28,6 +28,7 @@ import { channelsRoute } from "./channels";
 import { modelGatewayRoute } from "./model-gateway";
 import { updaterRoute } from "./updater";
 import { aitiHelperRoute } from "./aiti-helper";
+import { quickstartRoute } from "./quickstart";
 import { folderNestedGitRoute, gitOpsRoute } from "./git-ops";
 import { demoOnlyMessage } from "./unavailable";
 
@@ -193,6 +194,7 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
     return json({ ok: false, error: demoOnlyMessage() }, 200);
   }
   if (action === "aiti-helper") return aitiHelperRoute(request);
+  if (action === "aiti-quickstart") return quickstartRoute(request);
   // Shared git engine: folder GitBar / branch panel / commit graph and the
   // git-history extension all read through this surface.
   if (action === "aiti-git-ops") return gitOpsRoute(request);
@@ -218,5 +220,9 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
     }
     return json({ ok: true });
   }
-  return error(`Not found: ${request.path}`, 404);
+  // An extension API the mock and the replay table both miss is usually a
+  // feature added after the last capture. Keep the 404 status (callers branch
+  // on it) but explain the demo boundary instead of echoing the path, which
+  // surfaced in panels as a bare red "… Not found: /api/extensions/…".
+  return error(demoOnlyMessage(), 404);
 }
