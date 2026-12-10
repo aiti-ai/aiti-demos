@@ -43,8 +43,11 @@ The screen has four areas:
 flowchart LR
   B["Browser<br/>(Pi Web UI)"] -- "HTTP + SSE" --> S["Pi Web server<br/>(Next.js)"]
   S -- "in-process" --> A["pi agent session"]
-  A --> M["Model providers<br/>Codex · DeepSeek · Claude"]
-  A --> F["Your project files<br/>and shell"]
+  S -- "subprocess" --> P["pi agent session<br/>pi --mode rpc"]
+  S -- "subprocess-detached" --> W["wrapper process<br/>systemd-run / Win32<br/>survives a restart"]
+  S -- "ACP · CLI · attach" --> X["external agents<br/>Claude Code · Codex · Cursor …<br/>terminal pi (attach)"]
+  A & P & W & X --> U["one sidebar<br/>All Sessions"]
+  A -. "fork" .-> SA["subagent fleet"]
   S -. "same files as the CLI" .- D[("~/.pi/agent")]
 \`\`\`
 
@@ -64,8 +67,11 @@ Each session in the sidebar is a small hands-on tutorial. Open any of them — n
 flowchart LR
   B["浏览器<br/>(Pi Web 界面)"] -- "HTTP + SSE" --> S["Pi Web 服务<br/>(Next.js)"]
   S -- "同进程" --> A["pi agent 会话"]
-  A --> M["模型服务商<br/>Codex · DeepSeek · Claude"]
-  A --> F["项目文件<br/>和 shell"]
+  S -- "子进程" --> P["pi agent 会话<br/>pi --mode rpc"]
+  S -- "子进程分离" --> W["wrapper 进程<br/>systemd-run / Win32<br/>服务重启不掉线"]
+  S -- "ACP · CLI · 附着" --> X["外部 agent<br/>Claude Code · Codex · Cursor…<br/>终端里的 pi"]
+  A & P & W & X --> U["一个侧栏<br/>All Sessions"]
+  A -. "fork" .-> SA["子代理舰队"]
   S -. "与命令行共用" .- D[("~/.pi/agent")]
 \`\`\`
 
