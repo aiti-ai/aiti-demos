@@ -3,7 +3,7 @@
     {
       "id": "aiti-acp-agent",
       "name": "ACP Agents (通用 ACP 驱动)",
-      "version": "0.3.21",
+      "version": "0.3.22",
       "clientUrl": "/api/extensions/aiti-acp-agent/assets/dist/acp-manager.mjs?v=22849844cf8f",
       "ui": {
         "clientImmediately": true,
@@ -158,7 +158,7 @@
     {
       "id": "aiti-agent-badge",
       "name": "Agent Badge",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "clientUrl": "/api/extensions/aiti-agent-badge/assets/dist/aiti-agent-badge.mjs?v=ebade4ed7e3d",
       "ui": {
         "i18n": {
@@ -214,6 +214,18 @@
             "badge.pid.tui": "TUI 桥接进程 PID",
             "badge.pid.wrapper": "wrapper 进程 PID：{pid}",
             "badge.pid.open": "打开进程详情",
+            "badge.pid.since": "从 {time} 启动",
+            "badge.pid.started": "启动于 {time}",
+            "badge.pid.uptime": "已运行 {duration}",
+            "badge.pid.rss": "内存 {size}",
+            "badge.dirs.title": "重要目录",
+            "badge.dir.config": "配置目录",
+            "badge.dir.install": "安装目录",
+            "badge.dir.skills": "Skills 目录",
+            "badge.dir.sessions": "会话目录",
+            "badge.dir.logs": "日志目录",
+            "badge.dir.data": "数据目录",
+            "badge.dirs.openUnsupported": "当前宿主无法打开文件夹",
             "badge.stop.title": "停止进程",
             "badge.stop.short": "停止",
             "badge.stop.runningHint": "运行中：点击将强制停止进程并放弃本轮",
@@ -314,6 +326,18 @@
             "badge.pid.tui": "TUI connector process pid",
             "badge.pid.wrapper": "wrapper process pid: {pid}",
             "badge.pid.open": "Open process details",
+            "badge.pid.since": "since {time}",
+            "badge.pid.started": "Started {time}",
+            "badge.pid.uptime": "Uptime {duration}",
+            "badge.pid.rss": "Memory {size}",
+            "badge.dirs.title": "Important directories",
+            "badge.dir.config": "Config directory",
+            "badge.dir.install": "Install directory",
+            "badge.dir.skills": "Skills directory",
+            "badge.dir.sessions": "Sessions directory",
+            "badge.dir.logs": "Logs directory",
+            "badge.dir.data": "Data directory",
+            "badge.dirs.openUnsupported": "This host cannot open folders",
             "badge.stop.title": "Stop process",
             "badge.stop.short": "Stop",
             "badge.stop.runningHint": "Running — clicking force-stops the process and abandons the turn",
@@ -378,7 +402,7 @@
     {
       "id": "aiti-agent-manager",
       "name": "Agent 管理界面",
-      "version": "0.2.17",
+      "version": "0.2.18",
       "clientUrl": "/api/extensions/aiti-agent-manager/assets/dist/agent-manager-client.mjs?v=921fae03b2b8",
       "ui": {
         "clientImmediately": false,
@@ -632,7 +656,7 @@
     {
       "id": "aiti-ai-input",
       "name": "AI input",
-      "version": "0.4.24",
+      "version": "0.4.25",
       "clientUrl": "/api/extensions/aiti-ai-input/assets/dist/aiti-ai-input-client.mjs?v=77d4349f9875",
       "ui": {
         "toolbar": [
@@ -1079,7 +1103,7 @@
     {
       "id": "aiti-ai-schedule",
       "name": "AI 自调度（计划管理）",
-      "version": "0.4.18",
+      "version": "0.4.19",
       "clientUrl": "/api/extensions/aiti-ai-schedule/assets/dist/aiti-ai-schedule.mjs?v=4d779f472ee6",
       "ui": {
         "clientImmediately": false,
@@ -1529,7 +1553,7 @@
     {
       "id": "aiti-ai-speek",
       "name": "跟读模式（AI 输出朗读）",
-      "version": "0.2.3",
+      "version": "0.2.11",
       "clientUrl": "/api/extensions/aiti-ai-speek/assets/dist/aiti-ai-speek-client.mjs?v=616c48b72002",
       "ui": {
         "toolbar": [
@@ -2171,7 +2195,7 @@
     {
       "id": "aiti-ai-usage",
       "name": "AI Usage",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-ai-usage/assets/dist/aiti-ai-usage.mjs?v=6578d082340c",
       "ui": {
         "clientImmediately": false,
@@ -2533,7 +2557,7 @@
     {
       "id": "aiti-app-center",
       "name": "应用中心",
-      "version": "0.2.21",
+      "version": "0.2.22",
       "clientUrl": "/api/extensions/aiti-app-center/assets/dist/aiti-app-center-client.mjs?v=1a01108b993c",
       "ui": {
         "clientImmediately": false,
@@ -2734,7 +2758,7 @@
     {
       "id": "aiti-attach-agent",
       "name": "Session Attach (socket 附着后端)",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -2766,7 +2790,7 @@
     {
       "id": "aiti-backup",
       "name": "数据备份（快照）",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -2817,7 +2841,7 @@
     {
       "id": "aiti-channels",
       "name": "IM 渠道（cc-connect 大前端）",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "clientUrl": "/api/extensions/aiti-channels/assets/dist/aiti-channels-client.mjs?v=eb0ef06c5640",
       "ui": {
         "clientImmediately": false,
@@ -4048,7 +4072,7 @@
     {
       "id": "aiti-claude-code-agent",
       "name": "Claude Code (resume)",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -4109,7 +4133,7 @@
     {
       "id": "aiti-cmd",
       "name": "aiti 命令管理器（真 TTY 终端 + 常用命令）",
-      "version": "0.3.11",
+      "version": "0.3.12",
       "clientUrl": "/api/extensions/aiti-cmd/assets/dist/aiti-cmd-client.mjs?v=c30403ddbdca",
       "ui": {
         "clientImmediately": true,
@@ -4557,6 +4581,7 @@
             "cmd.app.missingTitle": "这个终端会话已不存在",
             "cmd.app.missingHint": "常见原因：扩展热重载 / pi-web 重启会重建执行引擎（所有 PTY 会话随之结束），或会话已超期清理。新开一个终端即可。",
             "cmd.app.entry.title": "命令运行态势（有运行中命令时高亮，点击查看）",
+            "cmd.app.entry.label": "运行中",
             "cmd.app.sink.label": "命令收藏",
             "cmd.app.sink.saved": "已收藏为命令：",
             "cmd.app.openFavorites": "打开命令收藏",
@@ -5026,6 +5051,7 @@
             "cmd.app.missingTitle": "This terminal session no longer exists",
             "cmd.app.missingHint": "Typical causes: an extension hot-reload / pi-web restart rebuilds the runner (all PTY sessions end), or the session expired. Open a new terminal to continue.",
             "cmd.app.entry.title": "Command runtime (highlighted while something is running)",
+            "cmd.app.entry.label": "Running",
             "cmd.app.sink.label": "Save as command",
             "cmd.app.sink.saved": "Saved as command: ",
             "cmd.app.openFavorites": "Open saved commands",
@@ -5107,7 +5133,7 @@
     {
       "id": "aiti-codebuddy-agent",
       "name": "CodeBuddy Code (腾讯)",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5267,7 +5293,7 @@
     {
       "id": "aiti-codex-agent",
       "name": "Codex CLI",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5328,7 +5354,7 @@
     {
       "id": "aiti-configs",
       "name": "配置版本化 + 崩溃自检（安全网）",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-configs/assets/dist/aiti-configs-client.mjs?v=e235509a34d3",
       "ui": {
         "clientImmediately": false,
@@ -5527,7 +5553,7 @@
     {
       "id": "aiti-cpu-meter",
       "name": "主线程流畅度检测器（读秒 + 0-100 分 + 可注入任意站点）",
-      "version": "0.2.17",
+      "version": "0.2.18",
       "clientUrl": "/api/extensions/aiti-cpu-meter/assets/dist/aiti-cpu-meter-client.mjs?v=8b389c20965c",
       "ui": {
         "i18n": {
@@ -5615,7 +5641,7 @@
     {
       "id": "aiti-ctx-meter",
       "name": "上下文比例条（context %）",
-      "version": "0.1.21",
+      "version": "0.1.22",
       "clientUrl": "/api/extensions/aiti-ctx-meter/assets/dist/aiti-ctx-meter-client.mjs?v=234fef3e3114",
       "ui": {
         "i18n": {
@@ -5640,7 +5666,7 @@
     {
       "id": "aiti-cursor-agent",
       "name": "Cursor Agent",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5701,7 +5727,7 @@
     {
       "id": "aiti-custom-agent",
       "name": "自定义 Agent",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-custom-agent/assets/dist/custom-agent-client.mjs?v=1d7f11ea2d8a",
       "ui": {
         "i18n": {
@@ -5932,7 +5958,7 @@
     {
       "id": "aiti-debug-inject",
       "name": "AITI 远程调试注入（可配置目标 pi-web）",
-      "version": "0.3.16",
+      "version": "0.3.17",
       "clientUrl": "/api/extensions/aiti-debug-inject/assets/dist/aiti-debug-inject-client.mjs?v=42862a200407",
       "ui": {
         "i18n": {
@@ -6206,7 +6232,7 @@
     {
       "id": "aiti-doc-center",
       "name": "文档中心",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "clientUrl": "/api/extensions/aiti-doc-center/assets/dist/aiti-doc-center-client.mjs?v=b8396d63e710",
       "ui": {
         "clientImmediately": false,
@@ -6258,6 +6284,10 @@
             "dc.sortMtime": "更新时间",
             "dc.sortRank": "权重",
             "dc.sortTitle": "标题",
+            "dc.explain": "🔍 过程",
+            "dc.explainTip": "显示每条结果的排序依据（命中列 + 各信号分量）",
+            "dc.explainHead": "为什么排在这里",
+            "dc.explainHits": "命中",
             "dc.filterTagsPh": "过滤标签…",
             "dc.clearAllTags": "清除全部已选标签",
             "dc.clearSel": "✕ 清除({n})",
@@ -6328,10 +6358,12 @@
             "it.docs.title": "文档",
             "it.aiti-doc-center-page.label": "文档中心",
             "ext.displayName": "文档中心",
-            "dc.sch.scan": "文档中心定期收集整理"
+            "dc.sch.scan": "文档中心定期收集整理",
+            "dc.sch.maint": "文档中心索引库维护（清孤儿短词索引 + 回收空间）"
           },
           "en": {
             "dc.sch.scan": "Doc center periodic scan & indexing",
+            "dc.sch.maint": "Doc center index maintenance (purge orphan gram rows, reclaim space)",
             "it.docs.title": "Docs",
             "feat.scan.roots.desc": "Comma/newline separated (supports ~). For precise tag layering use root|alias form; scans all workspace roots when empty",
             "feat.scan.excludes.desc": "Comma-separated dir names or globs (*.tmp); also honors .gitignore automatically",
@@ -6371,6 +6403,10 @@
             "dc.sortMtime": "Updated",
             "dc.sortRank": "Weight",
             "dc.sortTitle": "Title",
+            "dc.explain": "🔍 Why",
+            "dc.explainTip": "Show the ranking basis per hit (matched columns + signal components)",
+            "dc.explainHead": "Why it ranks here",
+            "dc.explainHits": "Matched",
             "dc.filterTagsPh": "Filter tags…",
             "dc.clearAllTags": "Clear all selected tags",
             "dc.clearSel": "✕ Clear({n})",
@@ -6500,7 +6536,7 @@
     {
       "id": "aiti-draft-keeper",
       "name": "Draft Keeper",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-draft-keeper/assets/dist/aiti-draft-keeper-client.mjs?v=03ad013935fa",
       "ui": null,
       "source": "user",
@@ -6531,7 +6567,7 @@
     {
       "id": "aiti-editor",
       "name": "aiti-editor",
-      "version": "1.0.25",
+      "version": "1.0.26",
       "clientUrl": "/api/extensions/aiti-editor/assets/dist/aiti-editor-client.mjs?v=c6332b37bb35",
       "ui": {
         "clientImmediately": false,
@@ -7626,7 +7662,7 @@
     {
       "id": "aiti-event-bus",
       "name": "页面事件总线",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-event-bus/assets/dist/aiti-event-bus-client.mjs?v=dbb0bede9788",
       "ui": {
         "i18n": {
@@ -7646,7 +7682,7 @@
     {
       "id": "aiti-extman",
       "name": "aiti 扩展管理器",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "clientUrl": "/api/extensions/aiti-extman/assets/dist/aiti-extman-client.mjs?v=86ee81a5a0c4",
       "ui": {
         "clientImmediately": false,
@@ -8131,7 +8167,7 @@
     {
       "id": "aiti-feedback",
       "name": "报告问题",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "clientUrl": "/api/extensions/aiti-feedback/assets/dist/aiti-feedback-client.mjs?v=3614a021eeb1",
       "ui": {
         "clientImmediately": false,
@@ -8245,7 +8281,7 @@
     {
       "id": "aiti-float",
       "name": "弹窗浮动增强",
-      "version": "0.5.18",
+      "version": "0.5.19",
       "clientUrl": "/api/extensions/aiti-float/assets/dist/aiti-float-client.mjs?v=13a4da7f2946",
       "ui": {
         "i18n": {
@@ -8265,7 +8301,7 @@
     {
       "id": "aiti-folder",
       "name": "aiti-folder",
-      "version": "0.1.21",
+      "version": "0.1.23",
       "clientUrl": "/api/extensions/aiti-folder/assets/dist/aiti-folder-client.mjs?v=2895d43aa2a4",
       "ui": {
         "fileViewer": [
@@ -8301,6 +8337,7 @@
             "files.changedCount": "{count} 个文件",
             "files.loading": "正在加载文件...",
             "files.noFiles": "未找到文件",
+            "files.showMore": "显示更多（还剩 {count} 项）",
             "files.noSubdirs": "无子目录",
             "files.openFolder": "打开文件夹",
             "files.parentDir": "上级目录",
@@ -8438,6 +8475,7 @@
             "files.changedCount": "{count} files",
             "files.loading": "Loading files...",
             "files.noFiles": "No files found",
+            "files.showMore": "Show more ({count} remaining)",
             "files.noSubdirs": "No subdirectories",
             "files.openFolder": "Open Folder",
             "files.parentDir": "Parent directory",
@@ -8571,7 +8609,7 @@
     {
       "id": "aiti-git-ops",
       "name": "Git Ops（共享 Git 操作引擎）",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -8588,7 +8626,7 @@
     {
       "id": "aiti-git-review",
       "name": "Git 代码审核",
-      "version": "0.2.18",
+      "version": "0.2.19",
       "clientUrl": "/api/extensions/aiti-git-review/assets/dist/aiti-git-review-client.mjs?v=31c50dabf1a2",
       "ui": {
         "clientImmediately": false,
@@ -8716,7 +8754,7 @@
     {
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
-      "version": "0.2.24",
+      "version": "0.2.25",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
         "toolbar": [
@@ -8939,7 +8977,28 @@
             "gt.footer.title": "File changes traced by git-trace beyond the write/edit list ({n} traced ops). Click a file to view its diff in the timeline.",
             "gt.footer.more": "+{n} more",
             "gt.footer.collapse": "Collapse",
-            "gt.footer.truncated": "Some changed files are not listed (ledger path cap)."
+            "gt.footer.truncated": "Some changed files are not listed (ledger path cap).",
+            "i18n.close": "Close",
+            "i18n.cancel": "Cancel",
+            "i18n.checking": "Checking…",
+            "directoryPicker.selectDirectory": "Select directory",
+            "directoryPicker.goToParent": "Go to parent directory",
+            "directoryPicker.directoryPath": "Directory path",
+            "directoryPicker.editPath": "Edit path",
+            "directoryPicker.pathEditHint": "Click or type to edit the path (Alt+D / Ctrl+L)",
+            "directoryPicker.copyPath": "Copy path",
+            "directoryPicker.copied": "Path copied",
+            "directoryPicker.pathPlaceholder": "/path/to/project or ~/project",
+            "directoryPicker.loadingDirectories": "Loading directories…",
+            "directoryPicker.noDrives": "No drives found",
+            "directoryPicker.noSubdirectories": "No subdirectories",
+            "directoryPicker.selectCurrentDirectory": "Select current directory",
+            "directoryPicker.selectThisFolder": "Select this folder",
+            "directoryPicker.newFolder": "New folder",
+            "directoryPicker.newFolderIn": "Create a new folder in {path}",
+            "directoryPicker.folderName": "Folder name",
+            "directoryPicker.create": "Create",
+            "directoryPicker.creating": "Creating…"
           },
           "zh-CN": {
             "it.aiti-git-trace-watch-dialog.label": "aiti-git-trace · 关注路径",
@@ -9079,7 +9138,28 @@
             "gt.footer.title": "git-trace 追踪到、「改动的文件」之外的变更（{n} 个被追踪操作）；点文件在时间线中查看 diff。",
             "gt.footer.more": "+{n}",
             "gt.footer.collapse": "收起",
-            "gt.footer.truncated": "部分变更文件未列出（台账路径数截断）。"
+            "gt.footer.truncated": "部分变更文件未列出（台账路径数截断）。",
+            "i18n.close": "关闭",
+            "i18n.cancel": "取消",
+            "i18n.checking": "检查中…",
+            "directoryPicker.selectDirectory": "选择目录",
+            "directoryPicker.goToParent": "转到上级目录",
+            "directoryPicker.directoryPath": "目录路径",
+            "directoryPicker.editPath": "编辑路径",
+            "directoryPicker.pathEditHint": "点击或直接键入以编辑路径（Alt+D / Ctrl+L）",
+            "directoryPicker.copyPath": "复制路径",
+            "directoryPicker.copied": "已复制路径",
+            "directoryPicker.pathPlaceholder": "/路径/到/项目 或 ~/项目",
+            "directoryPicker.loadingDirectories": "正在加载目录…",
+            "directoryPicker.noDrives": "未找到盘符",
+            "directoryPicker.noSubdirectories": "没有子目录",
+            "directoryPicker.selectCurrentDirectory": "选择当前目录",
+            "directoryPicker.selectThisFolder": "选择此文件夹",
+            "directoryPicker.newFolder": "新建文件夹",
+            "directoryPicker.newFolderIn": "在 {path} 下新建文件夹",
+            "directoryPicker.folderName": "文件夹名称",
+            "directoryPicker.create": "创建",
+            "directoryPicker.creating": "创建中…"
           },
           "zh-TW": {
             "gt.watch.short": "關注路徑",
@@ -9211,7 +9291,28 @@
             "gt.footer.title": "git-trace 追蹤到、「改動的檔案」之外的變更（{n} 個被追蹤操作）；點檔案在時間線中查看 diff。",
             "gt.footer.more": "+{n}",
             "gt.footer.collapse": "收起",
-            "gt.footer.truncated": "部分變更檔案未列出（台帳路徑數截斷）。"
+            "gt.footer.truncated": "部分變更檔案未列出（台帳路徑數截斷）。",
+            "i18n.close": "關閉",
+            "i18n.cancel": "取消",
+            "i18n.checking": "檢查中…",
+            "directoryPicker.selectDirectory": "選擇目錄",
+            "directoryPicker.goToParent": "前往上一層目錄",
+            "directoryPicker.directoryPath": "目錄路徑",
+            "directoryPicker.editPath": "編輯路徑",
+            "directoryPicker.pathEditHint": "點擊或直接鍵入以編輯路徑（Alt+D / Ctrl+L）",
+            "directoryPicker.copyPath": "複製路徑",
+            "directoryPicker.copied": "已複製路徑",
+            "directoryPicker.pathPlaceholder": "/路徑/到/專案 或 ~/專案",
+            "directoryPicker.loadingDirectories": "正在載入目錄…",
+            "directoryPicker.noDrives": "找不到磁碟機代號",
+            "directoryPicker.noSubdirectories": "沒有子目錄",
+            "directoryPicker.selectCurrentDirectory": "選擇目前目錄",
+            "directoryPicker.selectThisFolder": "選擇此資料夾",
+            "directoryPicker.newFolder": "新增資料夾",
+            "directoryPicker.newFolderIn": "在 {path} 下新增資料夾",
+            "directoryPicker.folderName": "資料夾名稱",
+            "directoryPicker.create": "建立",
+            "directoryPicker.creating": "建立中…"
           }
         }
       },
@@ -9311,7 +9412,7 @@
     {
       "id": "aiti-helper",
       "name": "AI Helper（扩展的一句话 AI 能力）",
-      "version": "0.5.21",
+      "version": "0.5.22",
       "clientUrl": "/api/extensions/aiti-helper/assets/dist/aiti-helper-client.mjs?v=09ca23bbda64",
       "ui": {
         "clientImmediately": true,
@@ -9588,7 +9689,7 @@
     {
       "id": "aiti-mail",
       "name": "邮件发送",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-mail/assets/dist/aiti-mail-client.mjs?v=606b227fff02",
       "ui": {
         "clientImmediately": false,
@@ -9715,7 +9816,7 @@
     {
       "id": "aiti-model-check",
       "name": "模型可用性管理（探测 / 429 限流识别）",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-model-check/assets/dist/aiti-model-check-client.mjs?v=26f69f442501",
       "ui": {
         "clientImmediately": true,
@@ -10394,7 +10495,7 @@
     {
       "id": "aiti-model-recent",
       "name": "Model Recent",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-model-recent/assets/dist/aiti-model-recent.mjs?v=a9117c0ec923",
       "ui": {
         "i18n": {
@@ -10419,7 +10520,7 @@
     {
       "id": "aiti-model-wizard",
       "name": "模型添加向导（目录搜索 / 反向匹配 / 自动探测）",
-      "version": "0.1.26",
+      "version": "0.1.27",
       "clientUrl": "/api/extensions/aiti-model-wizard/assets/dist/aiti-model-wizard-client.mjs?v=ec0d5c801b52",
       "ui": {
         "toolbar": [
@@ -11335,13 +11436,8 @@
             "mw.tx.157": "把多个真实模型聚成一个虚拟模型暴露给 pi；需要 pi-models-combo 引擎（多 key 代理）在运行时接管路由。同协议才能同组。",
             "mw.tx.158": "还没有聚合组。点「新建聚合组」把已配置的多个模型组合成一个虚拟模型。",
             "mw.tx.159": "已禁用",
-            "mw.tx.160": "免费模型来自第三方 pi 扩展，安装即用、无需 API Key；安装后",
-            "mw.tx.161": "新会话",
-            "mw.tx.162": "生效。",
-            "mw.tx.163": "免费 AI 通常是",
-            "mw.tx.164": "或",
-            "mw.tx.165": "降级",
-            "mw.tx.166": "了的，除非赶上新模型测试大放送，一般效果不好——适合试用与轻量任务，重要工作请用付费模型。",
+            "mw.free.disc": "下列免费模型均为社区提供的免费模型插件（第三方维护，非本项目官方模型），适合作为上手测试与体验使用；免费额度通常伴随限流或降级，可用性、稳定性与效果不做保证，日常开发建议使用已核实的模型。",
+            "mw.free.install": "安装即用、无需 API Key；安装后新会话生效。",
             "mw.tx.167": "暂无免费模型（中心配置为空或加载失败）",
             "mw.tx.168": "已安装 ✓",
             "mw.tx.169": "官网/仓库 ↗",
@@ -12424,13 +12520,8 @@
             "mw.tx.157": "Combine multiple real models into one virtual model exposed to pi; requires the pi-models-combo engine (multi-key proxy) to take over routing at runtime. Same protocol only.",
             "mw.tx.158": "No combo groups yet. Click \"New combo group\" to combine configured models into one virtual model.",
             "mw.tx.159": "Disabled",
-            "mw.tx.160": "Free models come from third-party pi extensions — install and use, no API key; after installing, ",
-            "mw.tx.161": "new sessions",
-            "mw.tx.162": " take effect.",
-            "mw.tx.163": "Free AI is usually ",
-            "mw.tx.164": "or ",
-            "mw.tx.165": "downgraded",
-            "mw.tx.166": " — unless you catch a new-model free trial, quality is generally poor; fine for trials and light tasks, use paid models for important work.",
+            "mw.free.disc": "The free models below come from community-provided free-model plugins (maintained by third parties, not official models of this project). They are meant for a first test drive: free quota is usually rate-limited or downgraded, and availability, stability and quality are not guaranteed — use verified models for daily development.",
+            "mw.free.install": "Install and use, no API key; new sessions take effect after installing.",
             "mw.tx.167": "No free models (central config empty or failed to load)",
             "mw.tx.168": "Installed ✓",
             "mw.tx.169": "Website/repo ↗",
@@ -12687,7 +12778,7 @@
     {
       "id": "aiti-models-import",
       "name": "模型配置导入（从其他 agent）",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "clientUrl": "/api/extensions/aiti-models-import/assets/dist/aiti-models-import.mjs?v=224c27fafdcf",
       "ui": {
         "toolbar": [
@@ -13003,7 +13094,7 @@
     {
       "id": "aiti-msg-anchor",
       "name": "消息锚点横幅",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-msg-anchor/assets/dist/aiti-msg-anchor-client.mjs?v=6d99678aa30f",
       "ui": {
         "clientDependsOn": [
@@ -13097,7 +13188,7 @@
     {
       "id": "aiti-msg-nav",
       "name": "消息滚动导航",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-msg-nav/assets/dist/aiti-msg-nav-client.mjs?v=d41b04eeb972",
       "ui": {
         "clientDependsOn": [],
@@ -13147,7 +13238,7 @@
     {
       "id": "aiti-msg-share",
       "name": "消息分享",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-msg-share/assets/dist/aiti-msg-share-client.mjs?v=6d0285979b9e",
       "ui": {
         "i18n": {
@@ -13467,7 +13558,7 @@
     {
       "id": "aiti-msg-smart",
       "name": "消息智能（段落点击识别）",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-msg-smart/assets/dist/aiti-msg-smart-client.mjs?v=4b5ad5cfa0e4",
       "ui": {
         "clientDependsOn": [],
@@ -13630,7 +13721,7 @@
     {
       "id": "aiti-omp-agent",
       "name": "Oh My Pi (omp 子进程后端)",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -13703,7 +13794,7 @@
     {
       "id": "aiti-onlyoffice",
       "name": "aiti-onlyoffice",
-      "version": "0.1.16",
+      "version": "0.2.0",
       "clientUrl": "/api/extensions/aiti-onlyoffice/assets/dist/aiti-onlyoffice-client.mjs?v=a34e9d6c4a54",
       "ui": {
         "i18n": {
@@ -13711,7 +13802,7 @@
             "ext.displayName": "OnlyOffice 编辑"
           },
           "en": {
-            "feat.onlyoffice.enabled.desc": "When on, probes DocumentServer and registers word/sheet editors when healthy",
+            "feat.onlyoffice.enabled.desc": "When on, registers the word/sheet/slide editors; if DocumentServer is unreachable the view shows a setup panel with a one-click container start",
             "feat.onlyoffice.url.desc": "DS URL used by the local server/container (healthcheck and callbacks)",
             "feat.onlyoffice.publicUrl.desc": "DS URL the browser loads api.js from; empty = follow onlyoffice.url",
             "feat.onlyoffice.containerBase.desc": "Base URL for DS container callbacks (download/callback); auto-guessed when empty",
@@ -13719,7 +13810,47 @@
             "feat.onlyoffice.enabled": "Enable OnlyOffice",
             "feat.onlyoffice.url": "DocumentServer URL",
             "feat.onlyoffice.publicUrl": "Browser-side DS URL",
-            "feat.onlyoffice.containerBase": "Callback URL"
+            "feat.onlyoffice.containerBase": "Callback URL",
+            "OnlyOffice 后端（DocumentServer）未启动": "OnlyOffice backend (DocumentServer) is not running",
+            "OnlyOffice 功能未开启": "OnlyOffice is turned off",
+            "OnlyOffice 需要在本机 Docker 里跑一个 DocumentServer 容器（首次拉镜像 + 初始化约 2–5 分钟，常态占用 ~2GB 内存）。它当前<b>不可达</b>，所以这个编辑器还没法打开文件。点下面的按钮即可一键启动——参数会先在容器面板里列给你核实，确认后再启动。": "OnlyOffice runs a DocumentServer container in your local Docker (first pull + init takes about 2–5 minutes, ~2GB RAM steady state). It is currently <b>unreachable</b>, so this editor cannot open files yet. Use the button below: the container panel lists every parameter for review before anything starts.",
+            "这个扩展默认关闭。开启后它会探测 DocumentServer：健康时注册 Word / Excel / PPT 三个编辑器，不可达时显示本引导页。": "This extension is off by default. Once enabled it probes DocumentServer: healthy → the Word / Excel / PPT editors are registered; unreachable → this setup page is shown.",
+            "服务地址：{url}": "Service URL: {url}",
+            "检测时间：{time}": "Checked at: {time}",
+            "打开扩展管理器启用": "Open the extension manager to enable",
+            "扩展管理器未就绪：请手动打开「扩展管理器 → aiti-onlyoffice → 功能 → 启用 OnlyOffice」。": "Extension manager not ready: open Extensions → aiti-onlyoffice → Features → enable OnlyOffice manually.",
+            "一键启动 OnlyOffice（容器）": "Start OnlyOffice (container)",
+            "打开容器面板": "Open the container panel",
+            "重新检测": "Check again",
+            "检测中…": "Checking…",
+            "手动启动（复制到终端执行，或改用脚本 scripts/onlyoffice-up.sh）": "Start manually (copy into a terminal, or use scripts/onlyoffice-up.sh)",
+            "读取启动参数…": "Reading launch parameters…",
+            "复制": "Copy",
+            "已复制": "Copied",
+            "文档与替代方案": "Docs and alternatives",
+            "OnlyOffice 扩展文档（部署拓扑 / nginx 反代 / 配置项）": "OnlyOffice extension docs (deployment topology / nginx proxy / settings)",
+            "其它办法：工具条「▦ 打开方式」换用其它编辑器；或把文件下载到本机用 Office/WPS 编辑。": "Other options: switch editors via “▦ Open with” in the toolbar, or download the file and edit it locally with Office/WPS.",
+            "启动参数获取失败": "failed to read launch parameters",
+            "容器管理扩展不可用：请先在扩展管理器启用 aiti-containers，或用下面的命令手动启动。": "The container extension is unavailable: enable aiti-containers in the extension manager, or start it manually with the command below.",
+            "打开容器面板失败，请稍后重试。": "Could not open the container panel, please retry.",
+            "容器已启动，等待 DocumentServer 就绪（首次约 2–5 分钟）… 就绪后会自动进入编辑器。": "Container started; waiting for DocumentServer to become ready (about 2–5 minutes on first run)… the editor opens automatically.",
+            "等待通道建立失败：{err}（可点「重新检测」）": "Could not open the wait stream: {err} (use “Check again”)",
+            "DocumentServer 已就绪，正在打开编辑器…": "DocumentServer is ready, opening the editor…",
+            "等待超时（10 分钟）。可以点「重新检测」，或用「打开容器面板」查看容器日志。": "Wait timed out (10 minutes). Use “Check again”, or open the container panel to read the logs.",
+            "等待通道已断开，可点「重新检测」。": "The wait stream closed; use “Check again”.",
+            "准备启动参数…": "Preparing launch parameters…",
+            "打开容器面板…": "Opening the container panel…",
+            "容器管理扩展不可用（未安装/未启用）：请用下面的命令手动启动，或先在扩展管理器启用 aiti-containers。": "The container extension is unavailable (not installed/enabled): start manually with the command below, or enable aiti-containers first.",
+            "启动失败：已存在同名容器 aiti-onlyoffice。点「打开容器面板」找到它直接启动即可。": "Start failed: a container named aiti-onlyoffice already exists. Use “Open the container panel” and start that one instead.",
+            "启动失败：{err}": "Start failed: {err}",
+            "未知错误": "unknown error",
+            "无法打开运行窗口，请改用下面的命令手动启动。": "Could not open the run window; use the command below to start manually.",
+            "启动已有容器 aiti-onlyoffice": "Start the existing aiti-onlyoffice container",
+            "正在启动已有容器…": "Starting the existing container…",
+            "等待 DocumentServer 就绪": "Wait for DocumentServer to be ready",
+            "容器已在运行，DocumentServer 正在启动（首次约 2–5 分钟）…": "The container is already running; DocumentServer is still starting (about 2–5 minutes on first run)…",
+            "检测到已存在同名容器（已停止）：一键启动会直接启动它；如需按新参数重建，请在容器面板里删除旧容器后重试。": "A stopped container with this name already exists: the one-click start just starts it. To re-create it with the new parameters, delete the old container in the container panel and retry.",
+            "容器管理扩展不可用（未安装/未启用）：请在终端执行 docker start aiti-onlyoffice，或先在扩展管理器启用 aiti-containers。": "The container extension is unavailable (not installed/enabled): run `docker start aiti-onlyoffice` in a terminal, or enable aiti-containers first."
           }
         }
       },
@@ -13765,7 +13896,7 @@
     {
       "id": "aiti-pair",
       "name": "设备互连（临时聊天 / 互传文件）",
-      "version": "0.1.11",
+      "version": "0.1.12",
       "clientUrl": "/api/extensions/aiti-pair/assets/dist/aiti-pair-client.mjs?v=b537929a5d65",
       "ui": {
         "rightFileDock": [
@@ -13819,7 +13950,7 @@
     {
       "id": "aiti-pi-agent",
       "name": "Pi Spawn (子进程后端)",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -13884,7 +14015,7 @@
     {
       "id": "aiti-plan-first",
       "name": "方案先行",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "clientUrl": "/api/extensions/aiti-plan-first/assets/dist/aiti-plan-first-client.mjs?v=69ba9682efe8",
       "ui": {
         "toolbar": [
@@ -14274,7 +14405,7 @@
     {
       "id": "aiti-prompts",
       "name": "aiti prompt 片段收藏库",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-prompts/assets/dist/aiti-prompts-client.mjs?v=9914912d2038",
       "ui": {
         "clientImmediately": false,
@@ -14671,7 +14802,7 @@
     {
       "id": "aiti-provider-usage",
       "name": "Provider Usage",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-provider-usage/assets/dist/aiti-provider-usage.mjs?v=d53ffde1dad1",
       "ui": {
         "sessionInfoPanel": [
@@ -14715,7 +14846,14 @@
             "providerUsage.bucket.org_resource_package": "组织",
             "providerUsage.bucket.five_hour": "5小时窗口",
             "providerUsage.bucket.weekly": "周窗口",
-            "providerUsage.bucket.monthly_credits": "月度额度"
+            "providerUsage.bucket.monthly_credits": "月度额度",
+            "providerUsage.loginExpired": "控制台登录已过期",
+            "providerUsage.login": "登录",
+            "providerUsage.loggingIn": "等待授权…",
+            "providerUsage.loginOpened": "已在新窗口打开授权页，完成后自动刷新",
+            "providerUsage.loginOk": "登录成功",
+            "providerUsage.loginTimeout": "登录超时，请重试",
+            "providerUsage.loginFailed": "登录发起失败"
           },
           "zh-TW": {
             "providerUsage.remainingQuota": "剩餘額度",
@@ -14745,7 +14883,14 @@
             "providerUsage.bucket.org_resource_package": "組織",
             "providerUsage.bucket.five_hour": "5小時窗口",
             "providerUsage.bucket.weekly": "週窗口",
-            "providerUsage.bucket.monthly_credits": "月度額度"
+            "providerUsage.bucket.monthly_credits": "月度額度",
+            "providerUsage.loginExpired": "控制台登入已過期",
+            "providerUsage.login": "登入",
+            "providerUsage.loggingIn": "等待授權…",
+            "providerUsage.loginOpened": "已在新視窗開啟授權頁，完成後自動重新整理",
+            "providerUsage.loginOk": "登入成功",
+            "providerUsage.loginTimeout": "登入逾時，請重試",
+            "providerUsage.loginFailed": "登入發起失敗"
           },
           "en": {
             "feat.providerUsage.enabled": "Remaining quota panel",
@@ -14778,7 +14923,14 @@
             "providerUsage.bucket.org_resource_package": "Org",
             "providerUsage.bucket.five_hour": "5h window",
             "providerUsage.bucket.weekly": "Weekly window",
-            "providerUsage.bucket.monthly_credits": "Monthly credits"
+            "providerUsage.bucket.monthly_credits": "Monthly credits",
+            "providerUsage.loginExpired": "Console login expired",
+            "providerUsage.login": "Log in",
+            "providerUsage.loggingIn": "Waiting for approval…",
+            "providerUsage.loginOpened": "Authorization page opened in a new window",
+            "providerUsage.loginOk": "Logged in",
+            "providerUsage.loginTimeout": "Login timed out, please retry",
+            "providerUsage.loginFailed": "Could not start login"
           }
         }
       },
@@ -14805,7 +14957,7 @@
     {
       "id": "aiti-qoder-agent",
       "name": "Qoder CLI (国际/CN 独立 CLI·非 IDE)",
-      "version": "0.4.21",
+      "version": "0.4.22",
       "clientUrl": null,
       "ui": {
         "provides": [
@@ -14873,7 +15025,7 @@
     {
       "id": "aiti-queue-keeper",
       "name": "Queue Keeper",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-queue-keeper/assets/dist/aiti-queue-keeper.mjs?v=6763af5f8bc7",
       "ui": {
         "queuePanel": [
@@ -15052,7 +15204,7 @@
     {
       "id": "aiti-quickstart",
       "name": "快速上手",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "clientUrl": "/api/extensions/aiti-quickstart/assets/dist/aiti-quickstart-client.mjs?v=2a068a8ac3d0",
       "ui": {
         "clientImmediately": false,
@@ -15135,6 +15287,13 @@
             "qs.step5.title": "打开 5 分钟教程：aiti.pw/devtools/quick-start",
             "qs.step6": "试试内置 demo 项目（自动释放到文档目录）",
             "qs.step6.title": "打开内置 demo：自动查找或释放到系统文档目录（~/Documents/aiti-projects）",
+            "qs.step7": "免费模型：社区免费模型插件，装上即用",
+            "qs.step7.title": "打开模型向导 · 免费模型：社区提供的免费模型插件（适合上手体验；日常开发建议使用已核实的模型）",
+            "qs.free.chip": "免费模型",
+            "qs.free.fresh": "还没配置模型？先装个社区免费模型插件试起来",
+            "qs.free.cta": "去看看",
+            "qs.free.toast": "模型向导还没就绪，请稍后重试（也可点工具条 🧙 打开）",
+            "qs.demo.freeEntry": "还没配模型？可以先装个社区免费模型插件",
             "qs.demo.chip": "试试内置 demo",
             "qs.demo.freshTitle": "试试内置 demo 项目",
             "qs.demo.freshHint": "两套 demo 释放到 ~/Documents/aiti-projects：五子棋（aiti-devtools）/ 扩展样板间（aiti-ai）",
@@ -15150,6 +15309,9 @@
             "qs.demo.root": "目录",
             "qs.demo.copyPath": "复制路径",
             "qs.demo.copyCmd": "复制命令",
+            "qs.demo.copied": "已复制",
+            "qs.demo.copyFail": "复制失败",
+            "qs.demo.copyFailHint": "浏览器拒绝了复制——请长按命令块手动选择复制",
             "qs.demo.created": "已释放",
             "qs.demo.existing": "已存在",
             "qs.demo.updated": "已更新",
@@ -15279,6 +15441,13 @@
             "qs.step5.title": "Open the 5-min quick start: aiti.pw/devtools/quick-start",
             "qs.step6": "Try the built-in demo projects (released to Documents)",
             "qs.step6.title": "Open the built-in demos: find or release them into your Documents folder (~/Documents/aiti-projects)",
+            "qs.step7": "Free models: community plugins, no API key",
+            "qs.step7.title": "Open Model Wizard · Free models: community-provided free-model plugins (good for a first test drive; use verified models for daily work)",
+            "qs.free.chip": "Free models",
+            "qs.free.fresh": "No model yet? Start with a community free-model plugin",
+            "qs.free.cta": "See free models",
+            "qs.free.toast": "Model Wizard is not ready yet — retry in a moment (or open it from the 🧙 toolbar button)",
+            "qs.demo.freeEntry": "No model configured? Install a community free-model plugin first",
             "qs.demo.chip": "Try the demos",
             "qs.demo.freshTitle": "Try the built-in demo projects",
             "qs.demo.freshHint": "Two demos released to ~/Documents/aiti-projects: gomoku (aiti-devtools) and the extension showcase (aiti-ai)",
@@ -15294,6 +15463,9 @@
             "qs.demo.root": "Folder",
             "qs.demo.copyPath": "Copy path",
             "qs.demo.copyCmd": "Copy command",
+            "qs.demo.copied": "Copied",
+            "qs.demo.copyFail": "Copy failed",
+            "qs.demo.copyFailHint": "The browser refused the copy — select the command block manually",
             "qs.demo.created": "released",
             "qs.demo.existing": "already there",
             "qs.demo.updated": "updated",
@@ -15424,7 +15596,7 @@
     {
       "id": "aiti-recovery",
       "name": "Recovery",
-      "version": "0.1.18",
+      "version": "0.1.19",
       "clientUrl": "/api/extensions/aiti-recovery/assets/dist/aiti-recovery.mjs?v=6a1e0254c6ed",
       "ui": {
         "recoveryDialog": [
@@ -15622,7 +15794,7 @@
     {
       "id": "aiti-session-cards",
       "name": "会话请求卡（审批/问答/授权）",
-      "version": "0.1.21",
+      "version": "0.1.22",
       "clientUrl": "/api/extensions/aiti-session-cards/assets/dist/aiti-session-cards.mjs?v=4c228dff1688",
       "ui": {
         "i18n": {
@@ -15648,7 +15820,7 @@
     {
       "id": "aiti-sheet-univer",
       "name": "aiti-sheet-univer",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "clientUrl": "/api/extensions/aiti-sheet-univer/assets/dist/aiti-sheet-univer-client.mjs?v=0ae1a7581bc9",
       "ui": {
         "clientImmediately": false,
@@ -15680,7 +15852,7 @@
     {
       "id": "aiti-subagents",
       "name": "子代理（ai 委托 · 多 agent 协作）",
-      "version": "0.4.21",
+      "version": "0.4.22",
       "clientUrl": "/api/extensions/aiti-subagents/assets/dist/aiti-subagents-client.mjs?v=21bed8633810",
       "ui": {
         "i18n": {
@@ -16071,7 +16243,7 @@
     {
       "id": "aiti-sysmon",
       "name": "系统状态（服务器 CPU/内存/磁盘/网络/温度）",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "clientUrl": "/api/extensions/aiti-sysmon/assets/dist/aiti-sysmon-client.mjs?v=3bba6ccc6e08",
       "ui": {
         "clientImmediately": true,
@@ -16185,7 +16357,7 @@
     {
       "id": "aiti-testagent",
       "name": "TestAgent 连桥（Java 进程扫描 / Attach）",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-testagent/assets/dist/aiti-testagent-client.mjs?v=546fa5a33ac7",
       "ui": {
         "toolbar": [
@@ -16271,7 +16443,7 @@
     {
       "id": "aiti-testagent-native",
       "name": "testagent-native（Windows API/COM 追踪面板）",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "clientUrl": "/api/extensions/aiti-testagent-native/assets/dist/aiti-testagent-native-client.mjs?v=0d69e2442d4f",
       "ui": {
         "toolbar": [
@@ -16340,7 +16512,7 @@
     {
       "id": "aiti-ui-env",
       "name": "UI 环境（桌面/无头虚拟屏）",
-      "version": "0.1.16",
+      "version": "0.1.17",
       "clientUrl": "/api/extensions/aiti-ui-env/assets/dist/aiti-ui-env-client.mjs?v=9783ed4eb84a",
       "ui": {
         "clientImmediately": false,
@@ -17411,7 +17583,7 @@
     {
       "id": "aiti-word-docx-preview",
       "name": "aiti-word-docx-preview",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-word-docx-preview/assets/dist/aiti-word-docx-preview-client.mjs?v=35b387bf922d",
       "ui": {
         "clientImmediately": false,
@@ -17433,7 +17605,7 @@
     {
       "id": "aiti-word-superdoc",
       "name": "aiti-word-superdoc",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": "/api/extensions/aiti-word-superdoc/assets/dist/aiti-word-superdoc-client.mjs?v=a8f887f2b6ae",
       "ui": {
         "clientImmediately": false,
@@ -17465,7 +17637,7 @@
     {
       "id": "aiti-zcode-agent",
       "name": "ZCode CLI",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "clientUrl": "/api/extensions/aiti-zcode-agent/assets/dist/aiti-zcode-cards.mjs?v=37a148244b44",
       "ui": {
         "i18n": {
@@ -17623,13 +17795,22 @@
     {
       "id": "service-tunnels",
       "name": "Service Tunnels",
-      "version": "0.3.99",
+      "version": "0.4.0",
       "clientUrl": "/api/extensions/service-tunnels/assets/dist/service-tunnels.mjs?v=607c29fadb85",
       "ui": {
-        "clientImmediately": false,
+        "clientImmediately": true,
+        "prefetchOnIdle": true,
         "toolbar": [
           {
             "id": "ports",
+            "label": "i18n:st.ports.label",
+            "title": "i18n:st.ports.title",
+            "icon": "icons/globe.svg"
+          }
+        ],
+        "composerTools": [
+          {
+            "id": "ports-entry",
             "label": "i18n:st.ports.label",
             "title": "i18n:st.ports.title",
             "icon": "icons/globe.svg"
@@ -17668,6 +17849,7 @@
             "feat.self-expose-alert": "Unauthenticated exposure alert",
             "it.ports-dialog.label": "Service ports",
             "st.ports.label": "Service ports",
+            "st.ports.chip": "Ports",
             "st.ports.title": "Service ports & tunnels (discover / expose / auth / exposure alert)",
             "st.mobile.label": "Mobile",
             "services.exposeSection": "Public access (auth gateway)",
@@ -17885,6 +18067,48 @@
             "services.svcFormUnknown": "Unknown",
             "services.svcUnit": "unit",
             "services.svcLatest": "latest",
+            "services.svcLaunchOpen": "Open a reachable assistant address:",
+            "services.svcLaunchLogBtn": "Launch log",
+            "services.svcLaunchLogHint": "Open the terminal that follows the upgrade assistant's boot log (aiti-cmd)",
+            "services.svcLaunchNoTerminal": "aiti-cmd is not available — install it to open the launch log in a terminal.",
+            "services.svcLaunchStarting": "The assistant is still starting — open the details terminal to watch it, then refresh this card.",
+            "up.launch.title": "Upgrade assistant",
+            "up.launch.log": "Show log",
+            "up.launch.close": "Close & stop",
+            "up.launch.closeHint": "Close this window and stop the assistant it started",
+            "up.launch.noPort": "The assistant is not running.",
+            "up.launch.noLog": "No boot log yet.",
+            "up.launch.addresses": "Assistant addresses (probed from this browser)",
+            "up.launch.reachable": "(verified reachable)",
+            "up.launch.unreachable": "(unreachable from here)",
+            "up.launch.noneReachable": "None of the addresses opens from here — use the public expose below.",
+            "services.check.install.label": "Install form",
+            "services.check.install.ok": "{mode} — self-upgradable",
+            "services.check.install.fail": "{mode} — cannot self-upgrade",
+            "services.check.install.hint": "The assistant can still run and will report the exact reason; actually updating this form goes through its packaging channel (image / npm / source).",
+            "services.check.unit.label": "Service unit",
+            "services.check.unit.ok": "{unit}",
+            "services.check.unit.okRuntime": "resolved at run time",
+            "services.check.root.label": "Privileges",
+            "services.check.root.ok": "sufficient",
+            "services.check.root.fail": "not running as root",
+            "services.check.root.hint": "The assistant drives the service manager; if it is rejected there, run the same st command from a root shell.",
+            "services.check.config.label": "Upgrade config",
+            "services.check.config.fail": "not resolvable",
+            "services.planGeneratedConfig": "The config is generated when the assistant starts; the assistant page shows the result.",
+            "services.planWillRun": "Will run",
+            "services.planChecks": "Preconditions",
+            "services.planRun": "Run",
+            "services.planLog": "Show log",
+            "services.planLogEmpty": "No boot log yet (nothing has been launched in this run).",
+            "services.planCancel": "Cancel",
+            "services.planCopy": "Copy",
+            "services.planCopied": "Copied",
+            "services.planHint": "Review the command and preconditions first — nothing has run yet.",
+            "services.planNeedFix": "Fix the failing preconditions before running.",
+            "services.svcLaunchNoUrl": "Launch returned no reachable address — open the details terminal or check the assistant boot log.",
+            "services.svcLaunchPort": "port",
+            "services.svcLaunchLog": "Upgrade assistant launch",
             "services.svcUpdateAvailable": "update available",
             "services.svcUpgrade": "Update",
             "services.svcUpgradeHint": "Update pi-web via the upgrade assistant (confirm gate lives in the assistant window)",
@@ -18208,6 +18432,7 @@
             "feat.self-expose-alert": "自暴露无认证告警",
             "it.ports-dialog.label": "服务端口",
             "st.ports.label": "服务端口",
+            "st.ports.chip": "端口",
             "st.ports.title": "服务端口与隧道（发现 / 暴露 / 认证 / 自暴露）",
             "st.mobile.label": "手机",
             "services.exposeSection": "公网访问（认证网关）",
@@ -18425,6 +18650,48 @@
             "services.svcFormUnknown": "未知",
             "services.svcUnit": "unit",
             "services.svcLatest": "最新版",
+            "services.svcLaunchOpen": "请打开可达的助手地址：",
+            "services.svcLaunchLogBtn": "启动日志",
+            "services.svcLaunchLogHint": "在终端里跟随升级助手的启动日志（aiti-cmd）",
+            "services.svcLaunchNoTerminal": "aiti-cmd 不可用——安装后即可在终端里查看启动日志。",
+            "services.svcLaunchStarting": "助手仍在启动中——可打开「详情」终端查看进度，稍后刷新本卡片。",
+            "up.launch.title": "升级助手",
+            "up.launch.log": "查看日志",
+            "up.launch.close": "关闭并停止",
+            "up.launch.closeHint": "关闭这个窗口，并停止本次启动的升级助手",
+            "up.launch.noPort": "助手未在运行。",
+            "up.launch.noLog": "还没有启动日志。",
+            "up.launch.addresses": "助手地址（从当前浏览器探测）",
+            "up.launch.reachable": "（已验证可达）",
+            "up.launch.unreachable": "（当前网络不可达）",
+            "up.launch.noneReachable": "这里一个地址都打不开 —— 用下面的公网暴露。",
+            "services.check.install.label": "安装方式",
+            "services.check.install.ok": "{mode} —— 可自升级",
+            "services.check.install.fail": "{mode} —— 不能自升级",
+            "services.check.install.hint": "升级助手仍可运行并给出具体原因；这种安装形态要真正升级请走对应的打包渠道（镜像 / npm / 源码）。",
+            "services.check.unit.label": "服务单元",
+            "services.check.unit.ok": "{unit}",
+            "services.check.unit.okRuntime": "运行时解析",
+            "services.check.root.label": "权限",
+            "services.check.root.ok": "足够",
+            "services.check.root.fail": "当前不是 root",
+            "services.check.root.hint": "助手会通过服务管理器执行；若在那里被拒绝，请用 root shell 跑同一条 st 命令。",
+            "services.check.config.label": "升级配置",
+            "services.check.config.fail": "无法解析",
+            "services.planGeneratedConfig": "配置会在助手启动时生成；结果在助手页面上显示。",
+            "services.planWillRun": "将执行",
+            "services.planChecks": "前置条件",
+            "services.planRun": "执行",
+            "services.planLog": "查看日志",
+            "services.planLogEmpty": "还没有启动日志（本次运行尚未拉起助手）。",
+            "services.planCancel": "取消",
+            "services.planCopy": "复制",
+            "services.planCopied": "已复制",
+            "services.planHint": "先看待执行的命令与前置条件 —— 现在还没有执行任何东西。",
+            "services.planNeedFix": "有前置条件未满足，先处理再执行。",
+            "services.svcLaunchNoUrl": "启动成功但没有返回可访问地址——请打开「详情」终端或查看助手启动日志。",
+            "services.svcLaunchPort": "端口",
+            "services.svcLaunchLog": "升级助手 启动日志",
             "services.svcUpdateAvailable": "有可用更新",
             "services.svcUpgrade": "更新",
             "services.svcUpgradeHint": "通过升级助手更新 pi-web（确认门在助手窗口内）",
@@ -18753,7 +19020,7 @@
     {
       "id": "session-manager",
       "name": "Session Manager",
-      "version": "0.2.32",
+      "version": "0.2.33",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
         "provides": [
@@ -18986,6 +19253,7 @@
             "sm.noRunning": "No running sessions",
             "sm.recent": "Recently completed",
             "sm.openAll": "Open all sessions",
+            "sm.backToTop": "Back to top",
             "sm.viewer.pickHint": "Opened from App Center without a session target — pick a session in All Sessions to view it here.",
             "sm.noSessions": "No sessions yet",
             "sm.noResults": "No matching sessions",
@@ -19134,6 +19402,7 @@
             "sm.invertSelect": "Invert",
             "sm.archive": "Archive",
             "sm.composerArchive": "Archive session",
+            "sm.composerArchiveShort": "Archive",
             "sm.composerArchivePending": "Pending archive — archives once the run finishes normally; click to cancel",
             "sm.composerArm": "Running — click to arm a pending archive (archives after the run finishes normally)",
             "sm.composerArchiveExt": "Archive (external source: opens the archive menu)",
@@ -19447,6 +19716,7 @@
             "sm.archive": "歸檔",
             "sm.archiveSkipped": "{count} 個會話正在開啟/執行中，已跳過",
             "sm.composerArchive": "歸檔會話",
+            "sm.composerArchiveShort": "歸檔",
             "sm.composerArchivePending": "待歸檔——執行正常結束後自動歸檔；點擊可取消",
             "sm.composerArm": "執行中——點擊設為待歸檔（正常結束後自動歸檔）",
             "sm.composerArchiveExt": "歸檔（外部來源：開啟歸檔選單）",
@@ -19615,6 +19885,7 @@
             "sm.noRunning": "暂无运行中的会话",
             "sm.recent": "最近完成",
             "sm.openAll": "打开全部会话",
+            "sm.backToTop": "回到顶部",
             "sm.viewer.pickHint": "从应用中心打开，未指定目标会话——在「全部会话」里选择一个会话后在此查看。",
             "sm.noSessions": "暂无会话",
             "sm.noResults": "没有匹配的会话",
@@ -19763,6 +20034,7 @@
             "sm.invertSelect": "反选",
             "sm.archive": "归档",
             "sm.composerArchive": "归档会话",
+            "sm.composerArchiveShort": "归档",
             "sm.composerArchivePending": "待归档——运行正常结束后自动归档；点击可取消",
             "sm.composerArm": "运行中——点击设为待归档（正常结束后自动归档）",
             "sm.composerArchiveExt": "归档（外部源：打开归档菜单）",
@@ -20012,7 +20284,7 @@
     {
       "id": "aiti-ark-usage",
       "name": "Ark Usage（火山方舟套餐余量）",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -20029,7 +20301,7 @@
     {
       "id": "aiti-codehub",
       "name": "研发平台",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "clientUrl": "/api/extensions/aiti-codehub/assets/dist/aiti-codehub-client.mjs?v=28ca187c03e2",
       "ui": {
         "clientImmediately": false,
@@ -21592,7 +21864,7 @@
     {
       "id": "aiti-containers",
       "name": "容器管理（Docker / Podman / nerdctl）",
-      "version": "0.1.7",
+      "version": "0.2.0",
       "clientUrl": "/api/extensions/aiti-containers/assets/dist/aiti-containers-client.mjs?v=ef20c51ad0d8",
       "ui": {
         "toolbar": [
@@ -21673,7 +21945,7 @@
             "ac.form.name": "容器名",
             "ac.form.namePlaceholder": "留空自动命名",
             "ac.form.ports": "端口映射（host:container，每行一条）",
-            "ac.form.portsPlaceholder": "8080:80",
+            "ac.form.portsPlaceholder": "127.0.0.1:8802:80\n8080:80",
             "ac.form.env": "环境变量（KEY=VALUE，每行一条）",
             "ac.form.envPlaceholder": "TZ=Asia/Shanghai",
             "ac.form.command": "命令覆盖（空格分隔，不支持引号）",
@@ -21683,8 +21955,18 @@
             "ac.form.shell": "Shell",
             "ac.form.submit": "启动",
             "ac.form.cancel": "取消",
-            "ac.form.invalidPort": "端口格式非法：{value}（需 host:container）",
+            "ac.form.invalidPort": "端口格式非法：{value}（需 host:container 或 ip:host:container）",
             "ac.form.reference": "镜像",
+            "ac.form.envFile": "环境变量文件（--env-file，绝对路径）",
+            "ac.form.envFilePlaceholder": "/home/me/.pi/web/data/<ext>/config/container.env",
+            "ac.form.volumes": "数据卷（source:/容器路径[:ro]，每行一条）",
+            "ac.form.volumesPlaceholder": "my-volume:/data\n/home/me/data:/data:ro",
+            "ac.form.addHosts": "附加主机（--add-host，host:ip，每行一条）",
+            "ac.form.addHostsPlaceholder": "host.docker.internal:host-gateway",
+            "ac.form.restart": "重启策略（--restart）",
+            "ac.form.restartNone": "（不设置）",
+            "ac.form.argvTitle": "将要执行的命令（随手改字段实时更新）",
+            "ac.form.presetNote": "预填自 {source}：所有字段都可改，确认后再启动",
             "ac.detail.title": "详情 · {name}",
             "ac.detail.raw": "原始 JSON",
             "ac.detail.openRaw": "打开原始 JSON",
@@ -21815,7 +22097,7 @@
             "ac.form.name": "Container name",
             "ac.form.namePlaceholder": "Leave empty to auto-name",
             "ac.form.ports": "Port mappings (host:container, one per line)",
-            "ac.form.portsPlaceholder": "8080:80",
+            "ac.form.portsPlaceholder": "127.0.0.1:8802:80\n8080:80",
             "ac.form.env": "Environment (KEY=VALUE, one per line)",
             "ac.form.envPlaceholder": "TZ=UTC",
             "ac.form.command": "Command override (space separated, no quoting)",
@@ -21825,8 +22107,18 @@
             "ac.form.shell": "Shell",
             "ac.form.submit": "Start",
             "ac.form.cancel": "Cancel",
-            "ac.form.invalidPort": "Invalid port: {value} (expected host:container)",
+            "ac.form.invalidPort": "Invalid port: {value} (expected host:container or ip:host:container)",
             "ac.form.reference": "Image",
+            "ac.form.envFile": "Env file (--env-file, absolute path)",
+            "ac.form.envFilePlaceholder": "/home/me/.pi/web/data/<ext>/config/container.env",
+            "ac.form.volumes": "Volumes (source:/container/path[:ro], one per line)",
+            "ac.form.volumesPlaceholder": "my-volume:/data\n/home/me/data:/data:ro",
+            "ac.form.addHosts": "Extra hosts (--add-host, host:ip, one per line)",
+            "ac.form.addHostsPlaceholder": "host.docker.internal:host-gateway",
+            "ac.form.restart": "Restart policy (--restart)",
+            "ac.form.restartNone": "(unset)",
+            "ac.form.argvTitle": "Command that will run (updates as you edit)",
+            "ac.form.presetNote": "Prefilled by {source}: every field stays editable — review, then start",
             "ac.detail.title": "Details · {name}",
             "ac.detail.raw": "Raw JSON",
             "ac.detail.openRaw": "Open raw JSON",
@@ -22040,7 +22332,7 @@
     {
       "id": "aiti-proc-tree",
       "name": "子进程管理",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "clientUrl": "/api/extensions/aiti-proc-tree/assets/dist/aiti-proc-tree-client.mjs?v=4716162bf691",
       "ui": {
         "clientImmediately": true,
@@ -22229,7 +22521,7 @@
     {
       "id": "aiti-secret-vault",
       "name": "Secret Vault",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "clientUrl": "/api/extensions/aiti-secret-vault/assets/dist/aiti-secret-vault-client.mjs?v=344494bd47d8",
       "ui": {
         "clientImmediately": true,
@@ -22390,7 +22682,7 @@
     {
       "id": "aiti-updater",
       "name": "aiti-updater",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "clientUrl": "/api/extensions/aiti-updater/assets/dist/aiti-updater-client-v2.mjs?v=c0e8cebb750a",
       "ui": {
         "clientImmediately": true,
@@ -22475,7 +22767,7 @@
     {
       "id": "aiti-model-gateway",
       "name": "Model Gateway",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "clientUrl": "/api/extensions/aiti-model-gateway/assets/dist/aiti-model-gateway-client.mjs?v=6b74fb5162ea",
       "ui": {
         "clientImmediately": false,
@@ -22648,7 +22940,7 @@
     {
       "id": "aiti-codehub-joplin",
       "name": "Codehub Joplin",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "clientUrl": null,
       "ui": null,
       "source": "user",
@@ -22677,7 +22969,7 @@
     {
       "id": "aiti-toolbox",
       "name": "Toolbox（工具箱）",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "clientUrl": "/api/extensions/aiti-toolbox/assets/dist/aiti-toolbox.mjs?v=5d4006dcff49",
       "ui": {
         "composerTools": [
@@ -22692,6 +22984,7 @@
           "zh-CN": {
             "ext.displayName": "工具箱",
             "tb.button.title": "工具箱：浏览并调用工具 / MCP / skills / 帮助点 / 仓库 / 功能",
+            "tb.button.label": "工具",
             "tb.title": "工具箱",
             "tb.close": "关闭",
             "tb.refresh": "刷新",
@@ -22782,6 +23075,7 @@
           "en": {
             "ext.displayName": "Toolbox",
             "tb.button.title": "Toolbox: browse and invoke tools / MCP / skills / help points / registry / actions",
+            "tb.button.label": "Tools",
             "tb.title": "Toolbox",
             "tb.close": "Close",
             "tb.refresh": "Refresh",
@@ -22887,7 +23181,7 @@
     {
       "id": "aiti-git-history",
       "name": "Git 历史浏览器",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "clientUrl": "/api/extensions/aiti-git-history/assets/dist/aiti-git-history-client.mjs?v=e566a89d9938",
       "ui": {
         "clientImmediately": false,
