@@ -15,6 +15,9 @@ export const SESSION_IDS = {
   queueWorktree: "019d8a43-3e4f-7a51-8c6d-7e8f9a0b1c03",
   modelsVault: "019d8a44-4f50-7b62-9d7e-8f9a0b1c2d04",
   devtools: "019d8a45-5a61-7c73-8e8f-9a0b1c2d3e05",
+  usage: "019d8a46-6b72-7d84-9f0a-1b2c3d4e5f06",
+  gateway: "019d8a47-7c83-7e95-a01b-2c3d4e5f6a07",
+  detached: "019d8a48-8d94-7fa6-b12c-3d4e5f6a7b08",
 } as const;
 
 /** The session the demo opens on first visit. */

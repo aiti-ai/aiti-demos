@@ -12,6 +12,9 @@ import { multiAgentSession } from "./content/multi-agent";
 import { queueWorktreeSession } from "./content/queue-worktree";
 import { modelsVaultSession } from "./content/models-vault";
 import { devtoolsSession } from "./content/devtools";
+import { usageSession } from "./content/usage";
+import { gatewaySession } from "./content/gateway";
+import { detachedSession } from "./content/detached";
 
 /** Every tutorial session, in the order they were "created". */
 export const SESSION_SCRIPTS: SessionScript[] = [
@@ -29,7 +32,10 @@ export const SESSION_SCRIPTS: SessionScript[] = [
   multiAgentSession,
   filesSession,
   forkTourSession,
+  detachedSession,
   welcomeSession,
+  usageSession,
+  gatewaySession,
 ];
 
 /**
