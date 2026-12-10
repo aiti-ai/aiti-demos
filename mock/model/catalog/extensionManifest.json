@@ -3,7 +3,7 @@
     {
       "id": "aiti-acp-agent",
       "name": "ACP Agents (通用 ACP 驱动)",
-      "version": "0.3.22",
+      "version": "0.3.24",
       "clientUrl": "/api/extensions/aiti-acp-agent/assets/dist/acp-manager.mjs?v=22849844cf8f",
       "ui": {
         "clientImmediately": true,
@@ -2758,7 +2758,7 @@
     {
       "id": "aiti-attach-agent",
       "name": "Session Attach (socket 附着后端)",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5133,7 +5133,7 @@
     {
       "id": "aiti-codebuddy-agent",
       "name": "CodeBuddy Code (腾讯)",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -6567,7 +6567,7 @@
     {
       "id": "aiti-editor",
       "name": "aiti-editor",
-      "version": "1.0.26",
+      "version": "1.0.28",
       "clientUrl": "/api/extensions/aiti-editor/assets/dist/aiti-editor-client.mjs?v=c6332b37bb35",
       "ui": {
         "clientImmediately": false,
@@ -6659,6 +6659,8 @@
             "●开": "●开",
             "「虚拟环境打开」在服务器的虚拟桌面上运行 LibreOffice 并经浏览器 VNC 远程查看——适合不想在本地装 Office、且服务器已配置虚拟屏（aiti-ui-env）的场景。": "「虚拟环境打开」在服务器的虚拟桌面上运行 LibreOffice 并经浏览器 VNC 远程查看——适合不想在本地装 Office、且服务器已配置虚拟屏（aiti-ui-env）的场景。",
             "上一个图片": "上一个图片",
+            "消息 #{n}": "消息 #{n}",
+            "定位到消息": "定位到消息",
             "上一个文件（同目录深度遍历）": "上一个文件（同目录深度遍历）",
             "上一个文件（深度遍历）": "上一个文件（深度遍历）",
             "上级目录": "上级目录",
@@ -6733,6 +6735,9 @@
             "后台转换为同名 -fromdoc.docx 副本（不覆盖原文件与已有文件）并自动打开": "后台转换为同名 -fromdoc.docx 副本（不覆盖原文件与已有文件）并自动打开",
             "图片": "图片",
             "图片信息": "图片信息",
+            "图片加入聊天输入框（不发送）": "图片加入聊天输入框（不发送）",
+            "没有可用的聊天输入框": "没有可用的聊天输入框",
+            "加入输入框失败": "加入输入框失败",
             "图片加载失败": "图片加载失败",
             "图片预览": "图片预览",
             "在新窗口打开（独立查看窗口）": "在新窗口打开（独立查看窗口）",
@@ -7226,6 +7231,8 @@
             "●开": "●on",
             "「虚拟环境打开」在服务器的虚拟桌面上运行 LibreOffice 并经浏览器 VNC 远程查看——适合不想在本地装 Office、且服务器已配置虚拟屏（aiti-ui-env）的场景。": "\"Open in virtual desktop\" runs LibreOffice on the server's virtual desktop and streams it via browser VNC — for when you'd rather not install Office locally and the server has a virtual display (aiti-ui-env) configured.",
             "上一个图片": "Previous image",
+            "消息 #{n}": "Message #{n}",
+            "定位到消息": "Locate in chat",
             "上一个文件（同目录深度遍历）": "Previous file (same-directory depth walk)",
             "上一个文件（深度遍历）": "Previous file (depth walk)",
             "上级目录": "Parent directory",
@@ -7300,6 +7307,9 @@
             "后台转换为同名 -fromdoc.docx 副本（不覆盖原文件与已有文件）并自动打开": "Converts in the background to a same-name -fromdoc.docx copy (original and existing files untouched) and opens it automatically",
             "图片": "Image",
             "图片信息": "Image info",
+            "图片加入聊天输入框（不发送）": "Attach image to chat input (does not send)",
+            "没有可用的聊天输入框": "No chat input available",
+            "加入输入框失败": "Could not attach to the chat input",
             "图片加载失败": "Failed to load image",
             "图片预览": "Image preview",
             "在新窗口打开（独立查看窗口）": "Open in new window (standalone viewer)",
@@ -7682,7 +7692,7 @@
     {
       "id": "aiti-extman",
       "name": "aiti 扩展管理器",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": "/api/extensions/aiti-extman/assets/dist/aiti-extman-client.mjs?v=86ee81a5a0c4",
       "ui": {
         "clientImmediately": false,
@@ -7730,6 +7740,7 @@
             "ext.searchHint": "Search installed & online…",
             "ext.clearSearch": "Clear",
             "ext.onlineResults": "Online",
+            "ext.onlineAvailable": "Available online ({count})",
             "ext.installFromSource": "Install from source",
             "ext.type": "Type",
             "ext.category": "Category",
@@ -7958,6 +7969,7 @@
             "ext.searchHint": "搜索已安装与在线扩展…",
             "ext.clearSearch": "清空",
             "ext.onlineResults": "在线",
+            "ext.onlineAvailable": "可安装（{count}）",
             "ext.installFromSource": "从来源安装",
             "ext.type": "类型",
             "ext.category": "分类",
@@ -8281,7 +8293,7 @@
     {
       "id": "aiti-float",
       "name": "弹窗浮动增强",
-      "version": "0.5.19",
+      "version": "0.5.20",
       "clientUrl": "/api/extensions/aiti-float/assets/dist/aiti-float-client.mjs?v=13a4da7f2946",
       "ui": {
         "i18n": {
@@ -8754,7 +8766,7 @@
     {
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
-      "version": "0.2.25",
+      "version": "0.2.26",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
         "toolbar": [
@@ -10520,7 +10532,7 @@
     {
       "id": "aiti-model-wizard",
       "name": "模型添加向导（目录搜索 / 反向匹配 / 自动探测）",
-      "version": "0.1.27",
+      "version": "0.1.28",
       "clientUrl": "/api/extensions/aiti-model-wizard/assets/dist/aiti-model-wizard-client.mjs?v=ec0d5c801b52",
       "ui": {
         "toolbar": [
@@ -11382,6 +11394,8 @@
             "mw.tx.227": "点下方套餐直接接入；多形态品牌选对应套餐",
             "mw.tx.228": "可选",
             "mw.tx.229": "API Key（留空=保留原 key）",
+            "mw.tx.230": "采样参数：JSON 对象（如 {\"temperature\": 0.7}），随每次请求合并；留空不覆盖已存值",
+            "mw.tx.231": "采样参数需为 JSON 对象，例如 {\"temperature\": 0.7, \"top_p\": 0.8}",
             "mw.tx.106": "官网",
             "mw.tx.107": "有礼",
             "mw.tx.108": "目录未命中 —— 贴完整 API 地址会自动反向匹配+自动探测",
@@ -12466,6 +12480,8 @@
             "mw.tx.227": "Click a plan below to connect; multi-form brands pick the matching plan",
             "mw.tx.228": "optional",
             "mw.tx.229": "API Key (empty = keep original)",
+            "mw.tx.230": "Sampling params: a JSON object (e.g. {\"temperature\": 0.7}) merged into every request; empty keeps the stored value",
+            "mw.tx.231": "Sampling params must be a JSON object, e.g. {\"temperature\": 0.7, \"top_p\": 0.8}",
             "mw.tx.106": "Website",
             "mw.tx.107": "Referral",
             "mw.tx.108": "No catalog match — pasting the full API URL triggers automatic reverse match + probe",
@@ -13794,7 +13810,7 @@
     {
       "id": "aiti-onlyoffice",
       "name": "aiti-onlyoffice",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "clientUrl": "/api/extensions/aiti-onlyoffice/assets/dist/aiti-onlyoffice-client.mjs?v=a34e9d6c4a54",
       "ui": {
         "i18n": {
@@ -13950,7 +13966,7 @@
     {
       "id": "aiti-pi-agent",
       "name": "Pi Spawn (子进程后端)",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -14957,7 +14973,7 @@
     {
       "id": "aiti-qoder-agent",
       "name": "Qoder CLI (国际/CN 独立 CLI·非 IDE)",
-      "version": "0.4.22",
+      "version": "0.4.23",
       "clientUrl": null,
       "ui": {
         "provides": [
@@ -15019,6 +15035,15 @@
           "placeholder": "run\n--rm\n-i\n-v\n${cwd}:${cwd}\n-w\n${cwd}\nmy-image:latest\nclaude",
           "enabled": true,
           "value": ""
+        },
+        {
+          "id": "qoder.permissionPolicy",
+          "type": "string",
+          "label": "工具授权策略",
+          "description": "allow（默认，信任 agent：授权档为信任档时普通工具请求直接放行，不弹卡）| ask（普通工具请求先弹卡人工审批）",
+          "placeholder": "allow | ask",
+          "enabled": true,
+          "value": "allow"
         }
       ]
     },
@@ -15204,7 +15229,7 @@
     {
       "id": "aiti-quickstart",
       "name": "快速上手",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "clientUrl": "/api/extensions/aiti-quickstart/assets/dist/aiti-quickstart-client.mjs?v=2a068a8ac3d0",
       "ui": {
         "clientImmediately": false,
@@ -15794,7 +15819,7 @@
     {
       "id": "aiti-session-cards",
       "name": "会话请求卡（审批/问答/授权）",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "clientUrl": "/api/extensions/aiti-session-cards/assets/dist/aiti-session-cards.mjs?v=4c228dff1688",
       "ui": {
         "i18n": {
@@ -19020,7 +19045,7 @@
     {
       "id": "session-manager",
       "name": "Session Manager",
-      "version": "0.2.33",
+      "version": "0.2.34",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
         "provides": [
@@ -21864,7 +21889,7 @@
     {
       "id": "aiti-containers",
       "name": "容器管理（Docker / Podman / nerdctl）",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "clientUrl": "/api/extensions/aiti-containers/assets/dist/aiti-containers-client.mjs?v=ef20c51ad0d8",
       "ui": {
         "toolbar": [
@@ -22682,7 +22707,7 @@
     {
       "id": "aiti-updater",
       "name": "aiti-updater",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "clientUrl": "/api/extensions/aiti-updater/assets/dist/aiti-updater-client-v2.mjs?v=c0e8cebb750a",
       "ui": {
         "clientImmediately": true,
