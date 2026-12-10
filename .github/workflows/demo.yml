@@ -145,7 +145,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # Mirror the same build to EdgeOne Makers so the demo is also served from a
   # mainland CDN. Requires a Makers project of the "direct upload" type and an
