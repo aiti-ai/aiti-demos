@@ -129,7 +129,7 @@ jobs:
       # extension bundles as ES modules.
       - name: Add edgeone.json to the uploaded tree
         run: cp edgeone.json out/edgeone.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: edgeone-site
           path: out
@@ -157,7 +157,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: edgeone-site
           path: site
