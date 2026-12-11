@@ -72,7 +72,7 @@ jobs:
           path: aiti-ai
       - uses: actions/setup-node@v7
         with:
-          node-version: 22.24.0
+          node-version: 26.15.0
           cache: npm
       # `npm install`, not `npm ci`: npm's own validation of the optional
       # @tailwindcss/oxide-wasm32-wasi subtree disagrees between npm minors
