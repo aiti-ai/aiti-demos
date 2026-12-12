@@ -76,7 +76,7 @@
   "overrides": {
     "eslint-plugin-react-hooks": "7.1.1",
     "@earendil-works/pi-coding-agent": {
-      "minimatch": "11.0.10"
+      "minimatch": "11.0.12"
     }
   }
 }
