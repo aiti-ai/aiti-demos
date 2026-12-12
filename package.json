@@ -71,7 +71,7 @@
     "playwright": "^1.62.1",
     "postcss": "^8.5.26",
     "tailwindcss": "^4.2.2",
-    "typescript": "^5"
+    "typescript": "^7.0.0"
   },
   "overrides": {
     "eslint-plugin-react-hooks": "7.1.1",
