@@ -19,6 +19,7 @@ import { gitSession } from "./content/git";
 import { opsSession } from "./content/ops";
 import { officeSession } from "./content/office";
 import { safetySession } from "./content/safety";
+import { cmdLogSession } from "./content/cmd-log";
 import { urlSmartSession } from "./content/url-smart";
 
 /** Every tutorial session, in the order they were "created". */
@@ -45,6 +46,7 @@ export const SESSION_SCRIPTS: SessionScript[] = [
   opsSession,
   officeSession,
   safetySession,
+  cmdLogSession,
   urlSmartSession,
 ];
 
