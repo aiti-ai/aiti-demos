@@ -22,6 +22,7 @@ export const SESSION_IDS = {
   ops: "019d8a4a-aa1b-71c8-d34e-5f6a7b8c9d0a",
   office: "019d8a4b-bb2c-72d9-e45f-6a7b8c9d0e1b",
   safety: "019d8a4c-cc3d-73ea-f560-7b8c9d0e1f2c",
+  cmdLog: "019d8a4d-dd4e-74fb-a671-8c9d0e1f2a3d",
   urlSmart: "019d8a4e-ee5f-75ac-b782-9d0e1f2a3b4e",
 } as const;
 

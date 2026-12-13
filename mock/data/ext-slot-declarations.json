@@ -36,7 +36,8 @@
     "aiti-secret-vault",
     "aiti-updater",
     "aiti-model-gateway",
-    "aiti-git-history"
+    "aiti-git-history",
+    "aiti-cmd-log"
   ],
   "sidebarExplorerDock": [
     "aiti-acp-agent",
@@ -190,7 +191,9 @@
   ],
   "composerTools": [
     "service-tunnels",
-    "aiti-toolbox"
+    "aiti-codehub",
+    "aiti-toolbox",
+    "aiti-cmd-log"
   ],
   "sidebar": [
     "session-manager"

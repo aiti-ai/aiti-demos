@@ -61,18 +61,26 @@ async function gitStatus(cwd: string): Promise<ShellResult> {
   return { output: lines.join("\n"), exitCode: 0 };
 }
 
-/** Run one command line; pipes are ignored except `| head -n`. */
+/** Run one command line; `| head -n`, `| tail -n` and a literal `| grep x` narrow the output in order. */
 export async function runShellCommand(commandLine: string, cwd: string): Promise<ShellResult> {
   const trimmed = commandLine.trim();
   if (!trimmed) return { output: "", exitCode: 0 };
   const [main, ...pipes] = trimmed.split("|").map((part) => part.trim());
-  const headMatch = pipes.map((pipe) => /^head(?:\s+-n?\s*(\d+)|\s+-(\d+))?$/.exec(pipe)).find(Boolean);
-  const headLimit = headMatch ? Number(headMatch[1] ?? headMatch[2] ?? 10) : undefined;
   const result = await runSingle(main, cwd);
-  if (headLimit !== undefined) {
-    result.output = result.output.split("\n").slice(0, headLimit).join("\n");
+  let lines = result.output.split("\n");
+  for (const pipe of pipes) {
+    const headMatch = /^head(?:\s+-n?\s*(\d+)|\s+-(\d+))?$/.exec(pipe);
+    if (headMatch) { lines = lines.slice(0, Number(headMatch[1] ?? headMatch[2] ?? 10)); continue; }
+    const tailMatch = /^tail(?:\s+-n?\s*(\d+)|\s+-(\d+))?$/.exec(pipe);
+    if (tailMatch) { lines = lines.slice(-Number(tailMatch[1] ?? tailMatch[2] ?? 10)); continue; }
+    const grepMatch = /^grep(?:\s+-E)?\s+(.+)$/.exec(pipe);
+    if (grepMatch) {
+      const pattern = grepMatch[1].replace(/^["']|["']$/g, "");
+      lines = lines.filter((line) => line.includes(pattern));
+      continue;
+    }
   }
-  return result;
+  return { output: lines.join("\n"), exitCode: result.exitCode };
 }
 
 async function runSingle(commandLine: string, cwd: string): Promise<ShellResult> {
@@ -87,6 +95,14 @@ async function runSingle(commandLine: string, cwd: string): Promise<ShellResult>
       return { output: "demo", exitCode: 0 };
     case "echo":
       return { output: rest.join(" "), exitCode: 0 };
+    case "seq": {
+      const start = operands.length > 1 ? Number(operands[0]) : 1;
+      const end = Number(operands[operands.length - 1]);
+      if (!Number.isFinite(start) || !Number.isFinite(end)) return { output: "seq: missing operand", exitCode: 1 };
+      const rows: string[] = [];
+      for (let i = start; i <= end; i++) rows.push(String(i));
+      return { output: rows.join("\n"), exitCode: 0 };
+    }
     case "date":
       return { output: new Date().toString(), exitCode: 0 };
     case "node":

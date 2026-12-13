@@ -10,6 +10,7 @@ import { currentDemoLocale } from "./locale";
 import { editorRoute } from "./editor";
 import { modelsImportRoute } from "./models-import";
 import { sessionManagerRoute } from "./session-manager";
+import { cmdLogRoute } from "./cmd-log";
 import { gitReviewRoute } from "./git-review";
 import { aiInputRoute } from "./ai-input";
 import { sysmonRoute } from "./sysmon";
@@ -148,6 +149,7 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
   if (action === "aiti-editor") return editorRoute(request);
   if (action === "aiti-models-import") return modelsImportRoute(request);
   if (action === "session-manager") return sessionManagerRoute(request);
+  if (action === "aiti-cmd-log") return cmdLogRoute(request);
   if (action === "aiti-git-review") return gitReviewRoute(request);
   if (action === "aiti-ai-input") return aiInputRoute(request);
   if (action === "aiti-sysmon") return sysmonRoute(request);
