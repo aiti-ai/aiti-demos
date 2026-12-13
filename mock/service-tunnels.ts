@@ -57,6 +57,30 @@ const ENROLLED = [
   { port: 3010, basePath: "/api", label: "API server" },
 ];
 
+/** Live exposes created through the mocked expose form (browser session only). */
+const EXPOSES: Array<{ name: string; port: number; url: string; mode?: string; provider?: string | null; tunnelType?: string; running: boolean }> = [];
+
+const PROVIDERS = ["none", "portal", "basic"];
+const TUNNEL_SCHEMAS = {
+  cloudflared: [
+    { key: "domain", label: "Fixed domain", type: "string", placeholder: "demo.example.invalid", description: "Leave empty for a random host." },
+  ],
+  ngrok: [
+    { key: "authtoken", label: "Authtoken", type: "password", required: true, link: "https://dashboard.ngrok.com/get-started/your-authtoken" },
+  ],
+  frpc: [
+    { key: "serverAddr", label: "Server address", type: "string", placeholder: "frp.example.com" },
+    { key: "serverPort", label: "Server port", type: "number", default: 7000 },
+  ],
+};
+const TUNNEL_METAS = { cloudflared: { favorite: true }, ngrok: {}, frpc: {} };
+const AUTH_SCHEMAS: Record<string, unknown[]> = { portal: [], basic: [] };
+const SITES = [
+  { name: "default", provider: "portal", policy: "two_factor", providerParams: { biometrics: true }, running: false, hosts: [] },
+  { name: "pi-web", provider: "portal", policy: "two_factor", providerParams: { biometrics: true }, running: false, hosts: [] },
+  { name: "services", provider: "basic", running: false, hosts: [] },
+];
+
 function statusPayload(lang: string) {
   return {
     self: {
@@ -71,6 +95,18 @@ function statusPayload(lang: string) {
       tunnel: null,
       url: null,
     },
+    // The fields the in-message expose form reads (same shapes as the real server).
+    providers: PROVIDERS,
+    providerOrder: PROVIDERS,
+    defaultProvider: "portal",
+    tunnelSchemas: TUNNEL_SCHEMAS,
+    tunnelMetas: TUNNEL_METAS,
+    authProviderSchemas: AUTH_SCHEMAS,
+    sites: SITES,
+    userManagers: ["portal", "basic"],
+    exposes: EXPOSES,
+    capabilities: { exposeModes: ["tunnel", "proxy", "both", "portmap", "ipv6"] },
+    tunnelTcpSupport: ["cloudflared"],
     serviceHostSuffix: SUFFIXES[0],
     serviceHostSuffixes: SUFFIXES,
     tunnels: TUNNELS,
@@ -91,7 +127,43 @@ export async function serviceTunnelsRoute(request: MockRequest): Promise<Respons
     });
   }
   if (action === "status") {
+    const detect = Number(request.query("detect"));
+    if (Number.isInteger(detect) && detect > 0) return json({ port: detect, protocol: "http" });
+    if (request.method === "POST") {
+      const body = await request.json<{ action?: string; port?: number; mode?: string; tunnel?: string; provider?: string | null; name?: string }>();
+      if (body.action === "expose") {
+        const port = Number(body.port) || 0;
+        const tunnel = body.tunnel || "cloudflared";
+        const name = `demo-${tunnel}-${port}`;
+        const url = `https://demo-${tunnel}.example.invalid`;
+        const record = { name, port, url, mode: body.mode ?? "tunnel", provider: body.provider ?? null, tunnelType: tunnel, running: true };
+        const at = EXPOSES.findIndex((e) => e.name === name);
+        if (at >= 0) EXPOSES[at] = record; else EXPOSES.push(record);
+        return json({
+          ...record,
+          localUrl: `http://127.0.0.1:${port}`,
+          baseUrl: url,
+          domainUrl: url,
+          altUrls: [`http://${port}.pi.localhost:${port}`],
+        });
+      }
+      if (body.action === "tunnel-stop") {
+        const at = EXPOSES.findIndex((e) => e.name === body.name);
+        if (at >= 0) EXPOSES.splice(at, 1);
+        return json({ ok: true });
+      }
+      return json({ ok: true });
+    }
     return json(statusPayload(request.query("lang") ?? "en"));
+  }
+  if (action === "ipv6-addresses") {
+    return json({
+      addresses: [
+        { address: "2001:db8::1", scope: "global", iface: "eth0" },
+        { address: "fe80::1", scope: "link", iface: "eth0" },
+      ],
+      public: ["2001:db8::1"],
+    });
   }
   if (action === "enroll") {
     if (request.method === "PATCH" || request.method === "POST") return json({ ok: true, ports: ENROLLED });

@@ -18,7 +18,7 @@ This project is part of the **aiti** ecosystem — a personal AI development wor
 
 What you can click in the demo:
 
-- **Sessions** — 15 tutorial conversations (English / 简体中文) covering the interface, files and `@` mentions, models, branching, queues, worktrees, multi-agent backends, secrets and page debugging.
+- **Sessions** — 16 tutorial conversations (English / 简体中文) covering the interface, files and `@` mentions, models, branching, queues, worktrees, multi-agent backends, secrets and page debugging.
 - **Extensions** — the real full tier: 79 extensions in the catalog, 65 real client bundles loaded by the real extension host (app center, docks, settings takeovers, toolbars).
 - **Files** — a real file tree with Monaco editing, `⇋ HEAD` diffs, Markdown preview and Git status: a staged + unstaged worktree, branch ahead/behind, a nested repository under `examples/`, and the Git History page (commits, file history, blame, compare, reflog) over the shared git-ops engine mock.
 - **Settings** — the model wizard (including the enable/disable card), model health check, MCP, providers, quotas, extension manager.
