@@ -22,15 +22,15 @@ export default {
     i18n: {
       en: {
         "ext.displayName": "aiti.pw entry",
-        "banner.label": "aiti.pw entry",
-        "banner.text": "aiti.pw",
+        "banner.label": "Install",
+        "banner.text": "Install",
         "banner.tip": "Install aiti — self-hosted AI dev workbench · get it at aiti.pw",
         "banner.close": "Hide",
       },
       "zh-CN": {
         "ext.displayName": "aiti.pw 入口",
-        "banner.label": "aiti.pw 入口",
-        "banner.text": "aiti.pw",
+        "banner.label": "安装",
+        "banner.text": "安装",
         "banner.tip": "安装 aiti —— 自托管 AI 开发工作台 · 前往 aiti.pw 获取",
         "banner.close": "关闭",
       },

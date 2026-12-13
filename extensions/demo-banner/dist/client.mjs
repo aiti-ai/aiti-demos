@@ -76,7 +76,7 @@ export default function register(ctx) {
     if (typeof document === "undefined") return () => {};
     if (readClosed()) return () => {};
 
-    const label = t("banner.text", "aiti.pw");
+    const label = t("banner.text", "Install");
     const tip = t("banner.tip", "aiti — self-hosted AI dev workbench · open aiti.pw");
     const hideLabel = t("banner.close", "Hide");
 
@@ -177,7 +177,7 @@ export default function register(ctx) {
   function FooterEntry() {
     const { useState } = ctx;
     const [hover, setHover] = useState(false);
-    const label = t("banner.text", "aiti.pw");
+    const label = t("banner.text", "Install");
     return h("button", {
       type: "button",
       title: t("banner.tip", "aiti — self-hosted AI dev workbench · open aiti.pw"),
