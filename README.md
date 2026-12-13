@@ -24,7 +24,7 @@ What you can click in the demo:
 - **Settings** — the model wizard (including the enable/disable card), model health check, MCP, providers, quotas, extension manager.
 - **New session** — the backend picker lists the extension-registered agents (ACP claude-code / codex / gemini / cursor / opencode, pi spawn, Oh My Pi, ZCode, attach, echo) plus a not-installed row and the rescan entry; each backend answers with its own model catalog. The onboarding guide's built-in demo projects (step 6) find-or-release reports both sample projects in `~/Documents/aiti-projects` (simulated: the first click releases, later clicks reuse them).
 - **Extras** — service ports, share targets, new-model discovery, system status, the child-process tree (a fictional ecosystem process list), the container stack (Docker/Podman panel over canned images/volumes/networks), the encrypted secret vault (two example aliases; values are obviously fake), the model gateway (tokens / aliases / usage over an in-memory gateway state), the host upgrade panel (version compare + prefetch preflight), the composer toolbox (browse and invoke built-in / extension / MCP tools, skills, help points, the skills registry and app-center actions over the hand-written mocks), the research hub (work items / repositories over one connected example GitHub account, nine platforms in the catalogue with the rest shown unconfigured), live analytics, provider usage (the stats-row quota chip and the session-info "remaining quota" panel replay canned per-provider reports, including the Volcano Ark plan row; "Models, quotas and secrets" doubles as the backend-quota demo).
-- **Way out** — a floating `aiti.pw` pill (bottom right, dismissible) plus a permanent `aiti.pw` entry in the top bar, both from a demo-only extension in this repo (`extensions/demo-banner/`).
+- **Way out** — a floating `Install` pill (bottom right, dismissible) plus a permanent `Install` entry in the top bar (localized, e.g. 安装 in Chinese), both from a demo-only extension in this repo (`extensions/demo-banner/`).
 
 ## What is real and what is mocked
 
@@ -33,7 +33,7 @@ What you can click in the demo:
 | Workbench UI (`app/`, `components/`, `hooks/`, `lib/`) | **Real** — synced from the aiti-ai source tree |
 | Extension host, slots, client loader, services | **Real** |
 | Extension client bundles (64 from aiti-ai + 1 local) | **Real** — copied verbatim from each package's `dist/` |
-| `extensions/demo-banner/` (this repo) | **Real extension, demo-only** — a floating aiti.pw entry, loaded by the same host |
+| `extensions/demo-banner/` (this repo) | **Real extension, demo-only** — a floating install entry pointing at aiti.pw, loaded by the same host |
 | `/api/*` responses | **Mocked** — recorded from a real instance, sanitized, then replayed in the browser |
 | Agent turns, model calls, terminals, bridges | **Not executed** — canned scripts or recorded frames |
 
