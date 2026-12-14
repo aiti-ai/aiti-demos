@@ -24,6 +24,10 @@ interface Segment {
   bytes: number;
   start: number;
   content: string;
+  /** "tee" = stream captured before a filter; "redirect" = file the command wrote itself. */
+  kind: "tee" | "redirect";
+  /** Original file path for a redirect segment (the demo path above is synthetic). */
+  source?: string;
 }
 
 interface Capture {
@@ -50,6 +54,29 @@ function synthesize(upstream: string): string {
   return `${upstream}\n`;
 }
 
+/** A real build log for the redirect demo (the command wrote it all into its own file). */
+const BUILD_LOG = [
+  "> next build",
+  "",
+  "   \u25b2 Next.js 16.4.6 (webpack)",
+  "   Creating an optimized production build ...",
+  " \u2713 Compiled successfully in 118s",
+  "   Collecting page data ...",
+  " \u2713 Generating static pages (74/74)",
+  " \u2713 Finalizing page optimization ...",
+  "",
+  "Route (app)                              Size  First Load JS",
+  "\u250c \u03c6 /                                4.2 kB         120 kB",
+  "\u2514 \u03c6 /api/agent/[id]                    2.1 kB          98 kB",
+  "",
+].join("\n");
+
+/** What landed in a file the command redirected into (`cmd > file`). */
+function synthesizeRedirect(statement: string, target: string): string {
+  if (/npm run build|next build/.test(statement)) return BUILD_LOG;
+  return `# output of: ${statement.replace(/[0-9&]?>>?\s*\S+\s*$/, "").trim()}\n# written to: ${target}\n`;
+}
+
 function capturesOf(session: { id: string; entries: unknown[]; name?: string }): Capture[] {
   const out: Capture[] = [];
   const commands = new Map<string, string>();
@@ -68,20 +95,39 @@ function capturesOf(session: { id: string; entries: unknown[]; name?: string }):
     if (!command) continue;
     const segments: Segment[] = [];
     let total = 0;
-    for (const pipeline of command.split(";")) {
-      const stages = pipeline.split("|").map((stage) => stage.trim());
+    for (const statement of command.split(";")) {
+      const stages = statement.split("|").map((stage) => stage.trim());
       const at = stages.findIndex((stage, i) => i >= 1 && FILTERS.has(stage.split(/\s+/)[0]));
-      if (at < 0) continue;
-      const upstream = stages.slice(0, at).join(" | ").trim();
-      const content = synthesize(upstream);
-      const bytes = byteLen(content);
-      segments.push({
-        path: `${CMD_LOGS}/outputs/demo-${segments.length}-${String(msg.toolCallId).replace(/[^a-zA-Z0-9]/g, "").slice(-8)}.log`,
-        bytes,
-        start: 0,
-        content,
-      });
-      total += bytes;
+      if (at >= 0) {
+        const upstream = stages.slice(0, at).join(" | ").trim();
+        const content = synthesize(upstream);
+        const bytes = byteLen(content);
+        segments.push({
+          path: `${CMD_LOGS}/outputs/demo-${segments.length}-${String(msg.toolCallId).replace(/[^a-zA-Z0-9]/g, "").slice(-8)}.log`,
+          bytes,
+          start: 0,
+          content,
+          kind: "tee",
+        });
+        total += bytes;
+      }
+      // The command's own output redirect (`> file`, `2>> file`, `&> file`):
+      // the capture is that file, shown under its original path.
+      for (const match of statement.matchAll(/[0-9&]?>>?\s*([^\s;|&<>]+)/g)) {
+        const target = match[1];
+        if (target.startsWith("&") || target.startsWith("/dev/")) continue;
+        const content = synthesizeRedirect(statement, target);
+        const bytes = byteLen(content);
+        segments.push({
+          path: `${CMD_LOGS}/outputs/demo-redirect-${segments.length}-${String(msg.toolCallId).replace(/[^a-zA-Z0-9]/g, "").slice(-8)}.log`,
+          bytes,
+          start: 0,
+          content,
+          kind: "redirect",
+          source: target,
+        });
+        total += bytes;
+      }
     }
     if (!segments.length) continue;
     out.push({
@@ -136,8 +182,10 @@ export async function cmdLogRoute(request: MockRequest): Promise<Response> {
         isError: capture.isError,
         durationMs: 1000,
         truncated: false,
-        hasTee: true,
-        teeBytes: capture.total,
+        hasTee: capture.segments.some((segment) => segment.kind === "tee"),
+        teeBytes: capture.segments.filter((segment) => segment.kind === "tee").reduce((sum, segment) => sum + segment.bytes, 0),
+        hasRedirect: capture.segments.some((segment) => segment.kind === "redirect"),
+        redirectBytes: capture.segments.filter((segment) => segment.kind === "redirect").reduce((sum, segment) => sum + segment.bytes, 0),
         preview: "",
       })),
     });
@@ -168,12 +216,12 @@ export async function cmdLogRoute(request: MockRequest): Promise<Response> {
       const content = segment.content.slice(start, start + budget);
       budget -= content.length;
       parts.push(content);
-      segments.push({ path: segment.path, bytes: segment.bytes, start, content });
+      segments.push({ path: segment.path, bytes: segment.bytes, start, content, kind: segment.kind, source: segment.source });
     }
     const content = parts.join("");
     return json({
       ok: true,
-      source: "tee",
+      source: capture.segments.some((segment) => segment.kind === "redirect") && !capture.segments.some((segment) => segment.kind === "tee") ? "redirect" : "tee",
       content,
       segments,
       total,
