@@ -12,6 +12,7 @@ import { assetUrl, decodeFileTicket, encodeFileTicket, fileMeta, isBinaryPath, l
 import { getRealFetch } from "./runtime";
 import { gitDiff, gitStatus } from "./git";
 import { agentState, attachAgentStream, createRuntimeSession, runAgentCommand, runningSessionIds } from "./agent";
+import { attachRunningStream, runningSnapshot } from "./running";
 import {
   allSessions,
   buildContext,
@@ -125,7 +126,24 @@ async function sessionsRoute(request: MockRequest): Promise<Response> {
 
 async function agentRoute(request: MockRequest): Promise<Response> {
   const [, , id, sub] = request.segments;
-  if (id === "running") return json({ sessionListVersion: sessionListVersion(), runningSessionIds: runningSessionIds(), completionNotificationSuppressedSessionIds: [] });
+  if (id === "running") {
+    // Full host snapshot: the sidebar merges this with the running SSE frames;
+    // runActivity feeds the stage chip / queue badge / third line, runningSources
+    // the Web/RPC/TUI origin badge (app/api/agent/running/route.ts).
+    const snapshot = runningSnapshot();
+    return json({
+      sessionListVersion: sessionListVersion(),
+      runningSessionIds: snapshot.runningSessionIds,
+      runningSources: snapshot.runningSources,
+      runActivity: snapshot.runActivity,
+      awaitingInputSessionIds: snapshot.awaitingInputSessionIds,
+      completionNotificationSuppressedSessionIds: [],
+      subagentsActiveSessionIds: [],
+      sessionUiStateRevision: null,
+      serverInternet: "online",
+      serverNow: Date.now(),
+    });
+  }
   if (id === "new") return json(createRuntimeSession(await request.json()));
   const session = getSession(id);
   if (sub === "lease") return json({ success: true, renewed: session ? 1 : 0 });
@@ -325,6 +343,12 @@ export async function handleApiRequest(
 export function resolveApiStream(url: URL) {
   if (url.origin !== window.location.origin || !url.pathname.startsWith("/api/")) return null;
   const segments = url.pathname.split("/").filter(Boolean).map((segment) => decodeURIComponent(segment));
+  // The page-wide running channel is a sibling of /api/agent/<id>/events, not a
+  // session stream: resolve it before the generic agent branch (otherwise the
+  // "running" id is looked up as a session and the stream fails).
+  if (segments[1] === "agent" && segments[2] === "running" && segments[3] === "events") {
+    return (source: MockEventSource) => attachRunningStream(source);
+  }
   if (segments[1] === "agent" && segments[3] === "events") {
     const id = segments[2];
     return (source: MockEventSource) => {

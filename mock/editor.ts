@@ -7,7 +7,9 @@
 import type { MockRequest, } from "./http";
 import { error, json } from "./http";
 import { currentDemoLocale } from "./locale";
-import { lookup } from "./files";
+import { PROJECT_ROOT } from "./paths";
+import { assetUrl, isBinaryPath, lookup, mimeFor, readFileText } from "./files";
+import { getRealFetch } from "./runtime";
 
 function encodeTicket(path: string): string {
   const bytes = new TextEncoder().encode(JSON.stringify({ path }));
@@ -42,8 +44,60 @@ async function readProjectFile(path: string): Promise<string | null> {
 
 const overrides = new Map<string, string>();
 
+/** Collapse . / .. segments so a preview path can never climb out of the root. */
+function normalizePath(input: string): string {
+  const parts: string[] = [];
+  for (const segment of input.split("/")) {
+    if (!segment || segment === ".") continue;
+    if (segment === "..") parts.pop();
+    else parts.push(segment);
+  }
+  return "/" + parts.join("/");
+}
+
+/** Content type for preview documents: the shared file MIME map covers media, but
+ *  HTML/CSS/JS come back as text/plain from it, and the iframe needs the real type. */
+function previewMime(path: string): string {
+  const ext = path.slice(path.lastIndexOf(".") + 1).toLowerCase();
+  if (ext === "html" || ext === "htm") return "text/html; charset=utf-8";
+  if (ext === "css") return "text/css; charset=utf-8";
+  if (ext === "js" || ext === "mjs") return "text/javascript; charset=utf-8";
+  if (ext === "json") return "application/json; charset=utf-8";
+  return mimeFor(path);
+}
+
+/** GET /preview/<ticket>/<rel…> — the served iframe document plus its relative
+ *  resources. The real server injects a shim and a tight CSP; the demo serves the
+ *  project files as-is, which is enough for the preview to render. */
+async function servePreview(ticket: string, rel: string[]): Promise<Response> {
+  const entry = decodeTicket(ticket);
+  if (!entry) return error(currentDemoLocale() === "zh" ? "ticket 无效或已过期" : "ticket is invalid or expired", 403);
+  const entryDir = entry.includes("/") ? entry.slice(0, entry.lastIndexOf("/")) : "/";
+  let target = normalizePath(rel.length ? `${entryDir}/${rel.join("/")}` : entry);
+  if (target !== PROJECT_ROOT && !target.startsWith(`${PROJECT_ROOT}/`)) {
+    return error("Escapes the preview namespace", 403);
+  }
+  let found = await lookup(target);
+  if (found?.kind === "dir") {
+    target = normalizePath(`${target}/index.html`);
+    found = await lookup(target);
+  }
+  if (!found || found.kind !== "file") return error(currentDemoLocale() === "zh" ? "文件不存在" : "file not found", 404);
+  if (isBinaryPath(target)) {
+    const asset = assetUrl(found.file);
+    return asset ? getRealFetch()(asset) : error("file not found", 404);
+  }
+  const text = await readFileText(found.file);
+  return new Response(text, { headers: { "content-type": previewMime(target), "cache-control": "no-store" } });
+}
+
 export async function editorRoute(request: MockRequest): Promise<Response> {
   const parts = request.segments.slice(3);
+  // GET /preview/<ticket>/<rel…>: the HTML preview iframe and every resource it
+  // loads relative to the entry document.
+  if (parts[0] === "preview" && request.method === "GET") {
+    return servePreview(parts[1] ?? "", parts.slice(2));
+  }
   // POST /api/extensions/aiti-editor/ticket {filePath}
   if (parts[0] === "ticket" && request.method === "POST") {
     const body = await request.json<{ filePath?: string }>();

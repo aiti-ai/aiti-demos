@@ -114,6 +114,10 @@ Get familiar with the pi-web repository and its recent history.
 - **Settings → General → Chat** can show *Quote* / *Ask in new chat* actions when you select text in a reply.
 - **Settings → General** has themes (Light, Dark, Mist, Rose, Pine or System), languages, chat width and font size.
 - The search button above the session list searches **all** conversations; the strip on the right of the chat is a minimap for long sessions.
+- **Ctrl+P** (or double Shift) opens **Search Everywhere** — commands, sessions and files in one box; \`>\` narrows to commands, \`s \` to sessions and \`/\` to files.
+- **?** shows every shortcut that is active right now; the sidebar, right panel and terminal all ship default keys you can rebind.
+- Right-click a session row or a panel header for its full context menu.
+- The button above the session list lists **live runs** with their stage, source (Web / RPC / TUI) and queued messages.
 - On a phone, add Pi Web to the home screen and turn on push notifications to hear when a long run finishes.`,
             zh: `速查表：
 
@@ -135,6 +139,10 @@ Get familiar with the pi-web repository and its recent history.
 - **设置 → 常规 → 对话** 中可以开启选中文字后的「引用 / 在新对话询问」操作。
 - **设置 → 常规** 中可以切换主题（浅色、深色、雾青、蔷薇、松夜或跟随系统）、语言、聊天宽度和字号。
 - 会话列表上方的搜索按钮可以搜索 **所有** 对话；聊天区右侧的细条是长会话的小地图。
+- **Ctrl+P**（或双击 Shift）打开 **全局搜索**：命令、会话、文件一个框；\`>\` 限定命令，\`s \` 限定会话，\`/\` 限定文件。
+- **?** 显示当前可用的全部快捷键；侧栏、右侧面板、终端都有默认键位，可以自行改键。
+- 右键会话行或面板标题，可以打开完整的上下文菜单。
+- 会话列表上方的按钮列出 **运行中的会话**：当前阶段、来源（Web / RPC / TUI）与排队消息。
 - 在手机上可以把 Pi Web 添加到主屏幕并开启推送通知，长任务完成时就会收到提醒。`,
           },
         },

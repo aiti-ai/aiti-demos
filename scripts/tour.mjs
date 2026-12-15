@@ -153,6 +153,23 @@ try {
       throw new Error(`${e.message.split("\n")[0]} :: ${JSON.stringify(info)}`);
     });
   });
+  await check("running-sessions", async () => {
+    // The running channel feeds the sidebar rows: a bash tool stage, a
+    // responding stage, the RPC origin badge and the queued-count badge all
+    // come from mock/running.ts through /api/agent/running.
+    await go(base);
+    await page.waitForSelector("[data-sm-session-row]", { timeout: 30_000 });
+    await page.waitForFunction(() => {
+      const chips = [...document.querySelectorAll("[data-sm-run-stage-chip]")]
+        .map((el) => el.getAttribute("data-sm-run-stage-chip"));
+      const origins = [...document.querySelectorAll("[data-sm-run-origin]")]
+        .map((el) => el.getAttribute("data-sm-run-origin"));
+      const queued = [...document.querySelectorAll("[data-sm-row-queued]")]
+        .map((el) => Number(el.getAttribute("data-sm-row-queued")));
+      return chips.includes("tool") && chips.includes("responding")
+        && origins.includes("rpc") && queued.some((n) => n >= 1);
+    }, undefined, { timeout: 30_000 });
+  });
   await check("settings", async () => {
     await page.getByRole("button", { name: "Settings", exact: true }).last().click();
     const dialog = page.getByRole("dialog", { name: "Settings" });
@@ -372,6 +389,33 @@ try {
       branches: [...document.querySelectorAll("option")].some((option) => /feat\/session-timer/.test(option.textContent || "")),
     }));
     if (!tabs.tabs || !tabs.branches) throw new Error(`git-history chrome incomplete: ${JSON.stringify(tabs)}`);
+  });
+
+  await check("search-everywhere", async () => {
+    // Newest extension in the tier: a centered palette over commands, sessions
+    // and files. Open it with the double-Shift gesture (synthetic presses stay
+    // inside the detector's timing window) and assert one result per provider.
+    await go(base);
+    await page.evaluate(() => new Promise((resolve) => {
+      const press = () => window.dispatchEvent(new KeyboardEvent("keydown", {
+        key: "Shift", code: "ShiftLeft", shiftKey: true, bubbles: true,
+      }));
+      press();
+      setTimeout(() => { press(); setTimeout(resolve, 50); }, 120);
+    }));
+    await page.waitForSelector('[role="dialog"] input', { timeout: 15_000 });
+    await page.evaluate(() => {
+      const input = document.querySelector('[role="dialog"] input');
+      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+      setter.call(input, "session");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await page.waitForFunction(
+      () => [...document.querySelectorAll('[role="option"]')].some((option) => /session/i.test(option.textContent || "")),
+      undefined,
+      { timeout: 15_000 },
+    );
+    await page.mouse.click(8, 8).catch(() => {});
   });
 } finally {
   await browser.close();

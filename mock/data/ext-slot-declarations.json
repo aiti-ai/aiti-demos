@@ -102,7 +102,8 @@
     "aiti-containers",
     "aiti-secret-vault",
     "aiti-updater",
-    "aiti-model-gateway"
+    "aiti-model-gateway",
+    "aiti-search-everywhere"
   ],
   "newSessionBackendOptions": [
     "aiti-acp-agent"
@@ -211,9 +212,6 @@
     "session-manager"
   ],
   "sessionRowActions": [
-    "session-manager"
-  ],
-  "newSessionContextTrailing": [
     "session-manager"
   ],
   "newSessionSelectors": [
