@@ -252,9 +252,31 @@ const LISTEN_PORTS: Record<number, Array<{ addr: string; port: number; protocol:
   4360: [{ addr: "127.0.0.1:51001", port: 51001, protocol: "tcp" }],
 };
 
-function cloneNode(node: DemoNode, withCmd: boolean): DemoNode {
+/** Own RSS plus every descendant, matching core.ts's subtreeMem rollup. */
+const SUBTREE_MEM = (() => {
+  const children = new Map<number, DemoNode[]>();
+  for (const node of NODES) {
+    const list = children.get(node.parentPid) ?? [];
+    list.push(node);
+    children.set(node.parentPid, list);
+  }
+  const byPid = new Map(NODES.map((node) => [node.pid, node]));
+  const memo = new Map<number, number>();
+  const sum = (pid: number): number => {
+    const cached = memo.get(pid);
+    if (cached !== undefined) return cached;
+    let total = byPid.get(pid)?.mem ?? 0;
+    for (const child of children.get(pid) ?? []) total += sum(child.pid);
+    memo.set(pid, total);
+    return total;
+  };
+  for (const node of NODES) sum(node.pid);
+  return memo;
+})();
+
+function cloneNode(node: DemoNode, withCmd: boolean): DemoNode & { subtreeMem: number } {
   const { cmd, ...rest } = node;
-  return withCmd && cmd ? { ...rest, cmd } : { ...rest };
+  return { ...(withCmd && cmd ? { ...rest, cmd } : rest), subtreeMem: SUBTREE_MEM.get(node.pid) ?? node.mem };
 }
 
 function snapshot(limit: number) {

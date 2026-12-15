@@ -30,6 +30,7 @@ import { SESSION_IDS } from "./sessions/ids";
 import { composeReply, type ReplyPlan } from "./replies";
 import { runShellCommand } from "./shell";
 import { settings } from "./settings-state";
+import { beginRealRun, endRealRun, runningSnapshot } from "./running";
 
 // ---------------------------------------------------------------------------
 // Backend sessions (external backends with the get_usage protocol)
@@ -161,12 +162,8 @@ export function ensureLive(session: MockSession): LiveState {
 }
 
 export function runningSessionIds(): string[] {
-  const ids: string[] = [];
-  for (const [id] of streams) {
-    const session = getSession(id);
-    if (session?.live?.running) ids.push(id);
-  }
-  return ids;
+  // Showcase rows + real runs live in one registry (mock/running.ts).
+  return runningSnapshot().runningSessionIds;
 }
 
 function lastAssistantUsage(session: MockSession): number | null {
@@ -380,6 +377,7 @@ let toolCallCounter = 0;
 async function runPrompt(session: MockSession, text: string): Promise<void> {
   const live = ensureLive(session);
   live.running = true;
+  beginRealRun(session.id, { input: text });
   markTouched();
   try {
     emit(session.id, { type: "agent_start" });
@@ -418,6 +416,7 @@ async function runPrompt(session: MockSession, text: string): Promise<void> {
   } finally {
     live.running = false;
     live.streamingMessage = null;
+    endRealRun(session.id);
     emit(session.id, { type: "agent_end" });
     await delay(30);
     emit(session.id, { type: "agent_settled" });

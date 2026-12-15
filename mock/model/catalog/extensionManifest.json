@@ -704,6 +704,7 @@
             "label": "i18n:feat.aiti-ai-input-suggest"
           }
         ],
+        "composerPrimaryVariants": [],
         "sessionStats": [
           {
             "id": "aiti-ai-input-aux-usage",
@@ -754,6 +755,14 @@
             "asrUsage.mode.other": "其它/旧数据",
             "asr.holdToTalk": "按住说话",
             "asr.clickToTalk": "点击语音输入",
+            "variant.continue": "继续",
+            "variant.continue.hint": "让 agent 继续当前任务",
+            "variant.confirm": "确认",
+            "variant.confirm.hint": "确认 agent 的提问",
+            "variant.reject": "拒绝",
+            "variant.reject.hint": "拒绝 agent 的提问",
+            "feat.composer.primaryVariants": "主按钮变体（逗号分隔，长按/悬停弹出）",
+            "feat.composer.primaryVariants.desc": "控制发送/继续按钮长按或悬停弹出的变体列表：逗号分隔，默认 continue,confirm,reject。内置 token 多语，自定义 token 原样发送；最多 8 条，空值关闭。",
             "suggest.tagAi": "续写",
             "suggest.tagVoice": "语音",
             "suggest.tagPrompt": "收藏",
@@ -868,6 +877,14 @@
             "asr.open.label": "ASR engine manager",
             "asr.panel.label": "Speech recognition",
             "asr.usage.label": "ASR traffic stats",
+            "variant.continue": "Continue",
+            "variant.continue.hint": "Let the agent continue the current task",
+            "variant.confirm": "Confirm",
+            "variant.confirm.hint": "Approve the agent's question",
+            "variant.reject": "Reject",
+            "variant.reject.hint": "Reject the agent's question",
+            "feat.composer.primaryVariants": "Primary button variants (comma-separated; long-press/hover)",
+            "feat.composer.primaryVariants.desc": "Variants shown when the send/continue button is long-pressed or hovered: comma-separated, default continue,confirm,reject. Built-in tokens are localized; custom tokens are sent verbatim; max 8, empty disables the menu.",
             "suggest.tagAi": "Continue",
             "suggest.tagVoice": "Voice",
             "suggest.tagPrompt": "Saved",
@@ -1104,6 +1121,15 @@
           "type": "boolean",
           "label": "热词提取包含：AI 输入",
           "enabled": true
+        },
+        {
+          "id": "composer.primaryVariants",
+          "type": "string",
+          "label": "主按钮变体（逗号分隔，长按/悬停弹出）",
+          "description": "发送/继续按钮长按或悬停弹出的变体列表：逗号分隔（兼容全角逗号），默认 continue,confirm,reject。内置 token：continue/confirm/reject（多语标签，发送对应话术）；其它 token 原样显示并原样发送，不做多语翻译。最多 8 条，重复项忽略，空值关闭菜单。",
+          "placeholder": "continue,confirm,reject",
+          "enabled": true,
+          "value": "continue,confirm,reject"
         }
       ]
     },
@@ -6683,6 +6709,9 @@
             "⇋ {n} 处改动 · 定位": "⇋ {n} 处改动 · 定位",
             "○关": "○关",
             "●开": "●开",
+            "●自动": "●自动",
+            "静态审核通过（无脚本、无外部引用）：已自动放行媒体并信任。点击收回。": "静态审核通过（无脚本、无外部引用）：已自动放行媒体并信任。点击收回。",
+            "审核未通过：{why}": "审核未通过：{why}",
             "「虚拟环境打开」在服务器的虚拟桌面上运行 LibreOffice 并经浏览器 VNC 远程查看——适合不想在本地装 Office、且服务器已配置虚拟屏（aiti-ui-env）的场景。": "「虚拟环境打开」在服务器的虚拟桌面上运行 LibreOffice 并经浏览器 VNC 远程查看——适合不想在本地装 Office、且服务器已配置虚拟屏（aiti-ui-env）的场景。",
             "上一个图片": "上一个图片",
             "消息 #{n}": "消息 #{n}",
@@ -6699,6 +6728,7 @@
             "下载原文件，在你本地用 Office/WPS 编辑": "下载原文件，在你本地用 Office/WPS 编辑",
             "下载文件": "下载文件",
             "下载文件 (SVG)": "下载文件 (SVG)",
+            "下载失败: {err}": "下载失败: {err}",
             "不保存关闭": "不保存关闭",
             "不想手动装？点按钮唤起 AI 助手自动完成检测、安装、验证；也可点弹窗右上角 🤖 手动选帮助点。": "不想手动装？点按钮唤起 AI 助手自动完成检测、安装、验证；也可点弹窗右上角 🤖 手动选帮助点。",
             "主窗口未响应（aiti-cmd 未启用？）": "主窗口未响应（aiti-cmd 未启用？）",
@@ -7188,6 +7218,9 @@
             "已复制上报内容": "已複製回報內容",
             "脚本": "腳本",
             "●开": "●開",
+            "●自动": "●自動",
+            "静态审核通过（无脚本、无外部引用）：已自动放行媒体并信任。点击收回。": "靜態審核通過（無腳本、無外部引用）：已自動放行媒體並信任。點擊收回。",
+            "审核未通过：{why}": "審核未通過：{why}",
             "○关": "○關",
             "缓冲 · 未保存可见": "緩衝 · 未儲存可見",
             "当前预览文档：{p}": "目前預覽文件：{p}",
@@ -7256,6 +7289,9 @@
             "⇋ {n} 处改动 · 定位": "⇋ {n} change hunks · jump",
             "○关": "○off",
             "●开": "●on",
+            "●自动": "●auto",
+            "静态审核通过（无脚本、无外部引用）：已自动放行媒体并信任。点击收回。": "Static audit passed (no script, no external references): media is shown and the document is trusted automatically. Click to revoke.",
+            "审核未通过：{why}": "Audit failed: {why}",
             "「虚拟环境打开」在服务器的虚拟桌面上运行 LibreOffice 并经浏览器 VNC 远程查看——适合不想在本地装 Office、且服务器已配置虚拟屏（aiti-ui-env）的场景。": "\"Open in virtual desktop\" runs LibreOffice on the server's virtual desktop and streams it via browser VNC — for when you'd rather not install Office locally and the server has a virtual display (aiti-ui-env) configured.",
             "上一个图片": "Previous image",
             "消息 #{n}": "Message #{n}",
@@ -7272,6 +7308,7 @@
             "下载原文件，在你本地用 Office/WPS 编辑": "Download the original file and edit it locally with Office/WPS",
             "下载文件": "Download file",
             "下载文件 (SVG)": "Download file (SVG)",
+            "下载失败: {err}": "Download failed: {err}",
             "不保存关闭": "Close without saving",
             "不想手动装？点按钮唤起 AI 助手自动完成检测、安装、验证；也可点弹窗右上角 🤖 手动选帮助点。": "Rather not install manually? Click the button to have the AI assistant detect, install and verify automatically; or click the 🤖 at the top-right of the dialog to pick a helper point yourself.",
             "主窗口未响应（aiti-cmd 未启用？）": "Main window not responding (aiti-cmd disabled?)",
@@ -8826,7 +8863,7 @@
     {
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
-      "version": "0.2.29",
+      "version": "0.2.30",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
         "composerTools": [],
@@ -8894,6 +8931,7 @@
             "feat.trace.includeExtra.desc": "! patterns to rescue paths wrongly hit by built-in excludes (parent dirs need negating too)",
             "feat.trace.builtinExcludes.desc": "When off, only the project gitignore + user extra excludes remain",
             "feat.trace.maxFileKB.desc": "Files above this size don't enter the tracking repo; the ledger logs skipped",
+            "feat.trace.gitTimeoutMs.desc": "A single git call exceeding this is treated as an oversized directory: blacklist it and its parent dirs, stop tracing for the session",
             "feat.trace.scope.desc": "repo=work-tree as repo root (cross-boundary within the same repo allowed); cwd=huge repos are constrained to the current cwd subtree",
             "feat.trace.autoInit.desc": "Auto-creates the .aiti-trace repo within the file budget when no git directory exists",
             "feat.trace.autoInitMaxFiles.desc": "Skips auto-init above this file count (prevents build-artifact flooding)",
@@ -8909,6 +8947,7 @@
             "feat.trace.includeExtra": "Negated exemptions",
             "feat.trace.builtinExcludes": "Built-in exclusion list",
             "feat.trace.maxFileKB": "Per-file cap (KB)",
+            "feat.trace.gitTimeoutMs": "Git timeout budget (ms)",
             "feat.trace.scope": "Trace scope",
             "feat.trace.autoInit": "Auto-init repo when git is missing",
             "feat.trace.autoInitMaxFiles": "Auto-init file budget",
@@ -9449,6 +9488,15 @@
           "label": "单文件上限 KB",
           "description": "超过该大小的文件不入追踪仓，台账记 skipped",
           "placeholder": "2048",
+          "enabled": true,
+          "value": ""
+        },
+        {
+          "id": "trace.gitTimeoutMs",
+          "type": "string",
+          "label": "git 超时预算 ms",
+          "description": "单次 git 调用超过该时长即判目录过大：拉黑该目录及其父目录，本会话停止追踪",
+          "placeholder": "5000",
           "enabled": true,
           "value": ""
         },
@@ -10640,6 +10688,8 @@
             "mw.shell.title": "aiti-model-wizard：添加 AI 提供商/模型",
             "mw.shell.newFound": "aiti-model-wizard：发现 {n} 个新模型，点击查看",
             "mw.shell.manageTitle": "aiti-model-wizard：打开模型向导（添加 AI 提供商/模型、聚合与多 key 管理）",
+            "mw.shell.loadFailed": "模型向导加载失败——刷新页面重试，或在扩展管理检查 aiti-model-wizard 状态。",
+            "mw.shell.loading": "模型向导加载中…",
             "mw.st.title": "聚合 / 多 key 运行状态",
             "mw.st.titleDlg": "聚合 / 多 key 运行时状态",
             "mw.st.refresh": "刷新",
@@ -11690,6 +11740,8 @@
             "mw.shell.title": "aiti-model-wizard: add AI providers/models",
             "mw.shell.newFound": "aiti-model-wizard: {n} new models found, click to view",
             "mw.shell.manageTitle": "aiti-model-wizard: open the model wizard (add providers/models, aggregation & multi-key management)",
+            "mw.shell.loadFailed": "Failed to load the model wizard — refresh the page, or check aiti-model-wizard in extension management.",
+            "mw.shell.loading": "Loading the model wizard…",
             "feat.tool.aiti_model_wizard_status.desc": "Model setup wizard: currently configured providers (token masked) + models.json path",
             "feat.tool.aiti_model_wizard_search.desc": "Searches AI providers in the catalog (Chinese/English keywords + reverse match from a baseUrl)",
             "feat.tool.aiti_model_wizard_provider.desc": "Views a provider's detail (api URL templates / auth method / model list notes)",
@@ -13653,13 +13705,14 @@
     {
       "id": "aiti-msg-smart",
       "name": "消息智能（段落点击识别）",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": "/api/extensions/aiti-msg-smart/assets/dist/aiti-msg-smart-client.mjs?v=a0dc9ad12e35",
       "ui": {
         "clientDependsOn": [],
         "i18n": {
           "zh-CN": {
             "it.quote.label": "引用",
+            "it.fill.label": "填充",
             "ext.displayName": "消息智能",
             "feat.group.recognizer": "识别器",
             "chat.quoteReply": "引用回复",
@@ -13678,6 +13731,8 @@
             "chat.newSessionTip": "把该内容引用到新建会话的输入框（15 秒内有效）",
             "chat.openUrl": "新窗口打开",
             "chat.quoteMsgTip": "把这条消息引用到输入框",
+            "chat.fillTip": "把该内容填入输入框（不带引用标记）",
+            "chat.fillMsgTip": "把这条消息填入输入框（不带引用标记）",
             "chat.copyThought": "复制该行思考",
             "chat.copyCode": "复制该行代码",
             "chat.copySelection": "复制选中片段",
@@ -13739,6 +13794,7 @@
             "feat.recognizer.summary": "Copy full text",
             "chat.quoteReply": "Quote reply",
             "it.quote.label": "Quote",
+            "it.fill.label": "Fill",
             "chat.quoteFull": "Quote full",
             "chat.quoteLine": "Quote line",
             "chat.copy": "Copy",
@@ -13754,6 +13810,8 @@
             "chat.newSessionTip": "Quote into a new session's composer (valid for 15 s)",
             "chat.openUrl": "Open in new window",
             "chat.quoteMsgTip": "Quote this message into the composer",
+            "chat.fillTip": "Fill into the composer (no quote markers)",
+            "chat.fillMsgTip": "Fill this message into the composer (no quote markers)",
             "chat.copyThought": "Copy this thought line",
             "chat.copyCode": "Copy this code line",
             "chat.copySelection": "Copy selection",
@@ -13799,6 +13857,7 @@
           },
           "zh-TW": {
             "it.quote.label": "引用",
+            "it.fill.label": "填入",
             "ext.displayName": "訊息智慧",
             "chat.quoteReply": "引用回覆",
             "chat.quoteFull": "引用全文",
@@ -13813,6 +13872,8 @@
             "chat.newSessionTip": "把該內容引用到新建會話的輸入框（15 秒內有效）",
             "chat.openUrl": "新視窗開啟",
             "chat.quoteMsgTip": "把這條訊息引用到輸入框",
+            "chat.fillTip": "把該內容填入輸入框（不帶引用標記）",
+            "chat.fillMsgTip": "把這條訊息填入輸入框（不帶引用標記）",
             "chat.copyThought": "複製該行思考",
             "chat.copyCode": "複製該行程式碼",
             "chat.copySelection": "複製選取片段",
@@ -19453,12 +19514,6 @@
             "label": "i18n:it.manage-workspaces.label"
           }
         ],
-        "newSessionContextTrailing": [
-          {
-            "id": "upload",
-            "label": "i18n:it.upload-workspace.label"
-          }
-        ],
         "newSessionSelectors": [
           {
             "id": "picker",
@@ -19612,7 +19667,7 @@
             "sm.runningSessions": "Running sessions",
             "sm.stage.starting": "starting",
             "sm.stage.thinking": "thinking",
-            "sm.stage.responding": "replying",
+            "sm.stage.responding": "generating",
             "sm.stage.awaiting": "needs you",
             "sm.stage.compacting": "compacting",
             "sm.stage.retrying": "retrying",
@@ -20008,7 +20063,7 @@
             "sm.dockAddFolder": "加入資料夾到側欄",
             "sm.stage.starting": "啟動中",
             "sm.stage.thinking": "思考中",
-            "sm.stage.responding": "回覆中",
+            "sm.stage.responding": "生成中",
             "sm.stage.awaiting": "待你處理",
             "sm.stage.compacting": "壓縮上下文",
             "sm.stage.retrying": "重試中",
@@ -20301,7 +20356,7 @@
             "sm.runningSessions": "运行中的会话",
             "sm.stage.starting": "启动中",
             "sm.stage.thinking": "思考中",
-            "sm.stage.responding": "回复中",
+            "sm.stage.responding": "生成中",
             "sm.stage.awaiting": "待你处理",
             "sm.stage.compacting": "压缩上下文",
             "sm.stage.retrying": "重试中",
@@ -23229,6 +23284,8 @@
             "进程": "进程",
             "名称": "名称",
             "内存": "内存",
+            "子树内存": "子树内存",
+            "子树内存提示": "该进程及其全部子进程的内存合计（RSS 累加）；共享内存页会按进程重复计算，数值可能偏高",
             "时长": "时长",
             "刷新": "刷新",
             "暂停": "暂停",
@@ -23246,8 +23303,8 @@
             "清理内存": "清理内存",
             "清理中": "清理中…",
             "已清理": "已清理",
-            "清理内存提示": "对 pi-web 宿主进程执行一次 V8 垃圾回收（约 0.1~0.5s 暂停），回收缓存垃圾。宿主进程不可结束，但可以清理。",
-            "Node 内存": "Node 内存",
+            "清理内存提示": "对 pi-web 宿主进程执行一次垃圾回收（Node 用 V8，Bun 用 JavaScriptCore；约 0.1~0.5s 暂停），回收缓存垃圾。宿主进程不可结束，但可以清理。",
+            "运行时内存": "运行时内存",
             "已用": "已用",
             "已运行": "已运行",
             "打开服务面板": "打开服务面板",
@@ -23296,6 +23353,8 @@
             "进程": "Processes",
             "名称": "Name",
             "内存": "Memory",
+            "子树内存": "Subtree",
+            "子树内存提示": "Memory of this process plus every descendant (summed RSS); shared pages are counted once per process, so the total can overstate",
             "时长": "Age",
             "刷新": "Refresh",
             "暂停": "Pause",
@@ -23313,8 +23372,8 @@
             "清理内存": "Clean memory",
             "清理中": "Cleaning…",
             "已清理": "Freed",
-            "清理内存提示": "Runs one V8 garbage-collection pass on the hosting pi-web process (~0.1–0.5s pause) to reclaim cache garbage. The host process cannot be killed — but it can be tidied.",
-            "Node 内存": "Node memory",
+            "清理内存提示": "Runs one garbage-collection pass on the hosting pi-web process (V8 on Node, JavaScriptCore on Bun; ~0.1–0.5s pause) to reclaim cache garbage. The host process cannot be killed — but it can be tidied.",
+            "运行时内存": "Runtime memory",
             "已用": "used",
             "已运行": "up",
             "打开服务面板": "Open services panel",
@@ -24205,7 +24264,7 @@
     {
       "id": "aiti-cmd-log",
       "name": "命令日志",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "clientUrl": "/api/extensions/aiti-cmd-log/assets/dist/aiti-cmd-log-client.mjs?v=3fbd02985fc3",
       "ui": {
         "toolbar": [
@@ -24225,6 +24284,7 @@
           }
         ],
         "sidebarExplorerDock": [],
+        "rightFileDock": [],
         "i18n": {
           "en": {
             "ext.displayName": "Command Log",
@@ -24240,6 +24300,7 @@
             "cl.output": "Output",
             "cl.loadMore": "Load more",
             "cl.tee": "tee capture",
+            "cl.redirect": "redirect capture",
             "cl.preview": "preview",
             "cl.truncated": "truncated",
             "cl.refresh": "Refresh",
@@ -24253,8 +24314,11 @@
             "cl.captureInvalid": "Invalid command name (letters, digits, . _ + - only)",
             "cl.captureHint": "Which commands get a tee before them (first filter of a pipeline). Saved to the pi-cmd-log config file; new pi sessions pick it up (running sessions keep their set).",
             "cl.win.title": "Full log",
+            "cl.win.dock": "Dock to the right panel",
+            "cl.win.float": "Float as a window",
             "cl.win.close": "Close window",
             "cl.full.following": "following (tail -f)",
+            "cl.full.noFollow": "no disk log to follow",
             "cl.full.ended": "command ended · follow stopped",
             "cl.full.moreEarlier": "Load earlier",
             "cl.full.download": "Download the full log",
@@ -24277,6 +24341,7 @@
             "cl.output": "输出",
             "cl.loadMore": "加载更多",
             "cl.tee": "tee 全量",
+            "cl.redirect": "重定向捕获",
             "cl.preview": "预览",
             "cl.truncated": "已截断",
             "cl.refresh": "刷新",
@@ -24290,8 +24355,11 @@
             "cl.captureInvalid": "命令名非法（仅限字母、数字、. _ + -）",
             "cl.captureHint": "哪些命令前会插 tee（每条管道的第一个过滤命令）。保存到 pi-cmd-log 配置文件；新 pi 会话生效（运行中的会话保持原集合）。",
             "cl.win.title": "完整日志",
+            "cl.win.dock": "停靠到右侧面板",
+            "cl.win.float": "浮动为窗口",
             "cl.win.close": "关闭窗口",
             "cl.full.following": "跟随中（tail -f）",
+            "cl.full.noFollow": "无磁盘日志可跟随",
             "cl.full.ended": "命令已结束 · 跟随停止",
             "cl.full.moreEarlier": "加载较早内容",
             "cl.full.download": "下载完整日志",
@@ -24330,6 +24398,13 @@
             "kb.openModelSelector": "Select model",
             "kb.help": "Shortcut cheat sheet (?)",
             "kb.compactContext": "Compact the context",
+            "kb.appCenter": "Open the app center",
+            "kb.sidebar": "Toggle the sidebar",
+            "kb.rightPanel": "Toggle the right panel",
+            "kb.terminal": "Open a terminal",
+            "kb.settings": "Open settings",
+            "kb.hotkeysManager": "Keyboard shortcut settings",
+            "kb.focusComposer": "Focus the input box",
             "ui.help.label": "Shortcut cheat sheet",
             "ui.help.title": "Every shortcut that works right now",
             "ui.open.label": "Keyboard shortcuts",
@@ -24339,6 +24414,13 @@
             "kb.openModelSelector": "选择模型",
             "kb.help": "快捷键速查（?）",
             "kb.compactContext": "压缩上下文",
+            "kb.appCenter": "打开应用中心",
+            "kb.sidebar": "开合侧栏",
+            "kb.rightPanel": "开合右侧面板",
+            "kb.terminal": "打开终端",
+            "kb.settings": "打开设置",
+            "kb.hotkeysManager": "快捷键管理",
+            "kb.focusComposer": "聚焦输入框",
             "ui.help.label": "快捷键速查",
             "ui.help.title": "当前可用的全部快捷键",
             "ui.open.label": "快捷键",
@@ -24363,6 +24445,79 @@
         "键盘",
         "速查",
         "改键"
+      ],
+      "features": null
+    },
+    {
+      "id": "aiti-search-everywhere",
+      "name": "Search Everywhere",
+      "version": "0.1.0",
+      "clientUrl": "/api/extensions/aiti-search-everywhere/assets/dist/aiti-search-everywhere.mjs?v=900e6e092d60",
+      "ui": {
+        "clientImmediately": true,
+        "dialogs": [
+          {
+            "id": "search-everywhere",
+            "label": "i18n:se.open.label"
+          }
+        ],
+        "i18n": {
+          "en": {
+            "se.open.label": "Search Everywhere",
+            "se.open.title": "Search commands, sessions and files (Ctrl+P or double Shift)",
+            "se.placeholder": "Search commands, sessions, files…",
+            "se.range.all": "All",
+            "se.range.commands": "Commands",
+            "se.range.sessions": "Sessions",
+            "se.range.files": "Files",
+            "se.searching": "Searching…",
+            "se.empty": "No results",
+            "se.recent": "Recently opened",
+            "se.hint": "↑↓ select · Enter open · Tab range · ? help · Esc close",
+            "se.help.commands": "Commands (App Center catalog)",
+            "se.help.files": "Files of the active workspace",
+            "se.help.sessions": "Session messages (full text)",
+            "se.help.help": "This help",
+            "se.help.tab": "Next range (Shift+Tab: previous)",
+            "se.help.nav": "Select / open / close"
+          },
+          "zh-CN": {
+            "se.open.label": "全局搜索",
+            "se.open.title": "搜索命令、会话和文件（Ctrl+P 或双击 Shift）",
+            "se.placeholder": "搜索命令、会话、文件…",
+            "se.range.all": "全部",
+            "se.range.commands": "命令",
+            "se.range.sessions": "会话",
+            "se.range.files": "文件",
+            "se.searching": "搜索中…",
+            "se.empty": "没有结果",
+            "se.recent": "最近打开",
+            "se.hint": "↑↓ 选择 · Enter 打开 · Tab 切范围 · ? 帮助 · Esc 关闭",
+            "se.help.commands": "命令（应用中心目录）",
+            "se.help.files": "当前工作区的文件",
+            "se.help.sessions": "会话消息（全文）",
+            "se.help.help": "本帮助",
+            "se.help.tab": "下一个范围（Shift+Tab 上一个）",
+            "se.help.nav": "选择 / 打开 / 关闭"
+          }
+        }
+      },
+      "source": "user",
+      "icon": "icons/search.svg",
+      "description": "One search box for Pi Web: commands, sessions and files from a centered palette (Ctrl+P or double Shift), with IDEA-style range tabs and VS Code-style prefixes.",
+      "category": [
+        "ui"
+      ],
+      "keywords": [
+        "search",
+        "quick open",
+        "command palette",
+        "everywhere",
+        "find",
+        "搜索",
+        "快速打开",
+        "命令面板",
+        "全局搜索"
       ],
       "features": null
     }
@@ -24748,6 +24903,11 @@
         "id": "aiti-hotkeys",
         "url": "/api/extensions/aiti-hotkeys/assets/dist/aiti-hotkeys.mjs?rev=8fcae2ac97f4",
         "rev": "8fcae2ac97f4"
+      },
+      {
+        "id": "aiti-search-everywhere",
+        "url": "/api/extensions/aiti-search-everywhere/assets/dist/aiti-search-everywhere.mjs?rev=900e6e092d60",
+        "rev": "900e6e092d60"
       }
     ],
     "bundle": {

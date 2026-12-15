@@ -10,6 +10,8 @@
 import type { MockRequest } from "./http";
 import { error, json } from "./http";
 import { allSessions, ensureSessions, sessionListVersion } from "./sessions/store";
+import { runningRowAgent, runningSnapshot } from "./running";
+import { mutateTagData, readTagData, replaceTagData } from "./session-tags";
 
 function buildPayload() {
   const cwds: string[] = [];
@@ -67,6 +69,10 @@ function buildPayload() {
     if (rt !== undefined) { row.r = rt; delete row.projectRoot; }
     if (Number.isFinite(createdMs)) { row.ct = createdMs; delete row.created; }
     if (Number.isFinite(modifiedMs)) { row.mt = modifiedMs; delete row.modified; }
+    // Running rows carry the origin annotation ("pi" → RPC badge); the running
+    // set itself arrives on the host running channel, not in this list.
+    const agent = runningRowAgent(session.id);
+    if (agent) row.agent = agent;
     return row;
   });
   return {
@@ -92,11 +98,13 @@ export async function sessionManagerRoute(request: MockRequest): Promise<Respons
     // row dots instead of always reporting zero.
     const unreadParam = request.url.searchParams.get("unread") ?? "";
     const unread = new Set(unreadParam.split(",").filter(Boolean));
-    const byCwd = new Map<string, { sessions: number; unread: number }>();
+    const runningIds = new Set(runningSnapshot().runningSessionIds);
+    const byCwd = new Map<string, { sessions: number; unread: number; running: number }>();
     for (const s of allSessions()) {
-      const row = byCwd.get(s.cwd) ?? { sessions: 0, unread: 0 };
+      const row = byCwd.get(s.cwd) ?? { sessions: 0, unread: 0, running: 0 };
       row.sessions += 1;
       if (unread.has(s.id)) row.unread += 1;
+      if (runningIds.has(s.id)) row.running += 1;
       byCwd.set(s.cwd, row);
     }
     return json({
@@ -107,15 +115,31 @@ export async function sessionManagerRoute(request: MockRequest): Promise<Respons
         name: key.split("/").pop() ?? key,
         lastModified: new Date().toISOString(),
         sessionCount: counts.sessions,
-        runningCount: 0,
+        runningCount: counts.running,
         unreadCount: counts.unread,
       })),
     });
   }
+  if (sub === "run-activity") {
+    // Live run activity snapshot for the running-sessions dropdown
+    // (server/run-activity.ts); same rows the host running channel carries.
+    if (request.method !== "GET") return error("Method not allowed", 405);
+    return json({ at: Date.now(), activities: runningSnapshot().runActivity });
+  }
   if (sub === "session-tags") {
-    // Clean tag state: the recorded payload referenced capture-run session ids
-    // that do not exist in the demo store.
-    return json({ version: 1, favoriteIds: [], tags: [], sessionTags: {} });
+    if (request.method === "GET") return json(readTagData());
+    if (request.method === "PUT") {
+      const result = replaceTagData(await request.json());
+      if (!result.ok) return error(result.error, result.status, result.current ? { current: result.current } : {});
+      return json({ ok: true, data: result.data });
+    }
+    return error("Method not allowed", 405);
+  }
+  if (sub && ["assign", "assignTag", "unassign", "favorite", "unfavorite", "recolor", "rename", "delete"].includes(sub)) {
+    const body = await request.json<Record<string, unknown>>().catch(() => null);
+    const result = mutateTagData(sub, body);
+    if (!result.ok) return error(result.error, result.status, result.current ? { current: result.current } : {});
+    return json({ ok: true, data: result.data });
   }
   // Unknown sub-resource: 404 so the router falls through to the recorded
   // replay layer (sources, archive/status, git-ops-capabilities, ...). A wrong

@@ -276,5 +276,21 @@ export async function cmdLogRoute(request: MockRequest): Promise<Response> {
     });
   }
 
+  if (action === "follow" && request.method === "POST") {
+    // The follow window asks the instance serving the page to pump increments.
+    // Demo captures are complete on disk, so acknowledge the follow (the window
+    // then shows the existing tail) instead of 404-ing.
+    const body = await request.json<{ session?: string; toolCallId?: string }>();
+    if (typeof body.toolCallId !== "string" || !body.toolCallId) return json({ ok: false, error: "toolCallId required" }, 400);
+    const row = all.find((item) => item.session.id === (body.session ?? ""));
+    const capture = row?.captures.find((item) => item.toolCallId === body.toolCallId);
+    if (!capture) return json({ ok: true, following: false, reason: "no-disk-log" });
+    return json({ ok: true, following: true, paths: capture.segments.length });
+  }
+
+  if (action === "unfollow" && request.method === "POST") {
+    return json({ ok: true });
+  }
+
   return error("Not found", 404);
 }
