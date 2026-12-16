@@ -9,7 +9,7 @@
  */
 import { AGENT_DIR } from "./paths";
 import { type MockRequest, error, json } from "./http";
-import { allSessions, ensureSessions } from "./sessions/store";
+import { allSessions, ensureSessionBuilt, ensureSessions } from "./sessions/store";
 
 const CMD_LOGS = `${AGENT_DIR}/cmd-logs`;
 const CONFIG_PATH = `${AGENT_DIR}/pi-cmd-log.json`;
@@ -38,11 +38,69 @@ interface Capture {
   isError: boolean;
   segments: Segment[];
   total: number;
+  /** Wall-clock duration of the recorded run (drives the duration estimate). */
+  durationMs: number;
 }
+
+/** The demo project directory every mock capture pretends to have run in. */
+const DEMO_CWD = "/Users/demo/code/pi-web";
+
+/** Long-command timing config (mirrors <configDir>/timing.json + the env overrides). */
+let timingConfig: { longMs: number; recentLimit: number; source: "config" | "default"; recentLimitSource: "config" | "default" } =
+  { longMs: 20_000, recentLimit: 10, source: "default", recentLimitSource: "default" };
+const TIMING_DEFAULTS = { defaultMs: 20_000, defaultRecentLimit: 10, envVar: "AITI_CMD_LOG_LONG_MS", recentEnvVar: "AITI_CMD_LOG_RECENT_LIMIT" };
+const MAX_LONG_MS = 24 * 60 * 60 * 1000;
+const MAX_RECENT_LIMIT = 100;
 
 let captureConfig: { extraCommands: string[]; disabledCommands: string[] } = { extraCommands: [], disabledCommands: [] };
 
 const byteLen = (text: string) => new TextEncoder().encode(text).length;
+
+/** Deterministic duration for a recorded run: the build matches its synthesized
+ *  log (118s), everything else scales with the output size plus a stable hash. */
+function durationOf(command: string, total: number, toolCallId: string): number {
+  if (/npm run build|next build/.test(command)) return 118_000;
+  let hash = 0;
+  for (const ch of toolCallId) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  return 900 + (hash % 6_000) + Math.round(total / 50);
+}
+
+interface TimingRun {
+  toolCallId?: string;
+  ts?: string;
+  cwd: string;
+  command: string;
+  durationMs: number;
+  failed: boolean;
+  exitCode?: number | null;
+}
+
+function bucket(runs: TimingRun[]) {
+  if (!runs.length) return { count: 0, minMs: 0, maxMs: 0, totalMs: 0, avgMs: 0 };
+  const durations = runs.map((run) => run.durationMs);
+  const totalMs = durations.reduce((sum, ms) => sum + ms, 0);
+  return { count: runs.length, minMs: Math.min(...durations), maxMs: Math.max(...durations), totalMs, avgMs: Math.round(totalMs / runs.length) };
+}
+
+/** Wire-compatible CommandTiming (timing.ts): long runs only, failures kept out of the estimate. */
+function commandTiming(scope: "cwd+command" | "command", command: string, runs: TimingRun[], cwd?: string) {
+  const success = bucket(runs.filter((run) => !run.failed));
+  const failure = bucket(runs.filter((run) => run.failed));
+  const ordered = [...runs].sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+  const last = ordered[ordered.length - 1];
+  return {
+    scope,
+    ...(cwd ? { cwd } : {}),
+    command,
+    count: runs.length,
+    success,
+    failure,
+    estimateMs: success.count ? Math.min(Math.round(success.avgMs * 1.2), success.maxMs) : null,
+    ...(last ? { lastMs: last.durationMs, lastTs: last.ts } : {}),
+    recent: ordered.slice(-timingConfig.recentLimit)
+      .map((run) => ({ ts: run.ts, durationMs: run.durationMs, failed: run.failed, exitCode: run.exitCode, cwd: run.cwd })),
+  };
+}
 
 /** Full upstream stream for one pipeline prefix (the demo's commands are seq). */
 function synthesize(upstream: string): string {
@@ -138,6 +196,7 @@ function capturesOf(session: { id: string; entries: unknown[]; name?: string }):
       isError: Boolean(msg.isError),
       segments,
       total,
+      durationMs: durationOf(command, total, String(msg.toolCallId)),
     });
   }
   return out;
@@ -145,6 +204,11 @@ function capturesOf(session: { id: string; entries: unknown[]; name?: string }):
 
 async function rows() {
   await ensureSessions();
+  // Sessions start as metadata-only rows: the full tutorial build (messages + tool
+  // results) happens on first open. The command log is derived from those entries,
+  // so build every script first - idempotent for sessions already opened.
+  const sessions = allSessions().filter((session) => !session.transient);
+  await Promise.all(sessions.map((session) => ensureSessionBuilt(session.id)));
   return allSessions()
     .filter((session) => !session.transient)
     .map((session) => ({ session, captures: capturesOf(session as never) }))
@@ -180,7 +244,7 @@ export async function cmdLogRoute(request: MockRequest): Promise<Response> {
         wrapped: capture.command,
         exitCode: capture.exitCode,
         isError: capture.isError,
-        durationMs: 1000,
+        durationMs: capture.durationMs,
         truncated: false,
         hasTee: capture.segments.some((segment) => segment.kind === "tee"),
         teeBytes: capture.segments.filter((segment) => segment.kind === "tee").reduce((sum, segment) => sum + segment.bytes, 0),
@@ -235,7 +299,7 @@ export async function cmdLogRoute(request: MockRequest): Promise<Response> {
         isError: capture.isError,
         truncated: false,
         ts: capture.ts,
-        cwd: "/Users/demo/code/pi-web",
+        cwd: DEMO_CWD,
       },
     });
   }
@@ -290,6 +354,62 @@ export async function cmdLogRoute(request: MockRequest): Promise<Response> {
 
   if (action === "unfollow" && request.method === "POST") {
     return json({ ok: true });
+  }
+
+  if (action === "timing") {
+    // Duration estimate over the recorded runs (the real endpoint aggregates the
+    // pi-cmd-log index; the demo derives the same shape from its captures).
+    const runs: TimingRun[] = all.flatMap(({ captures }) => captures.map((capture) => ({
+      toolCallId: capture.toolCallId,
+      ts: capture.ts,
+      cwd: DEMO_CWD,
+      command: capture.command.replace(/\r\n?/g, "\n").trimEnd(),
+      durationMs: capture.durationMs,
+      failed: capture.isError || capture.exitCode !== 0,
+      exitCode: capture.exitCode,
+    })));
+    if (request.segments[4] === "config") {
+      if (request.method === "POST") {
+        const body = await request.json<{ longMs?: unknown; recentLimit?: unknown }>().catch(() => null);
+        const invalid = (value: unknown, max: number) => value !== undefined
+          && (!Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > max);
+        if (invalid(body?.longMs, MAX_LONG_MS) || invalid(body?.recentLimit, MAX_RECENT_LIMIT)) {
+          return json({ ok: false, error: "invalid-timing-value" }, 400);
+        }
+        if (body?.longMs !== undefined) timingConfig = { ...timingConfig, longMs: Math.max(1000, Math.round(Number(body.longMs))), source: "config" };
+        if (body?.recentLimit !== undefined) timingConfig = { ...timingConfig, recentLimit: Math.round(Number(body.recentLimit)), recentLimitSource: "config" };
+      }
+      return json({
+        ok: true,
+        longMs: timingConfig.longMs,
+        source: timingConfig.source,
+        recentLimit: timingConfig.recentLimit,
+        recentLimitSource: timingConfig.recentLimitSource,
+        ...TIMING_DEFAULTS,
+      });
+    }
+    if (request.method !== "POST") return json({ ok: false, error: "method not allowed" }, 405);
+    const body = await request.json<{ cmd?: unknown; cwd?: unknown; toolCallId?: unknown }>().catch(() => null);
+    const command = typeof body?.cmd === "string" ? body.cmd.replace(/\r\n?/g, "\n").trimEnd() : "";
+    if (!command.trim()) return json({ ok: false, error: "cmd required" }, 400);
+    const cwd = typeof body?.cwd === "string" ? body.cwd : undefined;
+    const toolCallId = typeof body?.toolCallId === "string" ? body.toolCallId : undefined;
+    const long = runs.filter((run) => run.command === command && run.durationMs >= timingConfig.longMs);
+    const inCwd = cwd ? long.filter((run) => run.cwd === cwd) : long;
+    const current = toolCallId ? runs.find((run) => run.toolCallId === toolCallId) ?? null : null;
+    return json({
+      ok: true,
+      longMs: timingConfig.longMs,
+      source: timingConfig.source,
+      recentLimit: timingConfig.recentLimit,
+      recentLimitSource: timingConfig.recentLimitSource,
+      exact: inCwd.length ? commandTiming("cwd+command", command, inCwd, cwd ?? DEMO_CWD) : null,
+      global: long.length ? commandTiming("command", command, long) : null,
+      current: current
+        ? { ts: current.ts, durationMs: current.durationMs, failed: current.failed, exitCode: current.exitCode, cwd: current.cwd }
+        : null,
+      scanned: { files: all.length, entries: runs.length, longRuns: runs.filter((run) => run.durationMs >= timingConfig.longMs).length },
+    });
   }
 
   return error("Not found", 404);

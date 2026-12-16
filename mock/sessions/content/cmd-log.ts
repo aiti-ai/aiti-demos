@@ -24,6 +24,18 @@ export const cmdLogSession: SessionScript = {
     { kind: "model", provider: "claude-gateway", modelId: "claude-opus-5" },
     { kind: "thinking", level: "medium" },
     {
+      kind: "assistant",
+      rounds: [
+        {
+          seconds: 2,
+          text: {
+            en: "Before we start: this session tours two command-log features, and here is where to find each one.\n\n- **The full command log**: expand a bash card and click **Log** - every captured tee file opens as its own tab (a redirect capture keeps the path the command wrote). The **Command log** dock from the composer toolbar lists a session's whole history: exit code, duration and captured bytes per command, with the full output per file on click.\n- **The estimated duration**: while a long command runs (past the threshold - 20s by default), its card gains an **Est** action that opens the run history, the estimated total and the expected finish time.",
+            zh: "开始前：这个会话演示命令日志的两个特性，以及分别在哪里看。\n\n- **完整命令日志**：展开 bash 卡片点 **Log**，每个被捕获的 tee 文件一个 tab（重定向副本保留命令写入的原始路径）。输入框工具条的 **Command log** 停靠面板能按会话浏览全部历史：每条命令的 exit 码、耗时与捕获大小，点开单条看每个文件的全量输出。\n- **预计执行时间**：长命令运行超过阈值（默认 20s）时，卡片上会出现 **预估** 动作，打开运行历史、估计总时长和预计结束时间。",
+          },
+        },
+      ],
+    },
+    {
       kind: "user",
       gapMinutes: 0.1,
       text: {
