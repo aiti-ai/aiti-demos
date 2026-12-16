@@ -3,7 +3,7 @@
     {
       "id": "aiti-acp-agent",
       "name": "ACP Agents (通用 ACP 驱动)",
-      "version": "0.3.27",
+      "version": "0.3.28",
       "clientUrl": "/api/extensions/aiti-acp-agent/assets/dist/acp-manager.mjs?v=22849844cf8f",
       "ui": {
         "clientImmediately": true,
@@ -158,7 +158,7 @@
     {
       "id": "aiti-agent-badge",
       "name": "Agent Badge",
-      "version": "0.1.13",
+      "version": "0.1.14",
       "clientUrl": "/api/extensions/aiti-agent-badge/assets/dist/aiti-agent-badge.mjs?v=ebade4ed7e3d",
       "ui": {
         "composerTools": [],
@@ -663,7 +663,7 @@
     {
       "id": "aiti-ai-input",
       "name": "AI input",
-      "version": "0.4.28",
+      "version": "0.4.30",
       "clientUrl": "/api/extensions/aiti-ai-input/assets/dist/aiti-ai-input-client.mjs?v=77d4349f9875",
       "ui": {
         "toolbar": [
@@ -1136,7 +1136,7 @@
     {
       "id": "aiti-ai-schedule",
       "name": "AI 自调度（计划管理）",
-      "version": "0.4.22",
+      "version": "0.4.24",
       "clientUrl": "/api/extensions/aiti-ai-schedule/assets/dist/aiti-ai-schedule.mjs?v=4d779f472ee6",
       "ui": {
         "clientImmediately": false,
@@ -1586,7 +1586,7 @@
     {
       "id": "aiti-ai-speek",
       "name": "跟读模式（AI 输出朗读）",
-      "version": "0.2.13",
+      "version": "0.2.14",
       "clientUrl": "/api/extensions/aiti-ai-speek/assets/dist/aiti-ai-speek-client.mjs?v=616c48b72002",
       "ui": {
         "toolbar": [
@@ -2590,7 +2590,7 @@
     {
       "id": "aiti-app-center",
       "name": "应用中心",
-      "version": "0.2.26",
+      "version": "0.2.27",
       "clientUrl": "/api/extensions/aiti-app-center/assets/dist/aiti-app-center-client.mjs?v=1a01108b993c",
       "ui": {
         "clientImmediately": false,
@@ -2874,7 +2874,7 @@
     {
       "id": "aiti-channels",
       "name": "IM 渠道（cc-connect 大前端）",
-      "version": "0.1.24",
+      "version": "0.1.25",
       "clientUrl": "/api/extensions/aiti-channels/assets/dist/aiti-channels-client.mjs?v=eb0ef06c5640",
       "ui": {
         "clientImmediately": false,
@@ -4105,7 +4105,7 @@
     {
       "id": "aiti-claude-code-agent",
       "name": "Claude Code (resume)",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -4166,7 +4166,7 @@
     {
       "id": "aiti-cmd",
       "name": "aiti 命令管理器（真 TTY 终端 + 常用命令）",
-      "version": "0.3.17",
+      "version": "0.3.20",
       "clientUrl": "/api/extensions/aiti-cmd/assets/dist/aiti-cmd-client.mjs?v=c30403ddbdca",
       "ui": {
         "composerTools": [],
@@ -5185,7 +5185,7 @@
     {
       "id": "aiti-codebuddy-agent",
       "name": "CodeBuddy Code (腾讯)",
-      "version": "0.1.21",
+      "version": "0.1.22",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5345,7 +5345,7 @@
     {
       "id": "aiti-codex-agent",
       "name": "Codex CLI",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5718,7 +5718,7 @@
     {
       "id": "aiti-cursor-agent",
       "name": "Cursor Agent",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5779,7 +5779,7 @@
     {
       "id": "aiti-custom-agent",
       "name": "自定义 Agent",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": "/api/extensions/aiti-custom-agent/assets/dist/custom-agent-client.mjs?v=1d7f11ea2d8a",
       "ui": {
         "i18n": {
@@ -6619,7 +6619,7 @@
     {
       "id": "aiti-editor",
       "name": "aiti-editor",
-      "version": "1.0.33",
+      "version": "1.0.35",
       "clientUrl": "/api/extensions/aiti-editor/assets/dist/aiti-editor-client.mjs?v=c6332b37bb35",
       "ui": {
         "clientImmediately": false,
@@ -7757,7 +7757,7 @@
     {
       "id": "aiti-extman",
       "name": "aiti 扩展管理器",
-      "version": "0.1.29",
+      "version": "0.1.30",
       "clientUrl": "/api/extensions/aiti-extman/assets/dist/aiti-extman-client.mjs?v=86ee81a5a0c4",
       "ui": {
         "clientImmediately": false,
@@ -8382,7 +8382,7 @@
     {
       "id": "aiti-float",
       "name": "弹窗浮动增强",
-      "version": "0.5.22",
+      "version": "0.5.23",
       "clientUrl": "/api/extensions/aiti-float/assets/dist/aiti-float-client.mjs?v=13a4da7f2946",
       "ui": {
         "i18n": {
@@ -8402,7 +8402,7 @@
     {
       "id": "aiti-folder",
       "name": "aiti-folder",
-      "version": "0.1.27",
+      "version": "0.1.30",
       "clientUrl": "/api/extensions/aiti-folder/assets/dist/aiti-folder-client.mjs?v=2895d43aa2a4",
       "ui": {
         "fileViewer": [
@@ -8718,7 +8718,7 @@
     {
       "id": "aiti-git-ops",
       "name": "Git Ops（共享 Git 操作引擎）",
-      "version": "0.2.0",
+      "version": "0.2.3",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -10659,7 +10659,7 @@
     {
       "id": "aiti-model-wizard",
       "name": "模型添加向导（目录搜索 / 反向匹配 / 自动探测）",
-      "version": "0.1.31",
+      "version": "0.1.34",
       "clientUrl": "/api/extensions/aiti-model-wizard/assets/dist/aiti-model-wizard-client.mjs?v=ec0d5c801b52",
       "ui": {
         "toolbar": [
@@ -11357,7 +11357,7 @@
             "mw.a.588": "卸载",
             "mw.a.589": "模型列表",
             "mw.a.590": "主视图",
-            "mw.a.591": "添加 provider",
+            "mw.a.591": "添加模型",
             "mw.a.592": "目录/贴地址",
             "mw.a.593": "订阅登录",
             "mw.a.594": "免费模型",
@@ -11375,7 +11375,7 @@
             "mw.a.606": "导出 provider 配置（脱敏 JSON——无明文 key，P2-A）",
             "mw.a.607": "导入 provider 配置（差异预览 + 批量保存，可 undo）",
             "mw.a.608": "返回模型列表",
-            "mw.a.609": "添加 provider（目录搜索 / 贴地址）",
+            "mw.a.609": "添加模型（目录搜索 / 贴地址）",
             "mw.a.610": "关闭模型管理面板",
             "mw.a.611": " 个模型在所有数据源都查不到参数（已落裸条目，pi 按 128k/16k 硬默认用）：",
             "mw.a.612": "已自动唤起 AI 助手（skill：model-params-fill）正在上网查权威数据 → 写入 ~/.pi/agent/models-store.json → 回填参数弹窗。AI 完成后打开各模型「✎ 编辑参数」核对并保存；下次保存会自动反填。",
@@ -11552,7 +11552,7 @@
             "mw.tx.130": "登录态 / 账号额度在「订阅服务」页管理",
             "mw.tx.131": "去管理",
             "mw.tx.132": "运行时注册 provider：由 pi 扩展（如 pi-freeflow）动态注册，模型经 /api/models 实时可见；不受 models.json 管理，这里只读展示。",
-            "mw.tx.133": "＋ 添加 provider",
+            "mw.tx.133": "＋ 添加模型",
             "mw.tx.134": "聚合组——不参与（在「聚合」页管理）",
             "mw.tx.135": "订阅登录——不参与（凭据由登录流程管理）",
             "mw.tx.136": "运行时注册——不参与（由扩展动态注册，只读）",
@@ -11592,7 +11592,7 @@
             "mw.tx.175": "导出",
             "mw.tx.176": "导入",
             "mw.tx.177": "添加中",
-            "mw.tx.178": "添加",
+            "mw.tx.178": "添加模型",
             "mw.tx.179": "处理中…",
             "mw.tx.180": "重新唤 AI",
             "mw.tx.181": "查看模型检查",
@@ -12445,7 +12445,7 @@
             "mw.a.588": "Uninstall",
             "mw.a.589": "Model list",
             "mw.a.590": "Main view",
-            "mw.a.591": "Add provider",
+            "mw.a.591": "Add model",
             "mw.a.592": "Catalog / paste URL",
             "mw.a.593": "Subscription sign-in",
             "mw.a.594": "Free models",
@@ -12463,7 +12463,7 @@
             "mw.a.606": "Export provider config (redacted JSON — no plaintext keys, P2-A)",
             "mw.a.607": "Import provider config (diff preview + batch save, undoable)",
             "mw.a.608": "Back to model list",
-            "mw.a.609": "Add provider (catalog search / paste URL)",
+            "mw.a.609": "Add model (catalog search / paste URL)",
             "mw.a.610": "Close the model management panel",
             "mw.a.611": " models missing params in every data source (saved as bare entries; pi falls back to 128k/16k defaults): ",
             "mw.a.612": "AI helper auto-invoked (skill: model-params-fill) — looking up authoritative data online → writing ~/.pi/agent/models-store.json → backfilling the params dialog. When AI finishes, open each model's \"✎ Edit params\" to review and save; next save backfills automatically.",
@@ -12640,7 +12640,7 @@
             "mw.tx.130": "Sign-in status / account quota are managed on the \"Subscriptions\" tab",
             "mw.tx.131": "Manage",
             "mw.tx.132": "Runtime-registered providers: registered dynamically by pi extensions (e.g. pi-freeflow); models visible live via /api/models; not managed by models.json, shown read-only here.",
-            "mw.tx.133": "＋ Add provider",
+            "mw.tx.133": "＋ Add model",
             "mw.tx.134": "Combo group — not included (managed on the \"Combo\" tab)",
             "mw.tx.135": "Subscription login — not included (credentials managed by the sign-in flow)",
             "mw.tx.136": "Runtime-registered — not included (registered by extensions, read-only)",
@@ -12680,7 +12680,7 @@
             "mw.tx.175": "Export",
             "mw.tx.176": "Import",
             "mw.tx.177": "Adding",
-            "mw.tx.178": "Add",
+            "mw.tx.178": "Add model",
             "mw.tx.179": "Processing…",
             "mw.tx.180": "Re-invoke AI",
             "mw.tx.181": "Open model check",
@@ -13385,7 +13385,7 @@
     {
       "id": "aiti-msg-share",
       "name": "消息分享",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "clientUrl": "/api/extensions/aiti-msg-share/assets/dist/aiti-msg-share-client.mjs?v=6d0285979b9e",
       "ui": {
         "i18n": {
@@ -13705,7 +13705,7 @@
     {
       "id": "aiti-msg-smart",
       "name": "消息智能（段落点击识别）",
-      "version": "0.1.24",
+      "version": "0.1.25",
       "clientUrl": "/api/extensions/aiti-msg-smart/assets/dist/aiti-msg-smart-client.mjs?v=a0dc9ad12e35",
       "ui": {
         "clientDependsOn": [],
@@ -13986,7 +13986,7 @@
     {
       "id": "aiti-omp-agent",
       "name": "Oh My Pi (omp 子进程后端)",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -14215,7 +14215,7 @@
     {
       "id": "aiti-pi-agent",
       "name": "Pi Spawn (子进程后端)",
-      "version": "0.1.27",
+      "version": "0.1.28",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -15248,7 +15248,7 @@
     {
       "id": "aiti-qoder-agent",
       "name": "Qoder CLI (国际/CN 独立 CLI·非 IDE)",
-      "version": "0.4.26",
+      "version": "0.4.27",
       "clientUrl": null,
       "ui": {
         "provides": [
@@ -18031,7 +18031,7 @@
     {
       "id": "aiti-zcode-agent",
       "name": "ZCode CLI",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": "/api/extensions/aiti-zcode-agent/assets/dist/aiti-zcode-cards.mjs?v=37a148244b44",
       "ui": {
         "i18n": {
@@ -18189,7 +18189,7 @@
     {
       "id": "service-tunnels",
       "name": "Service Tunnels",
-      "version": "0.4.3",
+      "version": "0.4.5",
       "clientUrl": "/api/extensions/service-tunnels/assets/dist/service-tunnels.mjs?v=607c29fadb85",
       "ui": {
         "clientImmediately": true,
@@ -19442,7 +19442,7 @@
     {
       "id": "session-manager",
       "name": "Session Manager",
-      "version": "0.2.37",
+      "version": "0.2.40",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
         "provides": [
@@ -20806,7 +20806,7 @@
     {
       "id": "aiti-codehub",
       "name": "研发平台",
-      "version": "0.2.0",
+      "version": "0.2.3",
       "clientUrl": "/api/extensions/aiti-codehub/assets/dist/aiti-codehub-client.mjs?v=28ca187c03e2",
       "ui": {
         "clientImmediately": false,
@@ -20929,6 +20929,9 @@
             "ch.dlg.clone": "Clone repository",
             "ch.dlg.repo": "Repo workspace",
             "ch.dlg.pick": "Pick work item",
+            "ch.search.provider": "CodeHub",
+            "ch.search.openCodehub": "Open CodeHub",
+            "ch.search.noScopes": "No favorites or recent projects for {provider}",
             "ch.pick.title": "Pick a work item",
             "ch.pick.search": "Search work items…",
             "ch.pick.empty": "No matching work items",
@@ -21514,6 +21517,9 @@
             "ch.dlg.clone": "克隆仓库",
             "ch.dlg.repo": "仓库工作台",
             "ch.dlg.pick": "选择工作项",
+            "ch.search.provider": "CodeHub",
+            "ch.search.openCodehub": "打开 CodeHub",
+            "ch.search.noScopes": "{provider} 还没有收藏或最近项目",
             "ch.pick.title": "选择工作项",
             "ch.pick.search": "搜索工作项…",
             "ch.pick.empty": "没有匹配的工作项",
@@ -22099,6 +22105,9 @@
             "ch.dlg.clone": "克隆儲存庫",
             "ch.dlg.repo": "儲存庫工作台",
             "ch.dlg.pick": "選擇工作項",
+            "ch.search.provider": "CodeHub",
+            "ch.search.openCodehub": "開啟 CodeHub",
+            "ch.search.noScopes": "{provider} 尚無收藏或最近專案",
             "ch.pick.title": "選擇工作項",
             "ch.pick.search": "搜尋工作項…",
             "ch.pick.empty": "沒有符合的工作項",
@@ -23256,7 +23265,7 @@
     {
       "id": "aiti-proc-tree",
       "name": "子进程管理",
-      "version": "0.1.10",
+      "version": "0.1.11",
       "clientUrl": "/api/extensions/aiti-proc-tree/assets/dist/aiti-proc-tree-client.mjs?v=4716162bf691",
       "ui": {
         "clientImmediately": true,
@@ -23449,7 +23458,7 @@
     {
       "id": "aiti-secret-vault",
       "name": "Secret Vault",
-      "version": "0.3.10",
+      "version": "0.3.11",
       "clientUrl": "/api/extensions/aiti-secret-vault/assets/dist/aiti-secret-vault-client.mjs?v=344494bd47d8",
       "ui": {
         "clientImmediately": true,
@@ -23620,7 +23629,7 @@
     {
       "id": "aiti-updater",
       "name": "aiti-updater",
-      "version": "0.1.10",
+      "version": "0.1.11",
       "clientUrl": "/api/extensions/aiti-updater/assets/dist/aiti-updater-client-v2.mjs?v=c0e8cebb750a",
       "ui": {
         "clientImmediately": true,
@@ -24264,7 +24273,7 @@
     {
       "id": "aiti-cmd-log",
       "name": "命令日志",
-      "version": "0.1.2",
+      "version": "0.1.7",
       "clientUrl": "/api/extensions/aiti-cmd-log/assets/dist/aiti-cmd-log-client.mjs?v=3fbd02985fc3",
       "ui": {
         "toolbar": [
@@ -24284,6 +24293,7 @@
           }
         ],
         "sidebarExplorerDock": [],
+        "toolCallActions": [],
         "rightFileDock": [],
         "i18n": {
           "en": {
@@ -24322,10 +24332,57 @@
             "cl.full.ended": "command ended · follow stopped",
             "cl.full.moreEarlier": "Load earlier",
             "cl.full.download": "Download the full log",
+            "cl.log.button": "Log",
+            "cl.log.open": "Open the full output",
+            "cl.full.at": "@ to session",
+            "cl.full.atTip": "Mention the log file in the composer (with a line range when known)",
             "cl.full.sourceLive": "live tee capture",
             "cl.full.sourceIndex": "on-disk archive",
             "cl.full.sourceMemory": "memory rolling window (no disk copy)",
-            "cl.full.apiMissing": "Full log not found — it may not have been captured (plugin absent, or the command was conservatively skipped), or it has been cleaned up"
+            "cl.full.apiMissing": "Full log not found — it may not have been captured (plugin absent, or the command was conservatively skipped), or it has been cleaned up",
+            "cl.timing.title": "Duration estimate",
+            "cl.timing.action": "Est",
+            "cl.timing.actionTip": "Run history and expected finish time",
+            "cl.timing.cwd": "cwd",
+            "cl.timing.refresh": "Refresh",
+            "cl.timing.loading": "Loading…",
+            "cl.timing.elapsed": "Elapsed",
+            "cl.timing.running": "running",
+            "cl.timing.estimate": "Estimated total",
+            "cl.timing.avgPlus": "success average {avg} + 20%, capped at {max}",
+            "cl.timing.noSuccess": "No successful run yet",
+            "cl.timing.expectedEnd": "Expected finish",
+            "cl.timing.remaining": "remaining {time}",
+            "cl.timing.overdue": "over estimate by {time}",
+            "cl.timing.settled": "Finished",
+            "cl.timing.scope": "Scope",
+            "cl.timing.scopeCwd": "this directory",
+            "cl.timing.scopeGlobal": "all directories (no run in this directory)",
+            "cl.timing.runs": "Runs",
+            "cl.timing.success": "Success",
+            "cl.timing.failure": "Failure",
+            "cl.timing.shortest": "Shortest",
+            "cl.timing.longest": "Longest",
+            "cl.timing.average": "Average",
+            "cl.timing.total": "Total",
+            "cl.timing.globalRef": "All directories: {count} runs · success average {avg}",
+            "cl.timing.recent": "Recent runs",
+            "cl.timing.failed": "failed",
+            "cl.timing.empty": "No run at or above {sec}s recorded yet.",
+            "cl.timing.emptyHint": "The threshold can be changed in the command log settings.",
+            "cl.timing.hint": "Only runs at or above the threshold are counted; failures are aggregated separately and never enter the average.",
+            "cl.timing.settings": "Long-command timing",
+            "cl.timing.thresholdShort": "Count runs ≥",
+            "cl.timing.recentShort": "Keep recent",
+            "cl.timing.records": "records",
+            "cl.timing.recentHint": "FIFO: the oldest runs drop first once the cap is reached.",
+            "cl.timing.recentEnvOverride": "Overridden by AITI_CMD_LOG_RECENT_LIMIT",
+            "cl.timing.invalidRecent": "Enter 0-100 recent records",
+            "cl.timing.seconds": "seconds",
+            "cl.timing.save": "Save",
+            "cl.timing.saved": "Saved",
+            "cl.timing.invalid": "Enter a non-negative number of seconds",
+            "cl.timing.envOverride": "Overridden by AITI_CMD_LOG_LONG_MS"
           },
           "zh-CN": {
             "ext.displayName": "命令日志",
@@ -24363,10 +24420,57 @@
             "cl.full.ended": "命令已结束 · 跟随停止",
             "cl.full.moreEarlier": "加载较早内容",
             "cl.full.download": "下载完整日志",
+            "cl.log.button": "日志",
+            "cl.log.open": "打开完整输出",
+            "cl.full.at": "@ 到会话",
+            "cl.full.atTip": "在输入框引用日志文件（已知行号时带行范围）",
             "cl.full.sourceLive": "tee 实时捕获",
             "cl.full.sourceIndex": "磁盘存档",
             "cl.full.sourceMemory": "内存滚动窗（无磁盘全量）",
-            "cl.full.apiMissing": "未找到完整日志：可能当时未捕获（插件未装或命令被保守跳过），或已过保留期被清理"
+            "cl.full.apiMissing": "未找到完整日志：可能当时未捕获（插件未装或命令被保守跳过），或已过保留期被清理",
+            "cl.timing.title": "预估时长",
+            "cl.timing.action": "预估",
+            "cl.timing.actionTip": "运行历史与预计结束时间",
+            "cl.timing.cwd": "工作目录",
+            "cl.timing.refresh": "刷新",
+            "cl.timing.loading": "加载中…",
+            "cl.timing.elapsed": "已运行",
+            "cl.timing.running": "运行中",
+            "cl.timing.estimate": "预计总时长",
+            "cl.timing.avgPlus": "成功平均 {avg} + 20%，封顶 {max}",
+            "cl.timing.noSuccess": "还没有成功运行记录",
+            "cl.timing.expectedEnd": "预计结束",
+            "cl.timing.remaining": "剩余 {time}",
+            "cl.timing.overdue": "已超预估 {time}",
+            "cl.timing.settled": "已结束",
+            "cl.timing.scope": "统计范围",
+            "cl.timing.scopeCwd": "当前目录",
+            "cl.timing.scopeGlobal": "全部目录（当前目录无记录）",
+            "cl.timing.runs": "次数",
+            "cl.timing.success": "成功",
+            "cl.timing.failure": "失败",
+            "cl.timing.shortest": "最短",
+            "cl.timing.longest": "最长",
+            "cl.timing.average": "平均",
+            "cl.timing.total": "总时长",
+            "cl.timing.globalRef": "全部目录：{count} 次 · 成功平均 {avg}",
+            "cl.timing.recent": "最近运行",
+            "cl.timing.failed": "失败",
+            "cl.timing.empty": "还没有 ≥ {sec}s 的运行记录。",
+            "cl.timing.emptyHint": "可在命令日志设置里调整阈值。",
+            "cl.timing.hint": "只统计达到阈值的运行；失败单独聚合，绝不进入平均时长。",
+            "cl.timing.settings": "长命令耗时",
+            "cl.timing.thresholdShort": "统计 ≥",
+            "cl.timing.recentShort": "保留最近",
+            "cl.timing.records": "条记录",
+            "cl.timing.recentHint": "先进先出：超过上限后丢弃最旧的记录。",
+            "cl.timing.recentEnvOverride": "已被环境变量 AITI_CMD_LOG_RECENT_LIMIT 覆盖",
+            "cl.timing.invalidRecent": "请输入 0-100 的最近记录条数",
+            "cl.timing.seconds": "秒",
+            "cl.timing.save": "保存",
+            "cl.timing.saved": "已保存",
+            "cl.timing.invalid": "请输入非负的秒数",
+            "cl.timing.envOverride": "已被环境变量 AITI_CMD_LOG_LONG_MS 覆盖"
           }
         }
       },
@@ -24390,7 +24494,7 @@
     {
       "id": "aiti-hotkeys",
       "name": "Keyboard Shortcuts",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "clientUrl": "/api/extensions/aiti-hotkeys/assets/dist/aiti-hotkeys.mjs?v=8fcae2ac97f4",
       "ui": {
         "i18n": {
@@ -24451,7 +24555,7 @@
     {
       "id": "aiti-search-everywhere",
       "name": "Search Everywhere",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "clientUrl": "/api/extensions/aiti-search-everywhere/assets/dist/aiti-search-everywhere.mjs?v=900e6e092d60",
       "ui": {
         "clientImmediately": true,
@@ -24461,15 +24565,33 @@
             "label": "i18n:se.open.label"
           }
         ],
+        "commands": [
+          {
+            "id": "open",
+            "label": "i18n:se.open.label",
+            "title": "i18n:se.open.title",
+            "icon": "icons/search.svg"
+          }
+        ],
         "i18n": {
           "en": {
             "se.open.label": "Search Everywhere",
-            "se.open.title": "Search commands, sessions and files (Ctrl+P or double Shift)",
-            "se.placeholder": "Search commands, sessions, files…",
+            "se.open.title": "Search commands, sessions, files, documents and work items",
+            "se.placeholder": "Search commands, sessions, files, documents, work items…",
+            "se.close.label": "Close",
+            "se.sheet.title": "Shortcuts",
+            "se.sheet.select": "Select",
+            "se.sheet.open": "Open",
+            "se.sheet.close": "Close",
+            "se.sheet.range": "Switch range",
+            "se.sheet.prefixes": "Commands / files / sessions / documents / work items",
+            "se.sheet.help": "All shortcuts",
             "se.range.all": "All",
             "se.range.commands": "Commands",
             "se.range.sessions": "Sessions",
             "se.range.files": "Files",
+            "se.range.docs": "Documents",
+            "se.range.workitems": "Work items",
             "se.searching": "Searching…",
             "se.empty": "No results",
             "se.recent": "Recently opened",
@@ -24477,18 +24599,30 @@
             "se.help.commands": "Commands (App Center catalog)",
             "se.help.files": "Files of the active workspace",
             "se.help.sessions": "Session messages (full text)",
+            "se.help.docs": "Workspace documents (full text)",
+            "se.help.workitems": "Work items and pull requests (CodeHub)",
             "se.help.help": "This help",
             "se.help.tab": "Next range (Shift+Tab: previous)",
             "se.help.nav": "Select / open / close"
           },
           "zh-CN": {
             "se.open.label": "全局搜索",
-            "se.open.title": "搜索命令、会话和文件（Ctrl+P 或双击 Shift）",
-            "se.placeholder": "搜索命令、会话、文件…",
+            "se.open.title": "搜索命令、会话、文件、文档与工作项",
+            "se.placeholder": "搜索命令、会话、文件、文档、工作项…",
+            "se.close.label": "关闭",
+            "se.sheet.title": "快捷键",
+            "se.sheet.select": "选择",
+            "se.sheet.open": "打开",
+            "se.sheet.close": "关闭",
+            "se.sheet.range": "切换范围",
+            "se.sheet.prefixes": "命令 / 文件 / 会话 / 文档 / 工作项",
+            "se.sheet.help": "全部快捷键",
             "se.range.all": "全部",
             "se.range.commands": "命令",
             "se.range.sessions": "会话",
             "se.range.files": "文件",
+            "se.range.docs": "文档",
+            "se.range.workitems": "工作项",
             "se.searching": "搜索中…",
             "se.empty": "没有结果",
             "se.recent": "最近打开",
@@ -24496,6 +24630,8 @@
             "se.help.commands": "命令（应用中心目录）",
             "se.help.files": "当前工作区的文件",
             "se.help.sessions": "会话消息（全文）",
+            "se.help.docs": "工作区文档（全文）",
+            "se.help.workitems": "工作项与 PR（CodeHub）",
             "se.help.help": "本帮助",
             "se.help.tab": "下一个范围（Shift+Tab 上一个）",
             "se.help.nav": "选择 / 打开 / 关闭"
