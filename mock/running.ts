@@ -12,6 +12,7 @@
  */
 import type { MockEventSource } from "./event-source";
 import { publishBusFrame } from "./event-bus";
+import { currentDemoLocale } from "./locale";
 import { SESSION_IDS } from "./sessions/ids";
 
 /** Wire-compatible subset of session-manager's server RunActivityView. */
@@ -73,6 +74,8 @@ function seedShowcase(): void {
   if (seeded) return;
   seeded = true;
   const now = Date.now();
+  // Showcase copy follows the UI language like the tutorial sessions do.
+  const t = (en: string, zh: string) => (currentDemoLocale() === "zh" ? zh : en);
   // A bash tool stage: the row shows the RPC origin badge and the real command
   // behind the chip (agent: "pi" is added to the row in mock/session-manager.ts).
   entries.set(SESSION_IDS.cmdLog, {
@@ -84,7 +87,7 @@ function seedShowcase(): void {
       tool: "bash",
       toolCommand: "npm run build",
       tools: ["bash"],
-      input: "检查构建产物的体积",
+      input: t("Check the build output size", "检查构建产物的体积"),
       inputAt: now - 90_000,
       queue: { steering: [], followUp: [] },
       queued: 0,
@@ -99,9 +102,9 @@ function seedShowcase(): void {
     activity: {
       sessionId: SESSION_IDS.urlSmart,
       stage: "responding",
-      input: "把运行状态做成侧栏一行摘要",
+      input: t("Turn the running state into one sidebar summary line", "把运行状态做成侧栏一行摘要"),
       inputAt: now - 40_000,
-      queue: { steering: [], followUp: ["顺便把排队数也显示出来"] },
+      queue: { steering: [], followUp: [t("Also show the queued count while you're at it", "顺便把排队数也显示出来")] },
       queued: 1,
       startedAt: now - 60_000,
       updatedAt: now - 2_000,

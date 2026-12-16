@@ -8,6 +8,7 @@
  * sidebar and makes click-to-filter work.
  */
 import { SESSION_IDS } from "./sessions/ids";
+import { currentDemoLocale } from "./locale";
 
 export interface TagNode {
   id: string;
@@ -27,14 +28,16 @@ export interface TagData {
 
 const createdAt = "2026-12-01T09:00:00.000Z";
 const PALETTE = ["#ef4444", "#f97316", "#f59e0b", "#22c55e", "#06b6d4", "#3b82f6", "#6366f1", "#8b5cf6", "#d946ef", "#64748b"];
+/** Seeded tag names follow the UI language, like the tutorial sessions. */
+const t = (en: string, zh: string) => (currentDemoLocale() === "zh" ? zh : en);
 
 let data: TagData = {
   version: 1,
   favoriteIds: [],
   tags: [
-    { id: "t-plan", name: "方案", color: "#3b82f6", parentId: null, sortOrder: 0, createdAt },
-    { id: "t-done", name: "已实施", color: "#22c55e", parentId: null, sortOrder: 1, createdAt },
-    { id: "t-video", name: "视频", color: "#8b5cf6", parentId: null, sortOrder: 2, createdAt },
+    { id: "t-plan", name: t("Plan", "方案"), color: "#3b82f6", parentId: null, sortOrder: 0, createdAt },
+    { id: "t-done", name: t("Shipped", "已实施"), color: "#22c55e", parentId: null, sortOrder: 1, createdAt },
+    { id: "t-video", name: t("Video", "视频"), color: "#8b5cf6", parentId: null, sortOrder: 2, createdAt },
   ],
   sessionTags: {
     [SESSION_IDS.welcome]: ["t-video"],
