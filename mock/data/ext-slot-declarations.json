@@ -134,7 +134,8 @@
     "aiti-ai-speek",
     "aiti-folder",
     "aiti-msg-share",
-    "aiti-containers"
+    "aiti-containers",
+    "aiti-search-everywhere"
   ],
   "terminalDock": [
     "aiti-cmd"
