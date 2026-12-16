@@ -12,6 +12,7 @@ import { error, json } from "./http";
 import { allSessions, ensureSessions, sessionListVersion } from "./sessions/store";
 import { runningRowAgent, runningSnapshot } from "./running";
 import { mutateTagData, readTagData, replaceTagData } from "./session-tags";
+import { publishBusFrame } from "./event-bus";
 
 function buildPayload() {
   const cwds: string[] = [];
@@ -131,6 +132,7 @@ export async function sessionManagerRoute(request: MockRequest): Promise<Respons
     if (request.method === "PUT") {
       const result = replaceTagData(await request.json());
       if (!result.ok) return error(result.error, result.status, result.current ? { current: result.current } : {});
+      publishBusFrame("sm:tags-changed", { version: result.data.version });
       return json({ ok: true, data: result.data });
     }
     return error("Method not allowed", 405);
@@ -139,6 +141,7 @@ export async function sessionManagerRoute(request: MockRequest): Promise<Respons
     const body = await request.json<Record<string, unknown>>().catch(() => null);
     const result = mutateTagData(sub, body);
     if (!result.ok) return error(result.error, result.status, result.current ? { current: result.current } : {});
+    publishBusFrame("sm:tags-changed", { version: result.data.version });
     return json({ ok: true, data: result.data });
   }
   // Unknown sub-resource: 404 so the router falls through to the recorded

@@ -28,6 +28,7 @@ import { codehubRoute } from "./codehub";
 import { channelsRoute } from "./channels";
 import { modelGatewayRoute } from "./model-gateway";
 import { updaterRoute } from "./updater";
+import { eventBusRoute } from "./event-bus";
 import { aitiHelperRoute } from "./aiti-helper";
 import { quickstartRoute } from "./quickstart";
 import { folderNestedGitRoute, gitOpsRoute } from "./git-ops";
@@ -166,6 +167,7 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
   if (action === "aiti-model-gateway") return modelGatewayRoute(request);
   if (action === "aiti-channels") return channelsRoute(request);
   if (action === "aiti-updater") return updaterRoute(request);
+  if (action === "aiti-event-bus") return eventBusRoute(request);
   if (action === "aiti-ai-speek") {
     // The read-aloud extension's settings share a polyphone mapping file; the
     // demo keeps one example rule in memory (TTS itself is not executed).
