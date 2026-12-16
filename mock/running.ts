@@ -11,6 +11,7 @@
  *    endRealRun), so the sidebar also reacts to actual prompts.
  */
 import type { MockEventSource } from "./event-source";
+import { publishBusFrame } from "./event-bus";
 import { SESSION_IDS } from "./sessions/ids";
 
 /** Wire-compatible subset of session-manager's server RunActivityView. */
@@ -42,11 +43,30 @@ interface RunningEntry {
 const entries = new Map<string, RunningEntry>();
 const listeners = new Set<() => void>();
 let seeded = false;
+/** Running ids whose last frame went out on the bus (gone-frame detection). */
+let publishedIds = new Set<string>();
 
 function notify(): void {
   for (const listener of [...listeners]) {
     try { listener(); } catch { /* subscriber errors must not propagate */ }
   }
+  publishRunningFrames();
+}
+
+/** Mirror a change onto the extension event bus: the real broker publishes a
+ *  `running` frame plus one complete `sm:run-activity` snapshot per session
+ *  (and a `gone` frame when a run disappears). */
+function publishRunningFrames(): void {
+  const snapshot = runningSnapshot();
+  publishBusFrame("running", {
+    runningSessionIds: snapshot.runningSessionIds,
+    runningSources: snapshot.runningSources,
+  });
+  for (const row of snapshot.runActivity) publishBusFrame("sm:run-activity", row as unknown as Record<string, unknown>);
+  for (const id of publishedIds) {
+    if (!snapshot.runningSessionIds.includes(id)) publishBusFrame("sm:run-activity", { sessionId: id, gone: true });
+  }
+  publishedIds = new Set(snapshot.runningSessionIds);
 }
 
 function seedShowcase(): void {

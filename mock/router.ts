@@ -13,6 +13,7 @@ import { getRealFetch } from "./runtime";
 import { gitDiff, gitStatus } from "./git";
 import { agentState, attachAgentStream, createRuntimeSession, runAgentCommand, runningSessionIds } from "./agent";
 import { attachRunningStream, runningSnapshot } from "./running";
+import { attachEventBusStream } from "./event-bus";
 import {
   allSessions,
   buildContext,
@@ -348,6 +349,11 @@ export function resolveApiStream(url: URL) {
   // "running" id is looked up as a session and the stream fails).
   if (segments[1] === "agent" && segments[2] === "running" && segments[3] === "events") {
     return (source: MockEventSource) => attachRunningStream(source);
+  }
+  // The extension event bus's page SSE channel (aiti-event-bus /events): the
+  // real bus client opens it for subscribe/heartbeat and topic frames.
+  if (segments[1] === "extensions" && segments[2] === "aiti-event-bus" && segments[3] === "events") {
+    return (source: MockEventSource) => attachEventBusStream(source);
   }
   if (segments[1] === "agent" && segments[3] === "events") {
     const id = segments[2];
