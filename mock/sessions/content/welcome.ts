@@ -102,7 +102,7 @@ flowchart LR
 
 1. **Browse the sessions** in the sidebar. They're sorted by activity and grouped by project — switch to the second project with the picker at the top of the sidebar.
 2. **Open files.** Click \`package.json\` or \`app/page.tsx\` in the explorer. Markdown opens as a rendered preview; code opens with syntax highlighting. The **changed files** button (the small commit icon next to *Explorer*) lists what Git sees as modified.
-3. **Type in the composer.** \`@READ\` mentions a file, \`/\` opens the command palette, \`#\` references a session and \`!git log\` runs a shell command. Two live suggestion layers sit on top: type \`build\` to pop the saved prompts (↑↓/Tab picks, Enter accepts) and type \`How do I\` then pause for the grey AI continuation (Tab/→ accepts it). Send any message and I'll answer with a streamed demo reply.
+3. **Type in the composer.** \`@READ\` mentions a file, \`/\` opens the command palette, \`#\` references a session and \`!git log\` runs a shell command. Two live suggestion layers sit on top: type \`build\`, \`模型\` or \`/comp\` to pop the suggestions (↑↓/Tab picks, Enter accepts) and type \`How do I\` then pause for the grey AI continuation (Tab/→ accepts it). Send any message and I'll answer with a streamed demo reply.
 4. **Look behind the curtain.** Click **System** or **Tools** in the top bar to see exactly what the model receives.
 5. **Check the settings.** **Models** shows a signed-in ChatGPT (Codex) account, a DeepSeek API key and a custom provider; **Settings** has themes, languages and chat preferences.
 
@@ -115,7 +115,7 @@ flowchart LR
 
 1. **浏览会话**：侧边栏里的会话按活跃时间排序、按项目分组。用侧边栏顶部的项目选择器切换到第二个项目看看。
 2. **打开文件**：点击文件浏览器里的 \`package.json\` 或 \`app/page.tsx\`。Markdown 默认以渲染预览打开，代码带语法高亮。「文件浏览器」旁边的 **变更文件** 按钮（小小的提交图标）会列出 Git 中有改动的文件。
-3. **在输入框里打字**：\`@READ\` 引用文件，\`/\` 打开命令面板，\`#\` 引用会话，\`!git log\` 运行 shell 命令。上面还叠着两层联想：输入 \`build\` 弹出收藏 prompt（↑↓/Tab 选择，回车接受）；输入 \`怎么\` 停一下，出现灰字 AI 续写（Tab/→ 接受）。随便发一条消息，我会用流式输出回复一段演示内容。
+3. **在输入框里打字**：\`@READ\` 引用文件，\`/\` 打开命令面板，\`#\` 引用会话，\`!git log\` 运行 shell 命令。上面还叠着两层联想：输入 \`build\`、\`模型\` 或 \`/comp\` 弹出候选（↑↓/Tab 选择，回车接受）；输入 \`怎么\` 停一下，出现灰字 AI 续写（Tab/→ 接受）。随便发一条消息，我会用流式输出回复一段演示内容。
 4. **看看幕后**：点击顶部栏的 **系统** 或 **工具**，查看模型实际收到的内容。
 5. **打开设置**：**模型** 面板里有已登录的 ChatGPT（Codex）账号、DeepSeek API Key 和一个自定义服务商；**设置** 里可以切换主题、语言和聊天偏好。
 

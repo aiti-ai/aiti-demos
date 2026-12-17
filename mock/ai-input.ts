@@ -39,6 +39,50 @@ const SAVED_PROMPTS: Array<{ id: string; name: Bilingual; text: Bilingual }> = [
     name: { en: "review", zh: "审核" },
     text: { en: "Review the diff of the last commit and flag risky changes", zh: "审核最近一次提交的 diff，标出有风险的改动" },
   },
+  {
+    id: "sp-model",
+    name: { en: "model", zh: "模型" },
+    text: { en: "Switch the model to DeepSeek V3.2 and keep the reasoning level", zh: "把模型切换到 DeepSeek V3.2，推理强度保持不变" },
+  },
+  {
+    id: "sp-files",
+    name: { en: "files", zh: "文件" },
+    text: { en: "Open README.md in the file viewer and show the first section", zh: "在文件查看器里打开 README.md，显示第一节" },
+  },
+  {
+    id: "sp-git",
+    name: { en: "git", zh: "git" },
+    text: { en: "Run git status and explain the changed files", zh: "跑一下 git status，解释改动的文件" },
+  },
+  {
+    id: "sp-session",
+    name: { en: "session", zh: "会话" },
+    text: { en: "Summarize this session in five bullet points", zh: "用五条要点总结这个会话" },
+  },
+  {
+    id: "sp-notes",
+    name: { en: "notes", zh: "说明" },
+    text: { en: "Write release notes for the latest tag", zh: "给最新 tag 写一份发布说明" },
+  },
+  {
+    id: "sp-test",
+    name: { en: "test", zh: "测试" },
+    text: { en: "Run the tests for the changed packages and report failures", zh: "跑改动包的测试并报告失败项" },
+  },
+  {
+    id: "sp-plan",
+    name: { en: "plan", zh: "方案" },
+    text: { en: "Draft a plan for the next milestone", zh: "给下一个里程碑起草一份方案" },
+  },
+];
+
+/** Slash commands the popup offers as command favourites (the same ones the composer accepts). */
+const COMMAND_FAVORITES: Array<{ id: string; name: string }> = [
+  { id: "cmd-compact", name: "/compact" },
+  { id: "cmd-copy", name: "/copy" },
+  { id: "cmd-session", name: "/session" },
+  { id: "cmd-clone", name: "/clone" },
+  { id: "cmd-reload", name: "/reload" },
 ];
 
 /** Full sentences the AI layer completes from: the typed input must be a prefix. */
@@ -111,10 +155,9 @@ async function historyCompletion(input: string): Promise<{ text: string; name: s
 function suggestions(q: string, limit: number) {
   const needle = q.trim().toLowerCase();
   if (!needle) return [];
-  return SAVED_PROMPTS
+  const prompts = SAVED_PROMPTS
     .filter((prompt) => matches(needle, prompt.name.en) || matches(needle, prompt.name.zh)
       || matches(needle, prompt.text.en) || matches(needle, prompt.text.zh))
-    .slice(0, limit)
     .map((prompt, rank) => ({
       id: prompt.id,
       kind: "prompt",
@@ -124,6 +167,18 @@ function suggestions(q: string, limit: number) {
       useCount: 0,
       runCount: 0,
     }));
+  const commands = COMMAND_FAVORITES
+    .filter((command) => matches(needle, command.name))
+    .map((command, rank) => ({
+      id: command.id,
+      kind: "cmd",
+      name: command.name,
+      cmd: command.name,
+      rank: rank + prompts.length,
+      useCount: 0,
+      runCount: 0,
+    }));
+  return [...prompts, ...commands].slice(0, limit);
 }
 
 function withLoaded(body: Record<string, unknown> | null): Record<string, unknown> {
