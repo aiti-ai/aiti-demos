@@ -2,28 +2,89 @@
  "allEnabled": true,
  "patterns": null,
  "stalePatterns": [],
- "enabledTotal": 2,
- "availableTotal": 2,
+ "enabledTotal": 9,
+ "availableTotal": 9,
  "providers": [
   {
-   "id": "demo",
-   "name": "Demo Gateway",
-   "kind": "custom",
-   "enabledCount": 2,
+   "id": "openai-codex",
+   "name": "ChatGPT Plus/Pro",
+   "kind": "builtin",
+   "enabledCount": 4,
    "models": [
     {
-     "id": "demo-large",
-     "name": "Demo Large",
-     "ref": "demo/demo-large",
+     "id": "gpt-5.5",
+     "name": "GPT-5.5",
+     "ref": "openai-codex/gpt-5.5",
      "enabled": true
     },
     {
-     "id": "demo-small",
-     "name": "Demo Small",
-     "ref": "demo/demo-small",
+     "id": "gpt-5.6-terra",
+     "name": "GPT-5.6 Terra",
+     "ref": "openai-codex/gpt-5.6-terra",
+     "enabled": true
+    },
+    {
+     "id": "gpt-5.6-sol",
+     "name": "GPT-5.6 Sol",
+     "ref": "openai-codex/gpt-5.6-sol",
+     "enabled": true
+    },
+    {
+     "id": "gpt-5.6-luna",
+     "name": "GPT-5.6 Luna",
+     "ref": "openai-codex/gpt-5.6-luna",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek",
+   "kind": "builtin",
+   "enabledCount": 2,
+   "models": [
+    {
+     "id": "deepseek-flash",
+     "name": "DeepSeek Flash",
+     "ref": "deepseek/deepseek-flash",
+     "enabled": true
+    },
+    {
+     "id": "deepseek-v4-pro",
+     "name": "DeepSeek V4 Pro",
+     "ref": "deepseek/deepseek-v4-pro",
+     "enabled": true
+    }
+   ]
+  },
+  {
+   "id": "claude-gateway",
+   "name": "Claude Gateway",
+   "kind": "custom",
+   "enabledCount": 3,
+   "models": [
+    {
+     "id": "claude-opus-5",
+     "name": "Claude Opus 5",
+     "ref": "claude-gateway/claude-opus-5",
+     "enabled": true
+    },
+    {
+     "id": "claude-sonnet-5",
+     "name": "Claude Sonnet 5",
+     "ref": "claude-gateway/claude-sonnet-5",
+     "enabled": true
+    },
+    {
+     "id": "claude-haiku-4-5",
+     "name": "Claude Haiku 4.5",
+     "ref": "claude-gateway/claude-haiku-4-5",
      "enabled": true
     }
    ]
   }
- ]
+ ],
+ "scope": "global",
+ "settingsPath": "~/.pi/agent/settings.json",
+ "editable": true
 }

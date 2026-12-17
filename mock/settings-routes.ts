@@ -25,6 +25,9 @@ const skillsState = structuredClone(skillsResponse);
 const profilesState = structuredClone(subagentProfilesResponse) as { profiles: Array<Record<string, unknown> & { name: string; scope: string; enabled?: boolean }> };
 
 function isProviderLoggedIn(providerId: string): boolean {
+  // The captured auth view is anonymised (several providers share demo ids), so
+  // the model catalog is the source of truth for what the demo can offer.
+  if (MODELS_RESPONSE.modelList.some((model) => model.provider === providerId)) return true;
   const oauth = authState.oauthProviders.find((provider) => provider.id === providerId);
   if (oauth) return oauth.loggedIn;
   const apiKey = authState.apiKeyProviders.find((provider) => provider.id === providerId);
