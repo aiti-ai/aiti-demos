@@ -218,10 +218,16 @@ async function filesRoute(request: MockRequest): Promise<Response> {
 }
 
 async function fileIndexRoute(request: MockRequest): Promise<Response> {
-  const root = projectRoot(request.query("cwd"));
+  // The composer's @ mention picker POSTs { cwd } for the index and { cwd, q } for
+  // the server search; older callers passed both as query parameters.
+  const body: { cwd?: unknown; q?: unknown } = request.method === "POST"
+    ? await request.json<{ cwd?: unknown; q?: unknown }>().catch(() => ({}))
+    : {};
+  const cwd = typeof body.cwd === "string" ? body.cwd : request.query("cwd");
+  const root = projectRoot(cwd);
   if (!root) return error("Access denied", 403);
   const files = (await projectFiles(root)).map((file) => file.path).sort();
-  const query = request.query("q");
+  const query = typeof body.q === "string" ? body.q : request.query("q");
   if (query) return json({ matches: filterFileEntries(buildEntriesFromFiles(files), query) });
   return json({ files: files.slice(0, 5000), truncated: files.length > 5000 });
 }
