@@ -37,7 +37,8 @@
     "aiti-updater",
     "aiti-model-gateway",
     "aiti-git-history",
-    "aiti-cmd-log"
+    "aiti-cmd-log",
+    "aiti-ppt"
   ],
   "sidebarExplorerDock": [
     "aiti-acp-agent",
@@ -120,7 +121,8 @@
     "aiti-ai-schedule",
     "aiti-append-system",
     "aiti-doc-center",
-    "aiti-model-check"
+    "aiti-model-check",
+    "aiti-ppt"
   ],
   "sessionTopbar": [
     "aiti-ai-speek",
@@ -142,7 +144,8 @@
   ],
   "fileViewer": [
     "aiti-editor",
-    "aiti-folder"
+    "aiti-folder",
+    "aiti-ppt"
   ],
   "sidebarFooter": [
     "aiti-extman",
