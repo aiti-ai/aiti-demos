@@ -1,15 +1,99 @@
 /**
- * aiti-ai-input mock: ASR panel state.
+ * aiti-ai-input mock: ASR panel state, saved-prompt suggestions and inline completion.
  *
  * The recorded `/asr/info` came from a capture instance with no local ASR model
  * pulled, so it reports `stream_loaded: false` and the panel renders
  * "…（加载中/待拉）" forever — a permanent loading state in a static demo.
  * Report the demo models as loaded; label translation still comes from the
  * en fixture layer (mock/model/routes.en.json).
+ *
+ * `/complete` (L0 local + L1 AI continuation) and `/suggest` are model-backed
+ * in the real product. The static demo has no model, so both answer from small
+ * bilingual fixture lists: enough for the composer's grey continuation and the
+ * suggestion popup to show, while an unmatched input simply gets no hint.
  */
 import type { MockRequest } from "./http";
 import { json } from "./http";
+import { currentDemoLocale } from "./locale";
 import { loadRecordedBody } from "./replay-tables";
+
+interface Bilingual { en: string; zh: string }
+
+const pick = (text: Bilingual): string => (currentDemoLocale() === "zh" ? text.zh : text.en);
+
+/** Saved prompts: listed by the suggestion popup and extended by the local layer. */
+const SAVED_PROMPTS: Array<{ id: string; name: Bilingual; text: Bilingual }> = [
+  {
+    id: "sp-build",
+    name: { en: "build", zh: "构建" },
+    text: { en: "Check the build output size and list the largest chunks", zh: "检查构建产物的体积，找出最大的几个 chunk" },
+  },
+  {
+    id: "sp-log",
+    name: { en: "log", zh: "日志" },
+    text: { en: "Open the full command log and inspect the output the filter discarded", zh: "打开命令的完整日志，看看被过滤掉的那段输出" },
+  },
+  {
+    id: "sp-review",
+    name: { en: "review", zh: "审核" },
+    text: { en: "Review the diff of the last commit and flag risky changes", zh: "审核最近一次提交的 diff，标出有风险的改动" },
+  },
+];
+
+/** Full sentences the AI layer completes from: the typed input must be a prefix. */
+const CONTINUATIONS: Bilingual[] = [
+  { en: "How do I install pi-web and start a session?", zh: "怎么安装 pi-web 并开一个会话？" },
+  { en: "How do I open the full command log for a bash call?", zh: "怎么查看一次 bash 调用的完整命令日志？" },
+  { en: "How do I see the estimated duration of a long command?", zh: "怎么看一条长命令的预计执行时间？" },
+  { en: "What makes this distribution different from upstream?", zh: "这个发行版和上游有什么区别？" },
+  { en: "Show me the files that changed in this session.", zh: "把这个会话里改过的文件列出来。" },
+  { en: "Summarize what the agent changed and why.", zh: "总结一下 agent 改了什么、为什么改。" },
+  { en: "模型面板里可以切换 DeepSeek、Codex 和自定义网关", zh: "模型面板里可以切换 DeepSeek、Codex 和自定义网关" },
+  { en: "帮我检查一下这个扩展的配置", zh: "帮我检查一下这个扩展的配置" },
+  { en: "帮我把这个会话里的改动整理成清单", zh: "帮我把这个会话里的改动整理成清单" },
+];
+
+/** Locale-matching lines first, the other language as a fallback. */
+function orderedLines(): string[] {
+  const zh = currentDemoLocale() === "zh";
+  const all = CONTINUATIONS.map(pick);
+  const other = CONTINUATIONS.map((line) => (zh ? line.en : line.zh));
+  return [...all, ...other];
+}
+
+/** Longest-prefix completion; empty when nothing starts with the input. */
+function continuation(input: string): string {
+  const q = input.toLowerCase();
+  if (!q.trim()) return "";
+  let best = "";
+  for (const line of orderedLines()) {
+    if (!line.toLowerCase().startsWith(q)) continue;
+    if (!best || line.length < best.length) best = line;
+  }
+  return best ? best.slice(input.length) : "";
+}
+
+function matches(q: string, text: string): boolean {
+  return text.toLowerCase().includes(q);
+}
+
+function suggestions(q: string, limit: number) {
+  const needle = q.trim().toLowerCase();
+  if (!needle) return [];
+  return SAVED_PROMPTS
+    .filter((prompt) => matches(needle, prompt.name.en) || matches(needle, prompt.name.zh)
+      || matches(needle, prompt.text.en) || matches(needle, prompt.text.zh))
+    .slice(0, limit)
+    .map((prompt, rank) => ({
+      id: prompt.id,
+      kind: "prompt",
+      name: pick(prompt.name),
+      text: pick(prompt.text),
+      rank,
+      useCount: 0,
+      runCount: 0,
+    }));
+}
 
 function withLoaded(body: Record<string, unknown> | null): Record<string, unknown> {
   const base = body ?? {};
@@ -39,6 +123,26 @@ export async function aiInputRoute(request: MockRequest): Promise<Response> {
   }
   if (sub === "features") {
     return json((await loadRecordedBody("GET /api/extensions/aiti-ai-input/features")) ?? { ok: true });
+  }
+  if (sub === "complete" && request.method === "POST") {
+    const body = await request.json<{ mode?: unknown; input?: unknown }>();
+    const input = typeof body.input === "string" ? body.input : "";
+    // L0 (mode "local") serves the saved-prompt layer; L1 is the AI continuation.
+    if (body.mode === "local") {
+      const q = input.toLowerCase();
+      const hit = SAVED_PROMPTS.find((prompt) => prompt.text.en.toLowerCase().startsWith(q) || prompt.text.zh.toLowerCase().startsWith(q));
+      if (!hit) return json({ ok: true, text: "" });
+      // Extend the language the user is actually typing, not the UI locale.
+      const full = hit.text.en.toLowerCase().startsWith(q) ? hit.text.en : hit.text.zh;
+      return json({ ok: true, text: full.slice(input.length), source: "favorite", name: pick(hit.name) });
+    }
+    return json({ ok: true, text: continuation(input) });
+  }
+  if (sub === "suggest" && request.method === "POST") {
+    const body = await request.json<{ q?: unknown; limit?: unknown }>();
+    const q = typeof body.q === "string" ? body.q : "";
+    const limit = Math.min(Math.max(Number(body.limit) || 8, 1), 20);
+    return json({ ok: true, q, results: suggestions(q, limit), aiFallback: false });
   }
   return json({ ok: true });
 }
