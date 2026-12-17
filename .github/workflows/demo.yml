@@ -179,4 +179,17 @@ jobs:
           # Must be a direct-upload project: a Git-integrated project with the same
           # name rejects folder/zip deploys ("Provider 'Github'"), so keep this
           # name distinct from the console-created Git project.
-          edgeone makers deploy "./$SITE" -n aiti-demos-cn -t "$EDGEONE_API_TOKEN" -e production --json
+          # The EdgeOne API intermittently answers 522 (gateway timeout) from
+          # GitHub runners and the CLI does not retry that, so retry here.
+          for attempt in 1 2 3; do
+            if edgeone makers deploy "./$SITE" -n aiti-demos-cn -t "$EDGEONE_API_TOKEN" -e production --json; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              delay=$((attempt * 20))
+              echo "EdgeOne deploy attempt $attempt failed - retrying in ${delay}s"
+              sleep "$delay"
+            fi
+          done
+          echo "::error::EdgeOne deploy failed after 3 attempts"
+          exit 1
