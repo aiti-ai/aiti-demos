@@ -101,13 +101,18 @@ page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
 // Third-party trackers emit benign console noise (Baidu's hm.js trips the
 // document "unload" permissions policy); it is not an app error.
 const IGNORED_CONSOLE = [/Permissions policy violation: unload/i, /ERR_BLOCKED_BY_CLIENT/i];
+// Analytics beacons are idle-loaded and best-effort: an outage of Baidu or
+// Counterscale must not fail the demo build (CI saw hm.gif answer 500).
+const ANALYTICS_HOSTS = [/^https?:\/\/hm\.baidu\.com\//i, /^https?:\/\/stats\.justdb\.ai\//i];
+const isAnalytics = (url) => ANALYTICS_HOSTS.some((re) => re.test(url ?? ""));
 page.on("console", (m) => {
   if (m.type() !== "error") return;
   const text = m.text();
   if (IGNORED_CONSOLE.some((re) => re.test(text))) return;
+  if (isAnalytics(m.location()?.url)) return;
   errors.push(text.slice(0, 240));
 });
-page.on("response", (r) => { if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`); });
+page.on("response", (r) => { if (r.status() >= 400 && !isAnalytics(r.url())) failed.push(`${r.status()} ${r.url()}`); });
 
 
 /** Navigate and let the app settle: a second goto while the shell is still
