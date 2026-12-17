@@ -31,6 +31,7 @@ import { searchSessions } from "./search";
 import { autoTitle } from "./replies";
 import { demoOnlyMessage } from "./unavailable";
 import { settingsRoutes } from "./settings-routes";
+import { piUpdateRoute } from "./pi-update";
 import { extensionsRoute } from "./extensions";
 import { replayRoutes } from "./replay";
 import { attachTerminalStream, terminalRoutes } from "./terminal";
@@ -309,6 +310,7 @@ const ROUTES: Record<string, Handler> = {
     const version = process.env.NEXT_PUBLIC_APP_VERSION ?? "0.0.0";
     return json({ currentVersion: version, latestVersion: version, updateAvailable: false, releaseUrl: `https://github.com/aiti-ai/aiti-ai/releases/tag/v${version}` });
   },
+  "pi-update": piUpdateRoute,
   git: async (request) => {
     // POST /api/git/status and /api/git/diff carry { cwd } / { path } in the body;
     // the GET aliases keep the query strings older callers used.
