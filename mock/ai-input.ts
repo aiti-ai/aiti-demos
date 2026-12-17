@@ -16,6 +16,7 @@ import type { MockRequest } from "./http";
 import { json } from "./http";
 import { currentDemoLocale } from "./locale";
 import { loadRecordedBody } from "./replay-tables";
+import { allSessions, ensureSessionBuilt, ensureSessions, sessionInfo } from "./sessions/store";
 
 interface Bilingual { en: string; zh: string }
 
@@ -77,6 +78,36 @@ function matches(q: string, text: string): boolean {
   return text.toLowerCase().includes(q);
 }
 
+/**
+ * History layer of the local completion: a prompt the visitor sent before in
+ * one of the demo sessions extends the current input. Sessions start as
+ * metadata-only rows, so build them first (idempotent once opened).
+ */
+async function historyCompletion(input: string): Promise<{ text: string; name: string } | null> {
+  const q = input.toLowerCase();
+  if (!q.trim()) return null;
+  await ensureSessions();
+  await Promise.all(allSessions().filter((session) => !session.transient).map((session) => ensureSessionBuilt(session.id)));
+  const prompts: string[] = [];
+  for (const session of allSessions()) {
+    for (const entry of session.entries) {
+      if (entry.type !== "message" || entry.message.role !== "user") continue;
+      const content = entry.message.content;
+      const text = typeof content === "string"
+        ? content
+        : Array.isArray(content)
+          ? content.map((block: { type?: string; text?: string }) => (block?.type === "text" ? block.text ?? "" : "")).join("")
+          : "";
+      if (text.trim()) prompts.push(text.trim());
+    }
+  }
+  const hits = prompts.filter((prompt) => prompt.toLowerCase().startsWith(q) && prompt.length > input.length);
+  if (!hits.length) return null;
+  // Shortest hit keeps the ghost short; ties keep the earlier (older) prompt.
+  const best = hits.reduce((a, b) => (b.length < a.length ? b : a));
+  return { text: best.slice(input.length), name: best.slice(0, 24) };
+}
+
 function suggestions(q: string, limit: number) {
   const needle = q.trim().toLowerCase();
   if (!needle) return [];
@@ -131,10 +162,14 @@ export async function aiInputRoute(request: MockRequest): Promise<Response> {
     if (body.mode === "local") {
       const q = input.toLowerCase();
       const hit = SAVED_PROMPTS.find((prompt) => prompt.text.en.toLowerCase().startsWith(q) || prompt.text.zh.toLowerCase().startsWith(q));
-      if (!hit) return json({ ok: true, text: "" });
-      // Extend the language the user is actually typing, not the UI locale.
-      const full = hit.text.en.toLowerCase().startsWith(q) ? hit.text.en : hit.text.zh;
-      return json({ ok: true, text: full.slice(input.length), source: "favorite", name: pick(hit.name) });
+      if (hit) {
+        // Extend the language the user is actually typing, not the UI locale.
+        const full = hit.text.en.toLowerCase().startsWith(q) ? hit.text.en : hit.text.zh;
+        return json({ ok: true, text: full.slice(input.length), source: "favorite", name: pick(hit.name) });
+      }
+      const history = await historyCompletion(input);
+      if (!history) return json({ ok: true, text: "" });
+      return json({ ok: true, text: history.text, source: "history", name: history.name });
     }
     return json({ ok: true, text: continuation(input) });
   }
@@ -143,6 +178,22 @@ export async function aiInputRoute(request: MockRequest): Promise<Response> {
     const q = typeof body.q === "string" ? body.q : "";
     const limit = Math.min(Math.max(Number(body.limit) || 8, 1), 20);
     return json({ ok: true, q, results: suggestions(q, limit), aiFallback: false });
+  }
+  if (sub === "sessions" && request.method === "POST") {
+    // `#` session reference: the picker lists the same sessions the sidebar has.
+    const body = await request.json<{ q?: unknown }>();
+    const q = typeof body.q === "string" ? body.q.trim().toLowerCase() : "";
+    await ensureSessions();
+    const sessions = allSessions()
+      .filter((session) => !session.transient)
+      .map((session) => {
+        const info = sessionInfo(session);
+        return { id: info.id, title: info.name ?? info.firstMessage, cwd: info.cwd, messageCount: info.messageCount, modified: info.modified };
+      })
+      .filter((row) => !q || row.title.toLowerCase().includes(q) || row.id.toLowerCase().startsWith(q))
+      .sort((a, b) => String(b.modified).localeCompare(String(a.modified)))
+      .slice(0, 20);
+    return json({ ok: true, sessions });
   }
   return json({ ok: true });
 }
