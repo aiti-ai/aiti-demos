@@ -23,6 +23,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createJiti } from "jiti";
 import { pruneStaleGenerations } from "./lib/prune-stale-generations.mjs";
+import { deployedExtensionsDir } from "./lib/ext-paths.mjs";
 
 // The host loads extension entries through jiti (TypeScript + require()); reuse
 // the same loader so metadata imports behave identically to production.
@@ -155,8 +156,7 @@ function materializeMonacoFromNpm(sourceDir, assetDir, rootDir) {
  * extension tree (the tree the app actually runs) for that extension's dist.
  */
 function deployedExtensionsRoot() {
-  return process.env.AITI_DEPLOYED_EXTENSIONS_DIR
-    ?? join(process.env.HOME ?? "", ".pi", "web", "extensions");
+  return deployedExtensionsDir();
 }
 
 function missingChunks(distDir, clientRel) {

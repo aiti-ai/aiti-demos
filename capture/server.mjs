@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, symlinkSync } from "node:fs
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { setTimeout as delay } from "node:timers/promises";
+import { deployedExtensionsDir } from "../scripts/lib/ext-paths.mjs";
 
 const demoDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -29,8 +30,7 @@ export async function startCaptureServer({ root, seed, port = 30144, logFile }) 
     (process.env.AITI_CAPTURE_EXCLUDE ?? "demo,demo-lazy,sm-demo-source")
       .split(",").map((s) => s.trim()).filter(Boolean),
   );
-  const sourceExtensions = process.env.AITI_CAPTURE_EXTENSIONS_DIR
-    ?? join(process.env.HOME ?? "", ".pi", "web", "extensions");
+  const sourceExtensions = deployedExtensionsDir();
   const curatedExtensions = join(seed.runDir, "extensions");
   rmSync(curatedExtensions, { recursive: true, force: true });
   mkdirSync(curatedExtensions, { recursive: true });
