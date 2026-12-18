@@ -154,7 +154,9 @@ jobs:
   edgeone:
     needs: build
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    # Org-level self-hosted runner (label ubuntu-24) sits in the CN network,
+    # close to the EdgeOne API — the retry loop below stays as a safety net.
+    runs-on: ubuntu-24
     timeout-minutes: 20
     steps:
       - uses: actions/download-artifact@v8
