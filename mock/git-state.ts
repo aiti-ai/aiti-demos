@@ -9,7 +9,7 @@
  * The file contents behind these paths live in ./files (the repository
  * snapshot); this module only owns metadata, exactly like git's own index does.
  */
-import { PROJECT_BRANCH, PROJECT_ROOT, WORKTREE_BRANCH, WORKTREE_ROOT } from "./paths";
+import { PROJECT_BRANCH, PROJECT_ROOT, SCRATCH_ROOT, WORKTREE_BRANCH, WORKTREE_ROOT } from "./paths";
 
 /** A nested repository living inside the demo project (monorepo-style). */
 export const NESTED_REPO_ROOT = `${PROJECT_ROOT}/examples/aiti-vite-demo`;
@@ -292,6 +292,15 @@ REPO_STATES.set(PROJECT_ROOT, initialState(PROJECT_ROOT, MAIN_COMMITS, PROJECT_B
 ], [2, 1]));
 
 REPO_STATES.set(WORKTREE_ROOT, initialState(WORKTREE_ROOT, MAIN_COMMITS, WORKTREE_BRANCH, [], null));
+
+/* The CodeHub repo workspace's demo clone (/pi-cwd-20260918/pi-web-demo): a
+ * checkout of the fictional GitHub repo with two local edits, so the
+ * workspace's Local tab shows branch / dirty files / ahead-behind instead of
+ * em-dashes. */
+REPO_STATES.set(`${SCRATCH_ROOT}/pi-web-demo`, initialState(`${SCRATCH_ROOT}/pi-web-demo`, MAIN_COMMITS, "main", [
+  { xy: " M", path: "components/ExtSlots.tsx" },
+  { xy: "??", path: "docs/fixture-layout.md" },
+], [0, 3]));
 
 REPO_STATES.set(NESTED_REPO_ROOT, initialState(NESTED_REPO_ROOT, NESTED_COMMITS, "main", [
   { xy: " M", path: "index.html" },

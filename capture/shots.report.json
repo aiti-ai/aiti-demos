@@ -1,0 +1,1811 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-19T08:58:43.478Z",
+  "entries": {
+    "home/hero:zh": {
+      "id": "home/hero",
+      "lang": "zh",
+      "file": "zh/home/hero.png",
+      "bytes": 222497,
+      "sha256": "e81946af19a08586e08a99ecdb8bec750f35178ebc89c1b22540e1507de48ff0",
+      "capturedAt": "2026-12-18T15:30:23.408Z",
+      "env": "demo"
+    },
+    "home/hero:en": {
+      "id": "home/hero",
+      "lang": "en",
+      "file": "en/home/hero.png",
+      "bytes": 193034,
+      "sha256": "026b9fa29fd27357131a9b23e0694df1da67bedd366762a8afa1a7bf587d8a1b",
+      "capturedAt": "2026-12-18T15:30:27.099Z",
+      "env": "demo"
+    },
+    "extensions/README:zh": {
+      "id": "extensions/README",
+      "lang": "zh",
+      "file": "zh/extensions/README.png",
+      "bytes": 83333,
+      "sha256": "cc21940732961316a5ad30f9587294df111089af68bc1724a09e1a278dc3d049",
+      "capturedAt": "2026-12-18T15:31:09.648Z",
+      "env": "demo"
+    },
+    "extensions/README:en": {
+      "id": "extensions/README",
+      "lang": "en",
+      "file": "en/extensions/README.png",
+      "bytes": 78382,
+      "sha256": "b22b4148f991510126b40fc1f091c2ab909f12c601f9337ca888657b12288cda",
+      "capturedAt": "2026-12-18T15:31:14.106Z",
+      "env": "demo"
+    },
+    "extensions/session-manager:zh": {
+      "id": "extensions/session-manager",
+      "lang": "zh",
+      "file": "zh/extensions/session-manager.png",
+      "bytes": 67564,
+      "sha256": "7f68ab1b3e6b425517faec897674976e6acacff4217f35c143bdc2046fc02177",
+      "capturedAt": "2026-12-18T15:31:17.796Z",
+      "env": "demo"
+    },
+    "extensions/session-manager:en": {
+      "id": "extensions/session-manager",
+      "lang": "en",
+      "file": "en/extensions/session-manager.png",
+      "bytes": 60574,
+      "sha256": "135ac6ab699ad8180972074258a6344ebb3f8c4d74bbb600619108091616babb",
+      "capturedAt": "2026-12-18T15:31:21.493Z",
+      "env": "demo"
+    },
+    "guide/quick-start-main:zh": {
+      "id": "guide/quick-start-main",
+      "lang": "zh",
+      "file": "zh/guide/quick-start-main.png",
+      "bytes": 219207,
+      "sha256": "c57f8021f1b3983b7ece5f3ff89bcd71d30ccea3ca6b48813fab8b9bd26071ab",
+      "capturedAt": "2026-12-18T15:30:32.288Z",
+      "env": "demo"
+    },
+    "guide/quick-start-main:en": {
+      "id": "guide/quick-start-main",
+      "lang": "en",
+      "file": "en/guide/quick-start-main.png",
+      "bytes": 192205,
+      "sha256": "eff743dbfbf0d37ed7eec3f2e7813efb6a4b8432d9e947a13bf24dfa97749283",
+      "capturedAt": "2026-12-18T15:30:36.613Z",
+      "env": "demo"
+    },
+    "guide/quick-start-model-picker:zh": {
+      "id": "guide/quick-start-model-picker",
+      "lang": "zh",
+      "file": "zh/guide/quick-start-model-picker.png",
+      "bytes": 16147,
+      "sha256": "a5be5ca1d2c991c9210e0e779d81f3f0a87664b8afc5b7ee265957bf39d408e6",
+      "capturedAt": "2026-12-18T15:30:40.950Z",
+      "env": "demo"
+    },
+    "guide/quick-start-model-picker:en": {
+      "id": "guide/quick-start-model-picker",
+      "lang": "en",
+      "file": "en/guide/quick-start-model-picker.png",
+      "bytes": 17408,
+      "sha256": "949f1141f918d648325f2a01f0580935d00265b56042182debcbb09ac0545744",
+      "capturedAt": "2026-12-18T15:30:45.609Z",
+      "env": "demo"
+    },
+    "guide/quick-start-first-chat:zh": {
+      "id": "guide/quick-start-first-chat",
+      "lang": "zh",
+      "file": "zh/guide/quick-start-first-chat.png",
+      "bytes": 229360,
+      "sha256": "c08d30189c09849dfd124d988882b9ae8418fd8f35f175fc26cff4af19fcb34f",
+      "capturedAt": "2026-12-18T15:30:50.427Z",
+      "env": "demo"
+    },
+    "guide/quick-start-first-chat:en": {
+      "id": "guide/quick-start-first-chat",
+      "lang": "en",
+      "file": "en/guide/quick-start-first-chat.png",
+      "bytes": 187325,
+      "sha256": "b45f8c4cb02ef8de33a75ee8f352cbdaab787eb02c196cf59d88fea0f2177e12",
+      "capturedAt": "2026-12-18T15:30:55.093Z",
+      "env": "demo"
+    },
+    "guide/install-first-run:zh": {
+      "id": "guide/install-first-run",
+      "lang": "zh",
+      "file": "zh/guide/install-first-run.png",
+      "bytes": 45744,
+      "sha256": "4878184f9316c463e9594136dcd9518bc3c1cc40fe9b62b77c6b336afa694d2a",
+      "capturedAt": "2026-12-18T15:31:00.141Z",
+      "env": "demo"
+    },
+    "guide/install-first-run:en": {
+      "id": "guide/install-first-run",
+      "lang": "en",
+      "file": "en/guide/install-first-run.png",
+      "bytes": 45102,
+      "sha256": "c21b5a19eda2ce42c4bb3b2d9cca0fd1012df268a292eac3c7bf3cad702e596b",
+      "capturedAt": "2026-12-18T15:31:05.141Z",
+      "env": "demo"
+    },
+    "guide/features-multi-agent:zh": {
+      "id": "guide/features-multi-agent",
+      "lang": "zh",
+      "file": "zh/guide/features-multi-agent.png",
+      "bytes": 214479,
+      "sha256": "6d97ce832e228af7f63987f65d94578ec1dc8e275f2a05bbd4a0c21ad94fbdcb",
+      "capturedAt": "2026-12-18T15:31:26.020Z",
+      "env": "demo"
+    },
+    "guide/features-multi-agent:en": {
+      "id": "guide/features-multi-agent",
+      "lang": "en",
+      "file": "en/guide/features-multi-agent.png",
+      "bytes": 183703,
+      "sha256": "d59f834a2ae2c178e48429204710e064243a2b4d8e0b5e9e76a44869d24d7960",
+      "capturedAt": "2026-12-18T15:31:30.643Z",
+      "env": "demo"
+    },
+    "guide/features-detached:zh": {
+      "id": "guide/features-detached",
+      "lang": "zh",
+      "file": "zh/guide/features-detached.png",
+      "status": "failed",
+      "error": "locator.waitFor: Timeout 20000ms exceeded."
+    },
+    "guide/features-detached:en": {
+      "id": "guide/features-detached",
+      "lang": "en",
+      "file": "en/guide/features-detached.png",
+      "status": "failed",
+      "error": "locator.waitFor: Timeout 20000ms exceeded."
+    },
+    "guide/mcp-server:zh": {
+      "id": "guide/mcp-server",
+      "lang": "zh",
+      "file": "zh/guide/mcp-server.png",
+      "bytes": 23736,
+      "sha256": "97b9f0b353f7da7cea9d99e976f0f45db56c28d52785b6d461e30af0f0de8cae",
+      "capturedAt": "2026-12-18T12:31:47.404Z",
+      "env": "demo"
+    },
+    "guide/mcp-server:en": {
+      "id": "guide/mcp-server",
+      "lang": "en",
+      "file": "en/guide/mcp-server.png",
+      "bytes": 21743,
+      "sha256": "e142a348855feb4a044525596d3db96a998cb1c58cac05ed7bbbc8e578f5a9e0",
+      "capturedAt": "2026-12-18T12:31:58.053Z",
+      "env": "demo"
+    },
+    "products/app-center:zh": {
+      "id": "products/app-center",
+      "lang": "zh",
+      "file": "zh/products/app-center.png",
+      "bytes": 236014,
+      "sha256": "4cb3a26684f42635f3ce34af0eadec0042e461d1d13e170431f48312d086491c",
+      "capturedAt": "2026-12-18T15:32:21.618Z",
+      "env": "demo"
+    },
+    "products/app-center:en": {
+      "id": "products/app-center",
+      "lang": "en",
+      "file": "en/products/app-center.png",
+      "bytes": 211683,
+      "sha256": "9cbebc8a59be528d202beae48a8796f18c86ae4138bee054aefa1f334cf6c761",
+      "capturedAt": "2026-12-18T15:32:26.187Z",
+      "env": "demo"
+    },
+    "extensions/aiti-cmd:zh": {
+      "id": "extensions/aiti-cmd",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-cmd.png",
+      "bytes": 43935,
+      "sha256": "acee19ccd813c0009b6ee8fd49d089233bcde007f78888f0649eeaa60aa81576",
+      "capturedAt": "2026-12-19T03:13:22.274Z",
+      "env": "demo"
+    },
+    "extensions/aiti-cmd:en": {
+      "id": "extensions/aiti-cmd",
+      "lang": "en",
+      "file": "en/extensions/aiti-cmd.png",
+      "bytes": 42492,
+      "sha256": "8d56380aae906942f4912e2039d84290d3b3f7f9f34de51217981fd7f823c853",
+      "capturedAt": "2026-12-19T03:12:00.336Z",
+      "env": "demo"
+    },
+    "extensions/aiti-agent-badge:zh": {
+      "id": "extensions/aiti-agent-badge",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-agent-badge.png",
+      "bytes": 26367,
+      "sha256": "e1fd04ff7a028a9caaaa78f2fb33bfcbe28e027b970a2eb44a89669b0feacc91",
+      "capturedAt": "2026-12-18T12:43:44.374Z",
+      "env": "demo"
+    },
+    "extensions/aiti-agent-badge:en": {
+      "id": "extensions/aiti-agent-badge",
+      "lang": "en",
+      "file": "en/extensions/aiti-agent-badge.png",
+      "bytes": 24400,
+      "sha256": "7a0aaff60e4b0bcf2f1a29e08dbab8dbe913f88e44e026876ef2276e9b492cc4",
+      "capturedAt": "2026-12-18T12:43:55.808Z",
+      "env": "demo"
+    },
+    "extensions/aiti-agent-manager:zh": {
+      "id": "extensions/aiti-agent-manager",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-agent-manager.png",
+      "bytes": 23573,
+      "sha256": "0bf31226532eed93ced2be5f952dab66a8da67b2554d9056e26a8cf158c5f8cd",
+      "capturedAt": "2026-12-18T15:33:23.601Z",
+      "env": "demo"
+    },
+    "extensions/aiti-agent-manager:en": {
+      "id": "extensions/aiti-agent-manager",
+      "lang": "en",
+      "file": "en/extensions/aiti-agent-manager.png",
+      "bytes": 20740,
+      "sha256": "f4aa495c42997e6df013254a91dc4bb2b4d5fa430bcea89a6dd72606c584e7c5",
+      "capturedAt": "2026-12-18T15:33:29.659Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ai-input:zh": {
+      "id": "extensions/aiti-ai-input",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-ai-input.png",
+      "bytes": 39938,
+      "sha256": "56254a89c73003a88187bc804b526a7e58f078e08e8090545fe9498f1d61fe08",
+      "capturedAt": "2026-12-19T00:53:16.094Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ai-input:en": {
+      "id": "extensions/aiti-ai-input",
+      "lang": "en",
+      "file": "en/extensions/aiti-ai-input.png",
+      "bytes": 32224,
+      "sha256": "3592547c1816b43c24a609ac850c134545b312d2b746eb72eb722e1330d48f97",
+      "capturedAt": "2026-12-19T00:53:21.676Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ai-schedule:zh": {
+      "id": "extensions/aiti-ai-schedule",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-ai-schedule.png",
+      "bytes": 88916,
+      "sha256": "3f4ea246c980f074594880515cef727bba7aecfc615c52e872d5baa28d2422db",
+      "capturedAt": "2026-12-18T15:33:35.873Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ai-schedule:en": {
+      "id": "extensions/aiti-ai-schedule",
+      "lang": "en",
+      "file": "en/extensions/aiti-ai-schedule.png",
+      "bytes": 71595,
+      "sha256": "e296949fed53b076ca965714e7c6ebd4933c13e034689c08c36c1867fe7551ab",
+      "capturedAt": "2026-12-18T15:33:42.102Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ai-speek:zh": {
+      "id": "extensions/aiti-ai-speek",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-ai-speek.png",
+      "bytes": 67746,
+      "sha256": "fac315d86f78b6b9ad4932d5f4eb67185a8ba4f1ca295c14ed579e06611661c4",
+      "capturedAt": "2026-12-18T15:56:33.480Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ai-speek:en": {
+      "id": "extensions/aiti-ai-speek",
+      "lang": "en",
+      "file": "en/extensions/aiti-ai-speek.png",
+      "bytes": 60403,
+      "sha256": "a6a1a0f68838e55934aea8f3e177ec5acbdd854c06b451b8b3cf54399a8c973c",
+      "capturedAt": "2026-12-18T15:56:42.493Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ai-usage:zh": {
+      "id": "extensions/aiti-ai-usage",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-ai-usage.png",
+      "bytes": 87597,
+      "sha256": "b17b28396b528c92fbe3d5294d35725b5f5bcecb7289a643613082e95b3cbfe8",
+      "capturedAt": "2026-12-18T15:32:32.502Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ai-usage:en": {
+      "id": "extensions/aiti-ai-usage",
+      "lang": "en",
+      "file": "en/extensions/aiti-ai-usage.png",
+      "bytes": 77781,
+      "sha256": "a56cce7d2b1e8998df457f83a671d8c5ba2882fd06ae7de095db2c7d2613ba25",
+      "capturedAt": "2026-12-18T15:32:38.600Z",
+      "env": "demo"
+    },
+    "extensions/aiti-app-center:zh": {
+      "id": "extensions/aiti-app-center",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-app-center.png",
+      "bytes": 25813,
+      "sha256": "ce4a53b2238aac75943e8b0a9f8afecad074bcf96e4b0baac86fd1cc25726bb2",
+      "capturedAt": "2026-12-18T12:45:51.022Z",
+      "env": "demo"
+    },
+    "extensions/aiti-app-center:en": {
+      "id": "extensions/aiti-app-center",
+      "lang": "en",
+      "file": "en/extensions/aiti-app-center.png",
+      "bytes": 23713,
+      "sha256": "0cf86b3b4b721e355d561082ef087d222be0be747cb9269441098919440c9aff",
+      "capturedAt": "2026-12-18T12:46:02.286Z",
+      "env": "demo"
+    },
+    "extensions/aiti-append-system:zh": {
+      "id": "extensions/aiti-append-system",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-append-system.png",
+      "bytes": 31677,
+      "sha256": "fee67c6c309200a4809ad3dca8a7a6889e710f713dd6693961901d8e30837040",
+      "capturedAt": "2026-12-19T03:10:42.020Z",
+      "env": "demo"
+    },
+    "extensions/aiti-append-system:en": {
+      "id": "extensions/aiti-append-system",
+      "lang": "en",
+      "file": "en/extensions/aiti-append-system.png",
+      "bytes": 31307,
+      "sha256": "0a3e306060784f1ca1e7aef572a246a60d088bc4be61f660075f825c6b9e28e9",
+      "capturedAt": "2026-12-19T03:10:48.132Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ark-usage:zh": {
+      "id": "extensions/aiti-ark-usage",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-ark-usage.png",
+      "bytes": 129134,
+      "sha256": "4f53c81bf4fd482af9f71499bbfb476600791de83f2e25d05004c5adca411bd8",
+      "capturedAt": "2026-12-19T05:53:26.504Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ark-usage:en": {
+      "id": "extensions/aiti-ark-usage",
+      "lang": "en",
+      "file": "en/extensions/aiti-ark-usage.png",
+      "bytes": 129077,
+      "sha256": "6b322a9631d8a38c281a258c913e8e117b491d701afc99d7affac320996986ef",
+      "capturedAt": "2026-12-19T08:10:17.542Z",
+      "env": "demo"
+    },
+    "extensions/aiti-attach-agent:zh": {
+      "id": "extensions/aiti-attach-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-attach-agent.png",
+      "bytes": 27145,
+      "sha256": "1dc8db68db6d7bbd522bb14950700f0a62fd89c29465dfadc2a2fb0afe4021af",
+      "capturedAt": "2026-12-18T12:46:56.184Z",
+      "env": "demo"
+    },
+    "extensions/aiti-attach-agent:en": {
+      "id": "extensions/aiti-attach-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-attach-agent.png",
+      "bytes": 25168,
+      "sha256": "874fa7ca25878183f4af994626fbc800345c1033b5b877a0a78f8b9f052eb8dc",
+      "capturedAt": "2026-12-18T12:47:07.803Z",
+      "env": "demo"
+    },
+    "extensions/aiti-backup:zh": {
+      "id": "extensions/aiti-backup",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-backup.png",
+      "bytes": 27253,
+      "sha256": "6e2955df228ccbb59a59e310ab42a6f7f5c48a091b78810ce3d74ccc446e8aef",
+      "capturedAt": "2026-12-18T12:47:17.733Z",
+      "env": "demo"
+    },
+    "extensions/aiti-backup:en": {
+      "id": "extensions/aiti-backup",
+      "lang": "en",
+      "file": "en/extensions/aiti-backup.png",
+      "bytes": 25167,
+      "sha256": "576d6cfefd160b07a471604dd125f24ae2f7a055dcde94bc4f5d55b96a50dc9f",
+      "capturedAt": "2026-12-18T12:47:28.449Z",
+      "env": "demo"
+    },
+    "extensions/aiti-bridge-probe:zh": {
+      "id": "extensions/aiti-bridge-probe",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-bridge-probe.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/aiti-bridge-probe:en": {
+      "id": "extensions/aiti-bridge-probe",
+      "lang": "en",
+      "file": "en/extensions/aiti-bridge-probe.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/aiti-channels:zh": {
+      "id": "extensions/aiti-channels",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-channels.png",
+      "bytes": 64098,
+      "sha256": "06f06539715d9a10601efeb65f42911ff2cacc7483cc1c0dad82f753b4b27aaf",
+      "capturedAt": "2026-12-18T15:34:40.729Z",
+      "env": "demo"
+    },
+    "extensions/aiti-channels:en": {
+      "id": "extensions/aiti-channels",
+      "lang": "en",
+      "file": "en/extensions/aiti-channels.png",
+      "bytes": 62486,
+      "sha256": "6f98f89ced25b7a61af5dff01573eddf7c11dfc674b98aa647e4a9072ce413ba",
+      "capturedAt": "2026-12-18T15:34:47.161Z",
+      "env": "demo"
+    },
+    "extensions/aiti-claude-code-agent:zh": {
+      "id": "extensions/aiti-claude-code-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-claude-code-agent.png",
+      "bytes": 24797,
+      "sha256": "d7fbb3c3ff4c743fb181c022ded2e9bae8516d41454167864a8d31252e0e900d",
+      "capturedAt": "2026-12-19T06:12:33.710Z",
+      "env": "demo"
+    },
+    "extensions/aiti-claude-code-agent:en": {
+      "id": "extensions/aiti-claude-code-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-claude-code-agent.png",
+      "bytes": 25088,
+      "sha256": "90efcc33220e44f48836b79144adbbab47b5bdae36795516d35cf26040f701c6",
+      "capturedAt": "2026-12-19T06:12:38.692Z",
+      "env": "demo"
+    },
+    "extensions/aiti-cmd-log:zh": {
+      "id": "extensions/aiti-cmd-log",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-cmd-log.png",
+      "bytes": 43474,
+      "sha256": "e846dcbe9a2db48a935d525d321248c2677918f45b67c5cf52f33cec5f8a955a",
+      "capturedAt": "2026-12-18T15:41:22.296Z",
+      "env": "demo"
+    },
+    "extensions/aiti-cmd-log:en": {
+      "id": "extensions/aiti-cmd-log",
+      "lang": "en",
+      "file": "en/extensions/aiti-cmd-log.png",
+      "bytes": 41118,
+      "sha256": "b410ed3ae96e0fd7c73888e9cfedbd40e573ef1d019a61b3f2cfbffae985df40",
+      "capturedAt": "2026-12-18T15:41:28.746Z",
+      "env": "demo"
+    },
+    "extensions/aiti-codebuddy-agent:zh": {
+      "id": "extensions/aiti-codebuddy-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-codebuddy-agent.png",
+      "bytes": 25633,
+      "sha256": "8d05bceb4aae627bccc0e00967c34a95839cb9b3a43f02121a1db4ffdff12359",
+      "capturedAt": "2026-12-19T06:14:21.872Z",
+      "env": "demo"
+    },
+    "extensions/aiti-codebuddy-agent:en": {
+      "id": "extensions/aiti-codebuddy-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-codebuddy-agent.png",
+      "bytes": 25891,
+      "sha256": "e3d878dc87899f7c3901f52058a3960a5c635ecece0f59f21b7fb0f1a5670399",
+      "capturedAt": "2026-12-19T06:14:26.654Z",
+      "env": "demo"
+    },
+    "extensions/aiti-codehub:zh": {
+      "id": "extensions/aiti-codehub",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-codehub.png",
+      "bytes": 44978,
+      "sha256": "6e784e65aa255f188aeee853ae923123468d6c0db879674e1f087373729e2c70",
+      "capturedAt": "2026-12-18T15:57:34.767Z",
+      "env": "demo"
+    },
+    "extensions/aiti-codehub:en": {
+      "id": "extensions/aiti-codehub",
+      "lang": "en",
+      "file": "en/extensions/aiti-codehub.png",
+      "bytes": 45062,
+      "sha256": "1313d18f824bcee14db7773cedd0a6ef9a07455720c23da92d0b33c41d650068",
+      "capturedAt": "2026-12-18T15:57:43.750Z",
+      "env": "demo"
+    },
+    "extensions/aiti-codehub-joplin:zh": {
+      "id": "extensions/aiti-codehub-joplin",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-codehub-joplin.png",
+      "bytes": 75138,
+      "sha256": "77cee2e8181f2f68e96c32e679fd88ef2803fd83f21cbfa9f2c3cc70fe4218b9",
+      "capturedAt": "2026-12-19T06:34:34.799Z",
+      "env": "demo"
+    },
+    "extensions/aiti-codehub-joplin:en": {
+      "id": "extensions/aiti-codehub-joplin",
+      "lang": "en",
+      "file": "en/extensions/aiti-codehub-joplin.png",
+      "bytes": 77263,
+      "sha256": "91f98a896a67f9a2defb2d6e2b04f6f49d76de380cc1cc07e78d5e9e0fa3e129",
+      "capturedAt": "2026-12-19T06:34:42.336Z",
+      "env": "demo"
+    },
+    "extensions/aiti-codex-agent:zh": {
+      "id": "extensions/aiti-codex-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-codex-agent.png",
+      "bytes": 24092,
+      "sha256": "ea8ced69fd14a9c4c81b9ed2a71c98bdb40fbcbe75c302ebcea96c5183bdcb4d",
+      "capturedAt": "2026-12-19T06:12:44.042Z",
+      "env": "demo"
+    },
+    "extensions/aiti-codex-agent:en": {
+      "id": "extensions/aiti-codex-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-codex-agent.png",
+      "bytes": 24482,
+      "sha256": "81e25b8183bb6308e11bfbecf74e520d2b914947152802fbbbd329c5cfe7d1f6",
+      "capturedAt": "2026-12-19T06:12:48.740Z",
+      "env": "demo"
+    },
+    "extensions/aiti-configs:zh": {
+      "id": "extensions/aiti-configs",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-configs.png",
+      "bytes": 238259,
+      "sha256": "e470261173e31b7fc9f83f04ff06e6b475c566c424d7087a09115b5d9c5a315a",
+      "capturedAt": "2026-12-18T21:01:18.257Z",
+      "env": "demo"
+    },
+    "extensions/aiti-configs:en": {
+      "id": "extensions/aiti-configs",
+      "lang": "en",
+      "file": "en/extensions/aiti-configs.png",
+      "bytes": 179352,
+      "sha256": "9d1ca3f686171a302449fd8502f285c24194b4138fd033dbf5f00703d40faa5e",
+      "capturedAt": "2026-12-18T21:01:24.177Z",
+      "env": "demo"
+    },
+    "extensions/aiti-containers:zh": {
+      "id": "extensions/aiti-containers",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-containers.png",
+      "bytes": 49149,
+      "sha256": "e6efdc74cdc9b8071714f547beb748f4cbeb71d7f9e13c2e8d266bc7cfaf0952",
+      "capturedAt": "2026-12-18T15:39:59.583Z",
+      "env": "demo"
+    },
+    "extensions/aiti-containers:en": {
+      "id": "extensions/aiti-containers",
+      "lang": "en",
+      "file": "en/extensions/aiti-containers.png",
+      "bytes": 49446,
+      "sha256": "f51f18746e8f64ad94a2ef88267933fa9b93cb04a75fb83b29d2e2412a9c4288",
+      "capturedAt": "2026-12-18T15:40:05.952Z",
+      "env": "demo"
+    },
+    "extensions/aiti-cpu-meter:zh": {
+      "id": "extensions/aiti-cpu-meter",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-cpu-meter.png",
+      "bytes": 37360,
+      "sha256": "f78c8615bfafa3b641a3d31bfbb8801e1b742dce8610bee4ef5f8b0fcee6f34f",
+      "capturedAt": "2026-12-19T03:12:35.281Z",
+      "env": "demo"
+    },
+    "extensions/aiti-cpu-meter:en": {
+      "id": "extensions/aiti-cpu-meter",
+      "lang": "en",
+      "file": "en/extensions/aiti-cpu-meter.png",
+      "bytes": 33751,
+      "sha256": "c961d3ed8b80d56b4d1379ef1468db6a8f34c9dbed914065134113d0c32650ed",
+      "capturedAt": "2026-12-19T03:12:45.599Z",
+      "env": "demo"
+    },
+    "extensions/aiti-crash-fatal:zh": {
+      "id": "extensions/aiti-crash-fatal",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-crash-fatal.png",
+      "bytes": 27642,
+      "sha256": "162897c9be0d11b093d75f237c6d40cacae494b933a34cc5a33c153012f35bfd",
+      "capturedAt": "2026-12-18T12:53:24.069Z",
+      "env": "demo"
+    },
+    "extensions/aiti-crash-fatal:en": {
+      "id": "extensions/aiti-crash-fatal",
+      "lang": "en",
+      "file": "en/extensions/aiti-crash-fatal.png",
+      "bytes": 24333,
+      "sha256": "213b589b6315bae00e893b092209018f2532ead3dd21b76c6a3e2a768ddd7810",
+      "capturedAt": "2026-12-18T12:53:35.486Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ctx-meter:zh": {
+      "id": "extensions/aiti-ctx-meter",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-ctx-meter.png",
+      "bytes": 79324,
+      "sha256": "53e51f2f696ec737ffe250614f73e362f483d0ff1d9ab86275243778f3b85f4d",
+      "capturedAt": "2026-12-19T01:23:02.280Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ctx-meter:en": {
+      "id": "extensions/aiti-ctx-meter",
+      "lang": "en",
+      "file": "en/extensions/aiti-ctx-meter.png",
+      "bytes": 78896,
+      "sha256": "dbebed592354b5475422efa8321dcfdb73bf78b41831e088e92674d548ce9929",
+      "capturedAt": "2026-12-19T01:23:07.565Z",
+      "env": "demo"
+    },
+    "extensions/aiti-cursor-agent:zh": {
+      "id": "extensions/aiti-cursor-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-cursor-agent.png",
+      "bytes": 24135,
+      "sha256": "b07d269722fa7fcb4efc2f032d03497311f68cb23b882bdd7177238d331dd2de",
+      "capturedAt": "2026-12-19T06:17:30.364Z",
+      "env": "demo"
+    },
+    "extensions/aiti-cursor-agent:en": {
+      "id": "extensions/aiti-cursor-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-cursor-agent.png",
+      "bytes": 24414,
+      "sha256": "0e86c2467df1b863fc61ab880e9d4ad10e49e71594476e1dccb1fb22e1c33929",
+      "capturedAt": "2026-12-19T06:17:35.646Z",
+      "env": "demo"
+    },
+    "extensions/aiti-custom-agent:zh": {
+      "id": "extensions/aiti-custom-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-custom-agent.png",
+      "bytes": 37124,
+      "sha256": "5fa0ab084dcae94257765bc60ad749dc2c9fd50d228dfd2bf0d73bf48d8f3ec3",
+      "capturedAt": "2026-12-19T03:10:55.723Z",
+      "env": "demo"
+    },
+    "extensions/aiti-custom-agent:en": {
+      "id": "extensions/aiti-custom-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-custom-agent.png",
+      "bytes": 33833,
+      "sha256": "ffe49ca430825549db235c193be2330995f647359282d6ce5d7660f55bccb795",
+      "capturedAt": "2026-12-19T03:11:07.315Z",
+      "env": "demo"
+    },
+    "extensions/aiti-debug-inject:zh": {
+      "id": "extensions/aiti-debug-inject",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-debug-inject.png",
+      "bytes": 27366,
+      "sha256": "67a04c771f76df0fad892fcf05dd8c152d4d4f0b3afeb83e3e516ff06f2869c5",
+      "capturedAt": "2026-12-18T12:54:49.882Z",
+      "env": "demo"
+    },
+    "extensions/aiti-debug-inject:en": {
+      "id": "extensions/aiti-debug-inject",
+      "lang": "en",
+      "file": "en/extensions/aiti-debug-inject.png",
+      "bytes": 25049,
+      "sha256": "74d05c9e72d48fedb965e78e6d90f9794c4c30b0b88e7aa06188397bab3a0772",
+      "capturedAt": "2026-12-18T12:54:59.847Z",
+      "env": "demo"
+    },
+    "extensions/aiti-devtools:zh": {
+      "id": "extensions/aiti-devtools",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-devtools.png",
+      "bytes": 173339,
+      "sha256": "b7fe735c53685d7daea3e21bf9574d0edcb7bb5cfa514acc69a64380ff9d130c",
+      "capturedAt": "2026-12-18T21:00:42.611Z",
+      "env": "demo"
+    },
+    "extensions/aiti-devtools:en": {
+      "id": "extensions/aiti-devtools",
+      "lang": "en",
+      "file": "en/extensions/aiti-devtools.png",
+      "bytes": 161661,
+      "sha256": "61934472d4472ece3c767d90c4a0d3d11aa13288800e5e2a3137d515bd1cee26",
+      "capturedAt": "2026-12-18T21:00:48.614Z",
+      "env": "demo"
+    },
+    "extensions/aiti-doc-center:zh": {
+      "id": "extensions/aiti-doc-center",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-doc-center.png",
+      "bytes": 88309,
+      "sha256": "ac8ce40117f4e9714a5df779be1ccf89ab4d416a801a4d37bf9086342e70b025",
+      "capturedAt": "2026-12-18T15:32:45.587Z",
+      "env": "demo"
+    },
+    "extensions/aiti-doc-center:en": {
+      "id": "extensions/aiti-doc-center",
+      "lang": "en",
+      "file": "en/extensions/aiti-doc-center.png",
+      "bytes": 86465,
+      "sha256": "407b8e4b4a266cfcd31e5eb3844eeebef0f58b74eb626dccd176a7172ccf475d",
+      "capturedAt": "2026-12-18T15:32:52.038Z",
+      "env": "demo"
+    },
+    "extensions/aiti-draft-keeper:zh": {
+      "id": "extensions/aiti-draft-keeper",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-draft-keeper.png",
+      "bytes": 16918,
+      "sha256": "e070f1d7c482ce412e310abe226dca6cedeb2789e221e5fc8c5e17b53619992e",
+      "capturedAt": "2026-12-19T00:48:23.126Z",
+      "env": "demo"
+    },
+    "extensions/aiti-draft-keeper:en": {
+      "id": "extensions/aiti-draft-keeper",
+      "lang": "en",
+      "file": "en/extensions/aiti-draft-keeper.png",
+      "bytes": 16715,
+      "sha256": "7bc1d049a61a31d920c823b3f76f3605e0aef0c0708d5978132ed7f048abff39",
+      "capturedAt": "2026-12-19T00:48:31.544Z",
+      "env": "demo"
+    },
+    "extensions/aiti-echo-agent:zh": {
+      "id": "extensions/aiti-echo-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-echo-agent.png",
+      "bytes": 26839,
+      "sha256": "e89124f678f24a2454a4c302c6b22e951775ecc76713ad3f0a3738e069252229",
+      "capturedAt": "2026-12-18T12:56:12.080Z",
+      "env": "demo"
+    },
+    "extensions/aiti-echo-agent:en": {
+      "id": "extensions/aiti-echo-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-echo-agent.png",
+      "bytes": 24943,
+      "sha256": "2eafbeaadb626ae0de6faa1284ffd7ceacf532779a01b72ba2f50245dd535ce5",
+      "capturedAt": "2026-12-18T12:56:22.261Z",
+      "env": "demo"
+    },
+    "extensions/aiti-editor:zh": {
+      "id": "extensions/aiti-editor",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-editor.png",
+      "bytes": 81627,
+      "sha256": "c806e00a5eacecd9551b8d7bbd28a6c66b93df7978c84f14e15dd3a20cb69f64",
+      "capturedAt": "2026-12-18T21:31:04.511Z",
+      "env": "demo"
+    },
+    "extensions/aiti-editor:en": {
+      "id": "extensions/aiti-editor",
+      "lang": "en",
+      "file": "en/extensions/aiti-editor.png",
+      "bytes": 81212,
+      "sha256": "bd43153d3f7a48d0cb0fec5020c7568f76dd89914ef723e5bfec6ecb04bb09e8",
+      "capturedAt": "2026-12-18T21:31:09.949Z",
+      "env": "demo"
+    },
+    "extensions/aiti-event-bus:zh": {
+      "id": "extensions/aiti-event-bus",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-event-bus.png",
+      "bytes": 26793,
+      "sha256": "b01e6a1fc6acbf1fee2ed6f79a54cb4859bbe34be93ae02a563c94f96b699a68",
+      "capturedAt": "2026-12-18T12:56:55.060Z",
+      "env": "demo"
+    },
+    "extensions/aiti-event-bus:en": {
+      "id": "extensions/aiti-event-bus",
+      "lang": "en",
+      "file": "en/extensions/aiti-event-bus.png",
+      "bytes": 24168,
+      "sha256": "6d58b55a36e5721672324bb36589196dee87887bf898f3df37d1e614221d418b",
+      "capturedAt": "2026-12-18T12:57:04.695Z",
+      "env": "demo"
+    },
+    "extensions/aiti-extman:zh": {
+      "id": "extensions/aiti-extman",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-extman.png",
+      "bytes": 28054,
+      "sha256": "426dcb918c61d5e77993a64f858cc483dc6e0cfa1ad1352c905bec2d4f044275",
+      "capturedAt": "2026-12-18T12:57:14.860Z",
+      "env": "demo"
+    },
+    "extensions/aiti-extman:en": {
+      "id": "extensions/aiti-extman",
+      "lang": "en",
+      "file": "en/extensions/aiti-extman.png",
+      "bytes": 25934,
+      "sha256": "b2584649f0111626d81a3b67fcdfc3cba6d7e99242e03cbf8640dbc95480c489",
+      "capturedAt": "2026-12-18T12:57:25.143Z",
+      "env": "demo"
+    },
+    "extensions/aiti-feedback:zh": {
+      "id": "extensions/aiti-feedback",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-feedback.png",
+      "bytes": 53088,
+      "sha256": "58860cc4da4b05914c51417ab1f388ea0716beb3db095d353590192a1a7df142",
+      "capturedAt": "2026-12-18T15:56:49.239Z",
+      "env": "demo"
+    },
+    "extensions/aiti-feedback:en": {
+      "id": "extensions/aiti-feedback",
+      "lang": "en",
+      "file": "en/extensions/aiti-feedback.png",
+      "bytes": 52645,
+      "sha256": "840afd6dbe686085b9d3e1a9d53816f1a68b808cccf1bc95f005ffe2e35771cf",
+      "capturedAt": "2026-12-18T15:56:58.365Z",
+      "env": "demo"
+    },
+    "extensions/aiti-float:zh": {
+      "id": "extensions/aiti-float",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-float.png",
+      "bytes": 8438,
+      "sha256": "4c8d2e95cd3f7e0df85e8198b06f86a39914235fd3b152e4cb7d4cd3e7661d3b",
+      "capturedAt": "2026-12-19T02:23:55.090Z",
+      "env": "demo"
+    },
+    "extensions/aiti-float:en": {
+      "id": "extensions/aiti-float",
+      "lang": "en",
+      "file": "en/extensions/aiti-float.png",
+      "bytes": 8441,
+      "sha256": "b52de670b96af459c2fdfb607d32384c57c211f2fa9803e850c8660ee1fb726f",
+      "capturedAt": "2026-12-19T02:24:00.022Z",
+      "env": "demo"
+    },
+    "extensions/aiti-folder:zh": {
+      "id": "extensions/aiti-folder",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-folder.png",
+      "bytes": 232950,
+      "sha256": "9bb300c168792d02260dd7fa2bb91d3884c0f024a13b0070dad56f2c18439d39",
+      "capturedAt": "2026-12-18T20:49:56.499Z",
+      "env": "demo"
+    },
+    "extensions/aiti-folder:en": {
+      "id": "extensions/aiti-folder",
+      "lang": "en",
+      "file": "en/extensions/aiti-folder.png",
+      "bytes": 183678,
+      "sha256": "e5f5891c4e7a0bc865c598cc375a92a56581188bba43f223782cca906fc179cf",
+      "capturedAt": "2026-12-18T20:50:01.438Z",
+      "env": "demo"
+    },
+    "extensions/aiti-git-history:zh": {
+      "id": "extensions/aiti-git-history",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-git-history.png",
+      "bytes": 74602,
+      "sha256": "c2a71bcf30ff1d2b8fee9ab339ab72668ca25027b05dda48adf9beed641e3942",
+      "capturedAt": "2026-12-19T02:22:29.287Z",
+      "env": "demo"
+    },
+    "extensions/aiti-git-history:en": {
+      "id": "extensions/aiti-git-history",
+      "lang": "en",
+      "file": "en/extensions/aiti-git-history.png",
+      "bytes": 72544,
+      "sha256": "3d416d70b6896c9af1fa5c8ca2649274c653534faad457f05215e42e5c889305",
+      "capturedAt": "2026-12-19T02:22:37.351Z",
+      "env": "demo"
+    },
+    "extensions/aiti-git-ops:zh": {
+      "id": "extensions/aiti-git-ops",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-git-ops.png",
+      "bytes": 28727,
+      "sha256": "4e72358b1d9278c96db95086b094b35da3b41ba7d6c48833e67113a20e1908ce",
+      "capturedAt": "2026-12-18T12:59:16.956Z",
+      "env": "demo"
+    },
+    "extensions/aiti-git-ops:en": {
+      "id": "extensions/aiti-git-ops",
+      "lang": "en",
+      "file": "en/extensions/aiti-git-ops.png",
+      "bytes": 26645,
+      "sha256": "26445385f372afa1bdd39ed2734b56faab9129f15bb02a69bcb396a4f89c4cb4",
+      "capturedAt": "2026-12-18T12:59:28.672Z",
+      "env": "demo"
+    },
+    "extensions/aiti-git-review:zh": {
+      "id": "extensions/aiti-git-review",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-git-review.png",
+      "bytes": 40503,
+      "sha256": "22a72eff2ec24ae9ef814b21fb9aa572e5bf0e5d7bfed68d39367b4fb0147bbb",
+      "capturedAt": "2026-12-19T02:22:15.482Z",
+      "env": "demo"
+    },
+    "extensions/aiti-git-review:en": {
+      "id": "extensions/aiti-git-review",
+      "lang": "en",
+      "file": "en/extensions/aiti-git-review.png",
+      "bytes": 41231,
+      "sha256": "d9c0e19130d6722426cceced42a9edf7308ccf3fef309505b2d0002ed9ea9b31",
+      "capturedAt": "2026-12-19T02:22:23.481Z",
+      "env": "demo"
+    },
+    "extensions/aiti-git-trace:zh": {
+      "id": "extensions/aiti-git-trace",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-git-trace.png",
+      "bytes": 212099,
+      "sha256": "eea8794cec5b220bb426157ce66c7f63aa9bcc82239202d30c33a78d5a9dffe6",
+      "capturedAt": "2026-12-18T20:49:36.793Z",
+      "env": "demo"
+    },
+    "extensions/aiti-git-trace:en": {
+      "id": "extensions/aiti-git-trace",
+      "lang": "en",
+      "file": "en/extensions/aiti-git-trace.png",
+      "bytes": 195578,
+      "sha256": "ac768921c93e31a13d120bd73bd3cabf953543720aeefca79222aa03da8ed9ec",
+      "capturedAt": "2026-12-18T20:49:41.696Z",
+      "env": "demo"
+    },
+    "extensions/aiti-helper:zh": {
+      "id": "extensions/aiti-helper",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-helper.png",
+      "bytes": 61270,
+      "sha256": "a86bc18d9db52cec412fb164d8077b9158a135fa0be7a637d601ad97eeb1b5ec",
+      "capturedAt": "2026-12-19T02:22:43.185Z",
+      "env": "demo"
+    },
+    "extensions/aiti-helper:en": {
+      "id": "extensions/aiti-helper",
+      "lang": "en",
+      "file": "en/extensions/aiti-helper.png",
+      "bytes": 52290,
+      "sha256": "aec14eed8c27f10f192092ea360d6e8035c60a40646a6ac136dde16e9ed81701",
+      "capturedAt": "2026-12-19T03:28:33.060Z",
+      "env": "demo"
+    },
+    "extensions/aiti-hotkeys:zh": {
+      "id": "extensions/aiti-hotkeys",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-hotkeys.png",
+      "bytes": 48337,
+      "sha256": "7cf12e5c5b89b9d13bd1711a684265873cd27b86c08eff7c2fcb239c6f0a710d",
+      "capturedAt": "2026-12-19T02:22:56.506Z",
+      "env": "demo"
+    },
+    "extensions/aiti-hotkeys:en": {
+      "id": "extensions/aiti-hotkeys",
+      "lang": "en",
+      "file": "en/extensions/aiti-hotkeys.png",
+      "bytes": 51176,
+      "sha256": "9ac8984973ff6c074cdab2d3b7d7c9dc597ed2f41d1d21ff7ea618120a407038",
+      "capturedAt": "2026-12-19T02:23:04.722Z",
+      "env": "demo"
+    },
+    "extensions/aiti-mail:zh": {
+      "id": "extensions/aiti-mail",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-mail.png",
+      "bytes": 44516,
+      "sha256": "5a7454e66ceef76b9f0421355e72a53503727df81f88a010d4d5e67bf1eb15e2",
+      "capturedAt": "2026-12-18T15:36:27.240Z",
+      "env": "demo"
+    },
+    "extensions/aiti-mail:en": {
+      "id": "extensions/aiti-mail",
+      "lang": "en",
+      "file": "en/extensions/aiti-mail.png",
+      "bytes": 42162,
+      "sha256": "59e8179fe7e3b6d803b61544b161da1e05d4869dd7a5f058f84320d014aa3892",
+      "capturedAt": "2026-12-18T15:36:33.477Z",
+      "env": "demo"
+    },
+    "extensions/aiti-model-check:zh": {
+      "id": "extensions/aiti-model-check",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-model-check.png",
+      "bytes": 65147,
+      "sha256": "f83dc194cfeb4e05a9191ff064fd82cbed6d45f23dc4b4745d614d387ce5f58c",
+      "capturedAt": "2026-12-18T17:25:57.729Z",
+      "env": "demo"
+    },
+    "extensions/aiti-model-check:en": {
+      "id": "extensions/aiti-model-check",
+      "lang": "en",
+      "file": "en/extensions/aiti-model-check.png",
+      "bytes": 62541,
+      "sha256": "61432d7d14993c4c548adb3a893ebe0a89e64cc62859f1a7166dcb5593d54bf1",
+      "capturedAt": "2026-12-18T17:26:01.179Z",
+      "env": "demo"
+    },
+    "extensions/aiti-model-gateway:zh": {
+      "id": "extensions/aiti-model-gateway",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-model-gateway.png",
+      "bytes": 30658,
+      "sha256": "60aeb4492b2b15b759a2249e6086e626d8ff4d599d16d2b846923ed5134c9c16",
+      "capturedAt": "2026-12-18T15:32:58.342Z",
+      "env": "demo"
+    },
+    "extensions/aiti-model-gateway:en": {
+      "id": "extensions/aiti-model-gateway",
+      "lang": "en",
+      "file": "en/extensions/aiti-model-gateway.png",
+      "bytes": 30885,
+      "sha256": "e64c21a338d45920a1ed92d7d64ab5e780a8182f91c7af7e690cd6832eea048a",
+      "capturedAt": "2026-12-18T15:33:04.636Z",
+      "env": "demo"
+    },
+    "extensions/aiti-model-recent:zh": {
+      "id": "extensions/aiti-model-recent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-model-recent.png",
+      "bytes": 21357,
+      "sha256": "c0b79a48cf0afc471c87514c77b5cae406782e2ba6a08e0d6c63e8d177f7393b",
+      "capturedAt": "2026-12-19T02:23:09.911Z",
+      "env": "demo"
+    },
+    "extensions/aiti-model-recent:en": {
+      "id": "extensions/aiti-model-recent",
+      "lang": "en",
+      "file": "en/extensions/aiti-model-recent.png",
+      "bytes": 20749,
+      "sha256": "7b2dc8d079cb9df044494636ad8859ccdc8277b8fb99c741e767b0738c6aa8c6",
+      "capturedAt": "2026-12-19T02:23:14.301Z",
+      "env": "demo"
+    },
+    "extensions/aiti-model-wizard:zh": {
+      "id": "extensions/aiti-model-wizard",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-model-wizard.png",
+      "bytes": 198284,
+      "sha256": "1cbd9e36e1ed4958063a2ccb50570566262688d305fa4f85bf8e0bb5f2876f65",
+      "capturedAt": "2026-12-18T15:36:52.182Z",
+      "env": "demo"
+    },
+    "extensions/aiti-model-wizard:en": {
+      "id": "extensions/aiti-model-wizard",
+      "lang": "en",
+      "file": "en/extensions/aiti-model-wizard.png",
+      "bytes": 182335,
+      "sha256": "ced17db40c2f9f36fc8568340b70a1caabdf09da9d587b7e4e62a4c151d88fe5",
+      "capturedAt": "2026-12-18T15:36:58.496Z",
+      "env": "demo"
+    },
+    "extensions/aiti-models-import:zh": {
+      "id": "extensions/aiti-models-import",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-models-import.png",
+      "bytes": 40680,
+      "sha256": "2aa42f7f17e55ecf5285e5bfa665011f6ebdb913f00ac09fed2f65da32b91352",
+      "capturedAt": "2026-12-18T15:57:04.479Z",
+      "env": "demo"
+    },
+    "extensions/aiti-models-import:en": {
+      "id": "extensions/aiti-models-import",
+      "lang": "en",
+      "file": "en/extensions/aiti-models-import.png",
+      "bytes": 36291,
+      "sha256": "e01fefc88df14481ddd63a3f0485896f7284a3b2111a44ae35fd51292ae02755",
+      "capturedAt": "2026-12-18T15:57:13.376Z",
+      "env": "demo"
+    },
+    "extensions/aiti-msg-anchor:zh": {
+      "id": "extensions/aiti-msg-anchor",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-msg-anchor.png",
+      "bytes": 31355,
+      "sha256": "09584f365c4d98c4c46163cbd2247240cf9a87a72eded26a79c86de0f088113a",
+      "capturedAt": "2026-12-19T02:23:32.845Z",
+      "env": "demo"
+    },
+    "extensions/aiti-msg-anchor:en": {
+      "id": "extensions/aiti-msg-anchor",
+      "lang": "en",
+      "file": "en/extensions/aiti-msg-anchor.png",
+      "bytes": 29744,
+      "sha256": "3daacdb9030b57614fc9266b865266b7da02b414a7ea35f5d87665ec244d97ef",
+      "capturedAt": "2026-12-19T02:23:36.130Z",
+      "env": "demo"
+    },
+    "extensions/aiti-msg-nav:zh": {
+      "id": "extensions/aiti-msg-nav",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-msg-nav.png",
+      "bytes": 15244,
+      "sha256": "8de9ceb83d581cc1d165700848c43e06f2c1b08ee3df66be1746233e9ba8b8e2",
+      "capturedAt": "2026-12-19T02:23:39.391Z",
+      "env": "demo"
+    },
+    "extensions/aiti-msg-nav:en": {
+      "id": "extensions/aiti-msg-nav",
+      "lang": "en",
+      "file": "en/extensions/aiti-msg-nav.png",
+      "bytes": 15512,
+      "sha256": "f3fc72424df36f5e8f5e305588f02143b15d26096f0570f6f8a67ffa6b69ec29",
+      "capturedAt": "2026-12-19T02:23:42.003Z",
+      "env": "demo"
+    },
+    "extensions/aiti-msg-share:zh": {
+      "id": "extensions/aiti-msg-share",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-msg-share.png",
+      "bytes": 43186,
+      "sha256": "28ce05eca49e6b0ab2bf7510afdd0a3d58bf4028ef32dc3e05916998cb20d185",
+      "capturedAt": "2026-12-19T02:23:21.083Z",
+      "env": "demo"
+    },
+    "extensions/aiti-msg-share:en": {
+      "id": "extensions/aiti-msg-share",
+      "lang": "en",
+      "file": "en/extensions/aiti-msg-share.png",
+      "bytes": 41750,
+      "sha256": "9ea7af6539e17563e78aaba1d34728e8225ca859d0f46e234a84e2f4fe13457d",
+      "capturedAt": "2026-12-19T02:23:28.787Z",
+      "env": "demo"
+    },
+    "extensions/aiti-msg-smart:zh": {
+      "id": "extensions/aiti-msg-smart",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-msg-smart.png",
+      "bytes": 12716,
+      "sha256": "3e98347597d6996624093d5cbb264298c9d84eaf9cf08ed0a23a3dac025e3d83",
+      "capturedAt": "2026-12-19T01:30:50.020Z",
+      "env": "demo"
+    },
+    "extensions/aiti-msg-smart:en": {
+      "id": "extensions/aiti-msg-smart",
+      "lang": "en",
+      "file": "en/extensions/aiti-msg-smart.png",
+      "bytes": 13082,
+      "sha256": "627f2601babfbbd9733d0da424fe7f6cd5274c66b8cb4c405f1e93fb051f6f07",
+      "capturedAt": "2026-12-19T01:30:54.622Z",
+      "env": "demo"
+    },
+    "extensions/aiti-omp-agent:zh": {
+      "id": "extensions/aiti-omp-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-omp-agent.png",
+      "bytes": 24823,
+      "sha256": "6cfc110e4ae37d9138069803c539b1929b10066380cd6cedb77f084d6cd9d9a1",
+      "capturedAt": "2026-12-19T06:14:11.472Z",
+      "env": "demo"
+    },
+    "extensions/aiti-omp-agent:en": {
+      "id": "extensions/aiti-omp-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-omp-agent.png",
+      "bytes": 23990,
+      "sha256": "54cc03a3cc75854818adda6e5bf329fc7086684be25be9affbaff1de124a33af",
+      "capturedAt": "2026-12-19T06:14:16.603Z",
+      "env": "demo"
+    },
+    "extensions/aiti-onlyoffice:zh": {
+      "id": "extensions/aiti-onlyoffice",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-onlyoffice.png",
+      "bytes": 75319,
+      "sha256": "07b8e5c215bfa4dfb8735c69fe358c29f8f1157272f242ca2287367f6578ba30",
+      "capturedAt": "2026-12-19T08:58:25.096Z",
+      "env": "demo"
+    },
+    "extensions/aiti-onlyoffice:en": {
+      "id": "extensions/aiti-onlyoffice",
+      "lang": "en",
+      "file": "en/extensions/aiti-onlyoffice.png",
+      "bytes": 68769,
+      "sha256": "0a23e1ddb2d3102f7d5ce9841b8d111b34bd3500c6f3b36d825334782bafda36",
+      "capturedAt": "2026-12-19T08:59:08.275Z",
+      "env": "demo"
+    },
+    "extensions/aiti-pi-agent:zh": {
+      "id": "extensions/aiti-pi-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-pi-agent.png",
+      "bytes": 24538,
+      "sha256": "f31bb5a7a32462d6e395846dae0afe1e15c2d697ed19c63b12fc8cc1945ed896",
+      "capturedAt": "2026-12-19T06:17:41.714Z",
+      "env": "demo"
+    },
+    "extensions/aiti-pi-agent:en": {
+      "id": "extensions/aiti-pi-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-pi-agent.png",
+      "bytes": 23486,
+      "sha256": "233635c8b9906c8162b5255f9b7ad421ef43a68de2c35b9cf3a37653a6f5baad",
+      "capturedAt": "2026-12-19T06:17:46.729Z",
+      "env": "demo"
+    },
+    "extensions/aiti-plan-first:zh": {
+      "id": "extensions/aiti-plan-first",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-plan-first.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/aiti-plan-first:en": {
+      "id": "extensions/aiti-plan-first",
+      "lang": "en",
+      "file": "en/extensions/aiti-plan-first.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/aiti-plan-review:zh": {
+      "id": "extensions/aiti-plan-review",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-plan-review.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/aiti-plan-review:en": {
+      "id": "extensions/aiti-plan-review",
+      "lang": "en",
+      "file": "en/extensions/aiti-plan-review.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/aiti-proc-tree:zh": {
+      "id": "extensions/aiti-proc-tree",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-proc-tree.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/aiti-proc-tree:en": {
+      "id": "extensions/aiti-proc-tree",
+      "lang": "en",
+      "file": "en/extensions/aiti-proc-tree.png",
+      "bytes": 44939,
+      "sha256": "cee7bce291f8c192abd1e60c344dfe45d6aa1cb03fc8a1ee34e6bc83af35abbb",
+      "capturedAt": "2026-12-18T15:40:48.454Z",
+      "env": "demo"
+    },
+    "extensions/aiti-prompts:zh": {
+      "id": "extensions/aiti-prompts",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-prompts.png",
+      "bytes": 18548,
+      "sha256": "e2dc1fc0a18cd8a28011c1cb807dc770310e902ccb9adc716691f025fda2f04d",
+      "capturedAt": "2026-12-18T16:18:00.887Z",
+      "env": "demo"
+    },
+    "extensions/aiti-prompts:en": {
+      "id": "extensions/aiti-prompts",
+      "lang": "en",
+      "file": "en/extensions/aiti-prompts.png",
+      "bytes": 17700,
+      "sha256": "b06157ea86eea84666d29cf5daf99919868cc8a54c7b938d90e7df14fcae318c",
+      "capturedAt": "2026-12-18T16:18:09.644Z",
+      "env": "demo"
+    },
+    "extensions/aiti-provider-usage:zh": {
+      "id": "extensions/aiti-provider-usage",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-provider-usage.png",
+      "bytes": 216287,
+      "sha256": "8143ed5d25811c56c5dbf076d74bd10367a47109af9c73c5acb901c72a075de7",
+      "capturedAt": "2026-12-18T21:08:30.713Z",
+      "env": "demo"
+    },
+    "extensions/aiti-provider-usage:en": {
+      "id": "extensions/aiti-provider-usage",
+      "lang": "en",
+      "file": "en/extensions/aiti-provider-usage.png",
+      "bytes": 209874,
+      "sha256": "cf8b4109cf4c8034355b5ebf808310212949933b7d53e7a721da8b36dc09a611",
+      "capturedAt": "2026-12-18T21:08:36.972Z",
+      "env": "demo"
+    },
+    "extensions/aiti-qoder-agent:zh": {
+      "id": "extensions/aiti-qoder-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-qoder-agent.png",
+      "bytes": 25793,
+      "sha256": "5c6245809f7df59b1ca0d76299007fcb592095dd4edd16e91f38db3a778ccf5e",
+      "capturedAt": "2026-12-19T06:14:01.304Z",
+      "env": "demo"
+    },
+    "extensions/aiti-qoder-agent:en": {
+      "id": "extensions/aiti-qoder-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-qoder-agent.png",
+      "bytes": 26166,
+      "sha256": "e80317ed41675b76df436b52df880381a3423f79539ebb5c34571b3f46955e5d",
+      "capturedAt": "2026-12-19T06:14:06.071Z",
+      "env": "demo"
+    },
+    "extensions/aiti-queue-keeper:zh": {
+      "id": "extensions/aiti-queue-keeper",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-queue-keeper.png",
+      "bytes": 8783,
+      "sha256": "0f36ed4b56ff77106ff5adfff6a479eb91a7e5d732620f806dc8a49d6691e150",
+      "capturedAt": "2026-12-19T03:11:17.368Z",
+      "env": "demo"
+    },
+    "extensions/aiti-queue-keeper:en": {
+      "id": "extensions/aiti-queue-keeper",
+      "lang": "en",
+      "file": "en/extensions/aiti-queue-keeper.png",
+      "bytes": 8492,
+      "sha256": "579922c0fac1d992984bb9ea2ebf79b228c8c4046794eef270c5a3ab36f69c00",
+      "capturedAt": "2026-12-19T03:11:29.370Z",
+      "env": "demo"
+    },
+    "extensions/aiti-quickstart:zh": {
+      "id": "extensions/aiti-quickstart",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-quickstart.png",
+      "bytes": 81585,
+      "sha256": "f8575ddbbfc08f2ba17da064ceec5a17b6ce3168b192a2ee1df03fbcf2578bad",
+      "capturedAt": "2026-12-19T02:35:25.892Z",
+      "env": "demo"
+    },
+    "extensions/aiti-quickstart:en": {
+      "id": "extensions/aiti-quickstart",
+      "lang": "en",
+      "file": "en/extensions/aiti-quickstart.png",
+      "bytes": 67533,
+      "sha256": "7587789400f914bb683dbfb2a51d109ec914a9a346f7e90ea8291ddd07944cca",
+      "capturedAt": "2026-12-19T02:23:49.747Z",
+      "env": "demo"
+    },
+    "extensions/aiti-recovery:zh": {
+      "id": "extensions/aiti-recovery",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-recovery.png",
+      "bytes": 56392,
+      "sha256": "28073506216163d74519a41270bc1d03d103b4dc3f983a3586758b2eb43d3b19",
+      "capturedAt": "2026-12-19T03:12:13.284Z",
+      "env": "demo"
+    },
+    "extensions/aiti-recovery:en": {
+      "id": "extensions/aiti-recovery",
+      "lang": "en",
+      "file": "en/extensions/aiti-recovery.png",
+      "bytes": 50293,
+      "sha256": "1ea4fad4744b76bfcc47342c902c33e4d554a6339f387c4cb9fab87ad7511eed",
+      "capturedAt": "2026-12-19T03:12:24.847Z",
+      "env": "demo"
+    },
+    "extensions/aiti-search-everywhere:zh": {
+      "id": "extensions/aiti-search-everywhere",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-search-everywhere.png",
+      "bytes": 33570,
+      "sha256": "e491d237a99dd12a955fcc5fed4cc199ff9c4821e40abb3cb932a4a222bca601",
+      "capturedAt": "2026-12-18T15:41:35.234Z",
+      "env": "demo"
+    },
+    "extensions/aiti-search-everywhere:en": {
+      "id": "extensions/aiti-search-everywhere",
+      "lang": "en",
+      "file": "en/extensions/aiti-search-everywhere.png",
+      "bytes": 30887,
+      "sha256": "ebd97d85d6a55ce4a5a7d9616f99f286919078225be2a5eebf191153ccf1fd31",
+      "capturedAt": "2026-12-18T15:41:41.583Z",
+      "env": "demo"
+    },
+    "extensions/aiti-secret-vault:zh": {
+      "id": "extensions/aiti-secret-vault",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-secret-vault.png",
+      "bytes": 51581,
+      "sha256": "0f789fc5f862c9803e2d93f05797604f42fe29e6d6fb01f3aed42e9b9a117e49",
+      "capturedAt": "2026-12-18T15:48:35.412Z",
+      "env": "demo"
+    },
+    "extensions/aiti-secret-vault:en": {
+      "id": "extensions/aiti-secret-vault",
+      "lang": "en",
+      "file": "en/extensions/aiti-secret-vault.png",
+      "bytes": 45381,
+      "sha256": "25e53dc64771546181fa6d77717a2544e44ea8d028f3f88d6f9a20263c99c6af",
+      "capturedAt": "2026-12-18T15:48:41.750Z",
+      "env": "demo"
+    },
+    "extensions/aiti-session-cards:zh": {
+      "id": "extensions/aiti-session-cards",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-session-cards.png",
+      "bytes": 16164,
+      "sha256": "4d32d8c20553e54d2296c2948fde18096211a1ae7ec38b27747faed19533b362",
+      "capturedAt": "2026-12-19T03:43:14.298Z",
+      "env": "demo"
+    },
+    "extensions/aiti-session-cards:en": {
+      "id": "extensions/aiti-session-cards",
+      "lang": "en",
+      "file": "en/extensions/aiti-session-cards.png",
+      "bytes": 15065,
+      "sha256": "a0d7673c7ebc32108f5778236aa569c7938c05cd120ffc37e96cd731a44cec4d",
+      "capturedAt": "2026-12-19T03:43:25.897Z",
+      "env": "demo"
+    },
+    "extensions/aiti-sheet-univer:zh": {
+      "id": "extensions/aiti-sheet-univer",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-sheet-univer.png",
+      "bytes": 212971,
+      "sha256": "7a0437955e5b9a3c847211ca415aff11e749567f7714d8634502cc06e1fd1241",
+      "capturedAt": "2026-12-18T21:01:30.135Z",
+      "env": "demo"
+    },
+    "extensions/aiti-sheet-univer:en": {
+      "id": "extensions/aiti-sheet-univer",
+      "lang": "en",
+      "file": "en/extensions/aiti-sheet-univer.png",
+      "bytes": 195879,
+      "sha256": "690b69cf0fdc3335ab6a97ecf419a4580796289719b733877a4c7e769c4606ce",
+      "capturedAt": "2026-12-18T21:01:36.098Z",
+      "env": "demo"
+    },
+    "extensions/aiti-subagents:zh": {
+      "id": "extensions/aiti-subagents",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-subagents.png",
+      "bytes": 260145,
+      "sha256": "705b02b44e63dc206f74e722a13ac5891ddafbba733827aa0f1a8d4d15aac799",
+      "capturedAt": "2026-12-18T21:00:54.545Z",
+      "env": "demo"
+    },
+    "extensions/aiti-subagents:en": {
+      "id": "extensions/aiti-subagents",
+      "lang": "en",
+      "file": "en/extensions/aiti-subagents.png",
+      "bytes": 214665,
+      "sha256": "4efda04de43bf2241f4fd4f646ac755de913d10d002fd8809d2886392742f6fd",
+      "capturedAt": "2026-12-18T21:01:00.450Z",
+      "env": "demo"
+    },
+    "extensions/aiti-sysmon:zh": {
+      "id": "extensions/aiti-sysmon",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-sysmon.png",
+      "bytes": 55036,
+      "sha256": "7b84482a8ded3048cb8b4491493131fe1661d9bc0ee5d4aa48882834b23d24e7",
+      "capturedAt": "2026-12-18T15:38:25.756Z",
+      "env": "demo"
+    },
+    "extensions/aiti-sysmon:en": {
+      "id": "extensions/aiti-sysmon",
+      "lang": "en",
+      "file": "en/extensions/aiti-sysmon.png",
+      "bytes": 53174,
+      "sha256": "c9ab633b3ac70ca6dcd2a93600addb343bc1dcec22f32120b0fd376dda12ff91",
+      "capturedAt": "2026-12-18T15:38:31.956Z",
+      "env": "demo"
+    },
+    "extensions/aiti-testagent:zh": {
+      "id": "extensions/aiti-testagent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-testagent.png",
+      "bytes": 74956,
+      "sha256": "373cd51f11371b3fad34e6cf792160e6b516fc5edbd360dcca6c46b207623ea5",
+      "capturedAt": "2026-12-18T15:38:38.670Z",
+      "env": "demo"
+    },
+    "extensions/aiti-testagent:en": {
+      "id": "extensions/aiti-testagent",
+      "lang": "en",
+      "file": "en/extensions/aiti-testagent.png",
+      "bytes": 64730,
+      "sha256": "debe1598e9d496136b8de62426570003fd6569870f186355e25732d5695f089e",
+      "capturedAt": "2026-12-18T15:38:45.152Z",
+      "env": "demo"
+    },
+    "extensions/aiti-toolbox:zh": {
+      "id": "extensions/aiti-toolbox",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-toolbox.png",
+      "bytes": 23725,
+      "sha256": "10a2fcab2409289e59a5b404edd7eee8c707a58194903e1e5ae5634cc999ba88",
+      "capturedAt": "2026-12-18T21:31:15.468Z",
+      "env": "demo"
+    },
+    "extensions/aiti-toolbox:en": {
+      "id": "extensions/aiti-toolbox",
+      "lang": "en",
+      "file": "en/extensions/aiti-toolbox.png",
+      "bytes": 22732,
+      "sha256": "dcf23f6c380c2c516c73c33d6deca4892e6936d281d1c29aba2a70c40eaf611f",
+      "capturedAt": "2026-12-18T21:31:21.517Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ui-env:zh": {
+      "id": "extensions/aiti-ui-env",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-ui-env.png",
+      "bytes": 218488,
+      "sha256": "d66104c10e331f8d3b651e10a8c7488653762dd00e98cb65ba6f95eb692fe547",
+      "capturedAt": "2026-12-18T20:49:46.629Z",
+      "env": "demo"
+    },
+    "extensions/aiti-ui-env:en": {
+      "id": "extensions/aiti-ui-env",
+      "lang": "en",
+      "file": "en/extensions/aiti-ui-env.png",
+      "bytes": 203694,
+      "sha256": "6972790508cdc851b767db8f76dbd44b4a52a8c3b38b472c0b79afe10d7fca6a",
+      "capturedAt": "2026-12-18T20:49:51.546Z",
+      "env": "demo"
+    },
+    "extensions/aiti-updater:zh": {
+      "id": "extensions/aiti-updater",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-updater.png",
+      "bytes": 15378,
+      "sha256": "9868f277273f109f4bda5ecad93cd8072134fdb5feb09d51bed95086bc9f3884",
+      "capturedAt": "2026-12-18T15:50:38.910Z",
+      "env": "demo"
+    },
+    "extensions/aiti-updater:en": {
+      "id": "extensions/aiti-updater",
+      "lang": "en",
+      "file": "en/extensions/aiti-updater.png",
+      "bytes": 14091,
+      "sha256": "73f323632a6b533cbe1e2d2c011346023820a4e55ab524a6639a8a0d90ce9143",
+      "capturedAt": "2026-12-18T15:50:45.243Z",
+      "env": "demo"
+    },
+    "extensions/aiti-video-studio:zh": {
+      "id": "extensions/aiti-video-studio",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-video-studio.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/aiti-video-studio:en": {
+      "id": "extensions/aiti-video-studio",
+      "lang": "en",
+      "file": "en/extensions/aiti-video-studio.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/aiti-word-docx-preview:zh": {
+      "id": "extensions/aiti-word-docx-preview",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-word-docx-preview.png",
+      "bytes": 49786,
+      "sha256": "f7e399f1a71e34e21f39e5d1f51d781298637bcb294a91f0363e5ca785b41ca0",
+      "capturedAt": "2026-12-19T08:01:32.093Z",
+      "env": "demo"
+    },
+    "extensions/aiti-word-docx-preview:en": {
+      "id": "extensions/aiti-word-docx-preview",
+      "lang": "en",
+      "file": "en/extensions/aiti-word-docx-preview.png",
+      "status": "failed",
+      "error": "expected data missing in target: /Quarterly Platform Report|Service metrics/"
+    },
+    "extensions/aiti-word-superdoc:zh": {
+      "id": "extensions/aiti-word-superdoc",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-word-superdoc.png",
+      "bytes": 60145,
+      "sha256": "97ecbd8ac03fcb2f6f13394174fe5f996d13d9be161e9d956512d99934b7304b",
+      "capturedAt": "2026-12-19T08:47:52.667Z",
+      "env": "demo"
+    },
+    "extensions/aiti-word-superdoc:en": {
+      "id": "extensions/aiti-word-superdoc",
+      "lang": "en",
+      "file": "en/extensions/aiti-word-superdoc.png",
+      "bytes": 50037,
+      "sha256": "1cd529935f85f7c14c0a937a9d5ec41f4f9e5897e10b1abe3ace890cee626b52",
+      "capturedAt": "2026-12-19T08:39:09.071Z",
+      "env": "demo"
+    },
+    "extensions/aiti-zcode-agent:zh": {
+      "id": "extensions/aiti-zcode-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-zcode-agent.png",
+      "bytes": 24740,
+      "sha256": "c330d147e1b916a91df4e654ebdf276b245b93770ce79f0f7b4aa8e051f8d24c",
+      "capturedAt": "2026-12-19T06:11:41.462Z",
+      "env": "demo"
+    },
+    "extensions/aiti-zcode-agent:en": {
+      "id": "extensions/aiti-zcode-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-zcode-agent.png",
+      "bytes": 24524,
+      "sha256": "bcad8648ef1712f1019f9f013d74c1064a3fce4a403f53b9049a1efd63a2c725",
+      "capturedAt": "2026-12-19T06:11:46.494Z",
+      "env": "demo"
+    },
+    "extensions/demo:zh": {
+      "id": "extensions/demo",
+      "lang": "zh",
+      "file": "zh/extensions/demo.png",
+      "bytes": 16113,
+      "sha256": "4a490c52cca589631cb9ab35b70330ae27aa7ae4c5d85f577691be7d2cbf2881",
+      "capturedAt": "2026-12-19T08:07:00.800Z",
+      "env": "demo"
+    },
+    "extensions/demo:en": {
+      "id": "extensions/demo",
+      "lang": "en",
+      "file": "en/extensions/demo.png",
+      "bytes": 14271,
+      "sha256": "5012adf6d383019cf1b26ed5dbf927b47f9fa7d92be1b7e8a74463a199593cd1",
+      "capturedAt": "2026-12-19T08:07:04.216Z",
+      "env": "demo"
+    },
+    "extensions/demo-lazy:zh": {
+      "id": "extensions/demo-lazy",
+      "lang": "zh",
+      "file": "zh/extensions/demo-lazy.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/demo-lazy:en": {
+      "id": "extensions/demo-lazy",
+      "lang": "en",
+      "file": "en/extensions/demo-lazy.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/ext-jsx-client:zh": {
+      "id": "extensions/ext-jsx-client",
+      "lang": "zh",
+      "file": "zh/extensions/ext-jsx-client.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/ext-jsx-client:en": {
+      "id": "extensions/ext-jsx-client",
+      "lang": "en",
+      "file": "en/extensions/ext-jsx-client.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/service-tunnels:zh": {
+      "id": "extensions/service-tunnels",
+      "lang": "zh",
+      "file": "zh/extensions/service-tunnels.png",
+      "bytes": 44400,
+      "sha256": "3ff2c75df85e7afe1a4166a9be97c4abe2b767adf59ce7458bc8982854b97e89",
+      "capturedAt": "2026-12-18T15:39:04.746Z",
+      "env": "demo"
+    },
+    "extensions/service-tunnels:en": {
+      "id": "extensions/service-tunnels",
+      "lang": "en",
+      "file": "en/extensions/service-tunnels.png",
+      "bytes": 45344,
+      "sha256": "8fc999d7e5e2896d38ae68c4542cf708dd91407b681014eccfd4231a6d4d8af5",
+      "capturedAt": "2026-12-18T15:39:11.351Z",
+      "env": "demo"
+    },
+    "extensions/sm-demo-source:zh": {
+      "id": "extensions/sm-demo-source",
+      "lang": "zh",
+      "file": "zh/extensions/sm-demo-source.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "extensions/sm-demo-source:en": {
+      "id": "extensions/sm-demo-source",
+      "lang": "en",
+      "file": "en/extensions/sm-demo-source.png",
+      "status": "failed",
+      "error": "locator.click: Timeout 30000ms exceeded."
+    },
+    "guide/demo-gomoku:zh": {
+      "id": "guide/demo-gomoku",
+      "lang": "zh",
+      "file": "zh/guide/demo-gomoku.png",
+      "bytes": 235209,
+      "sha256": "72a51a152888f22673cea70431af8843b1e69ef17eb4d52c12ffb6e13e399dbd",
+      "capturedAt": "2026-12-18T20:04:59.834Z",
+      "env": "demo"
+    },
+    "guide/demo-gomoku:en": {
+      "id": "guide/demo-gomoku",
+      "lang": "en",
+      "file": "en/guide/demo-gomoku.png",
+      "bytes": 211513,
+      "sha256": "3d5842a4b5a9c1483f0171659fafb6f409dc3ddf66b7139040d4ffb2f7aa2db0",
+      "capturedAt": "2026-12-18T20:05:07.510Z",
+      "env": "demo"
+    },
+    "guide/features-composer:zh": {
+      "id": "guide/features-composer",
+      "lang": "zh",
+      "file": "zh/guide/features-composer.png",
+      "bytes": 219874,
+      "sha256": "9c1c00a6e232bf5d45130cd9d50c4eefbb256c8456d46051bbf59878e3ace212",
+      "capturedAt": "2026-12-18T20:08:49.398Z",
+      "env": "demo"
+    },
+    "guide/features-composer:en": {
+      "id": "guide/features-composer",
+      "lang": "en",
+      "file": "en/guide/features-composer.png",
+      "bytes": 202050,
+      "sha256": "28473f6f27a15c97456637714fd180fcc4936bf3fb8fac3facc2b0693d4048b2",
+      "capturedAt": "2026-12-18T20:08:54.705Z",
+      "env": "demo"
+    },
+    "guide/architecture:zh": {
+      "id": "guide/architecture",
+      "lang": "zh",
+      "file": "zh/guide/architecture.png",
+      "bytes": 248779,
+      "sha256": "c456aca50495bd45f337dec2005c3fe3f61afb2d2b221041a1c04abf443ee9fc",
+      "capturedAt": "2026-12-18T20:49:26.891Z",
+      "env": "demo"
+    },
+    "guide/architecture:en": {
+      "id": "guide/architecture",
+      "lang": "en",
+      "file": "en/guide/architecture.png",
+      "bytes": 194513,
+      "sha256": "02bb3cfe384046f4fc4a34dd9592fc17c836cda53f85444c45cc5c809c0286c7",
+      "capturedAt": "2026-12-18T20:49:31.875Z",
+      "env": "demo"
+    },
+    "extensions/aiti-acp-agent:zh": {
+      "id": "extensions/aiti-acp-agent",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-acp-agent.png",
+      "bytes": 45040,
+      "sha256": "3215a7f4b8bc6b25c4580a2ecd0fd2048cf6fdd3db95caa3f336ef2f767628c8",
+      "capturedAt": "2026-12-19T03:12:53.398Z",
+      "env": "demo"
+    },
+    "extensions/aiti-pair:zh": {
+      "id": "extensions/aiti-pair",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-pair.png",
+      "bytes": 51635,
+      "sha256": "5dd720aaf6a7ea94edcfc68a576d3364085e1973b3f0b163ad543845dc8de57b",
+      "capturedAt": "2026-12-19T03:42:54.331Z",
+      "env": "demo"
+    },
+    "extensions/aiti-acp-agent:en": {
+      "id": "extensions/aiti-acp-agent",
+      "lang": "en",
+      "file": "en/extensions/aiti-acp-agent.png",
+      "bytes": 43114,
+      "sha256": "ee8603cf0ebf164a07ac9b2128aaa8a9e195542ffe1264d71d80a7cba54a524b",
+      "capturedAt": "2026-12-19T03:13:00.233Z",
+      "env": "demo"
+    },
+    "extensions/aiti-pair:en": {
+      "id": "extensions/aiti-pair",
+      "lang": "en",
+      "file": "en/extensions/aiti-pair.png",
+      "bytes": 47624,
+      "sha256": "b6a616a4efb74aa626e90006da43d081a0aa13263d536fa232971c9d19a6cd54",
+      "capturedAt": "2026-12-19T03:43:03.746Z",
+      "env": "demo"
+    },
+    "extensions/aiti-testagent-native:zh": {
+      "id": "extensions/aiti-testagent-native",
+      "lang": "zh",
+      "file": "zh/extensions/aiti-testagent-native.png",
+      "bytes": 45171,
+      "sha256": "d7232f9c77a9990e2554ca33e8c9e142b4904213643587aaecfebbb851cdb6dd",
+      "capturedAt": "2026-12-19T08:23:02.520Z",
+      "env": "demo"
+    },
+    "extensions/aiti-testagent-native:en": {
+      "id": "extensions/aiti-testagent-native",
+      "lang": "en",
+      "file": "en/extensions/aiti-testagent-native.png",
+      "bytes": 44587,
+      "sha256": "a19e4d05b7ef49b1c8f23cebbfc6b126cfe2445fe123ce21da151f39e87f6706",
+      "capturedAt": "2026-12-19T08:23:07.969Z",
+      "env": "demo"
+    }
+  },
+  "base": "http://127.0.0.1:30147",
+  "sources": {
+    "demo": "50d30b7",
+    "aiti": "cc1140ab3f"
+  }
+}

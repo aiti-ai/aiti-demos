@@ -455,10 +455,37 @@ if (fullMode) {
     process.exit(1);
   }
   const captured = JSON.parse(readFileSync(capturedManifestPath, "utf8"));
+  // The captured catalog is a snapshot of one real instance and misses a few
+  // source extensions the docs still need to demonstrate (the reference `demo`
+  // extension, for example, is never deployed to that instance). Pull them
+  // straight from the checkout so their real client bundles join the tier.
+  const FORCE_TIER = (process.env.AITI_DEMO_FORCE_EXTENSIONS ?? "demo,aiti-plan-first").split(",").map((id) => id.trim()).filter(Boolean);
+  for (const id of FORCE_TIER) {
+    if (captured.extensions.some((ext) => ext.id === id)) continue;
+    const sourceDir = join(sourceRoot, "extensions", id);
+    const indexPath = join(sourceDir, "index.ts");
+    if (!existsSync(indexPath)) { console.log(`[ext] force ${id}: no source at ${sourceDir}`); continue; }
+    const mod = await jiti.import(pathToFileURL(indexPath).href);
+    const ext = mod.default;
+    const clientRel = String(ext?.client ?? "");
+    if (!ext?.id || !clientRel || !existsSync(join(sourceDir, clientRel))) { console.log(`[ext] force ${id}: client bundle not built`); continue; }
+    const pkg = JSON.parse(readFileSync(join(sourceDir, "package.json"), "utf8"));
+    const features = Array.isArray(ext.features)
+      ? ext.features.map((feature) => ({
+          ...feature,
+          enabled: feature.default !== false,
+          ...(feature.type === "string" || feature.type === "textlist" ? { value: String(feature.value ?? "") } : {}),
+        }))
+      : null;
+    const clientUrl = `/api/extensions/${id}/assets/${clientRel}`;
+    captured.extensions.push({ id, name: ext.name ?? id, version: pkg.version ?? "0.0.0", clientUrl, ui: ext.ui ?? null, source: "bundled", icon: ext.icon ?? null, ...(features ? { features } : {}) });
+    captured.graph.entries.push({ id, url: `${clientUrl}?rev=source`, rev: "source", immediately: true });
+    console.log(`[ext] forced into tier: ${id}`);
+  }
   const skipIds = new Set([
-    "demo", "demo-lazy", "sm-demo-source",
+    "demo-lazy",
     // experimental extensions, not part of the public aiti-ai tree
-    "aiti-bridge-probe", "aiti-plan-first", "aiti-plan-review", "aiti-video-studio",
+    "aiti-bridge-probe", "aiti-plan-review", "aiti-video-studio",
   ]);
   // Settings takeovers that still need more recorded APIs: catalog only.
   const skipClients = new Set();
@@ -531,6 +558,12 @@ if (fullMode) {
       if (existsSync(join(sourceDir, "assets"))) {
         cpSync(join(sourceDir, "assets"), assetDir, { recursive: true });
         cpSync(join(sourceDir, "assets"), rootDir, { recursive: true });
+      }
+      // Some viewers ship their third-party engine under vendor/ (docx-preview →
+      // vendor/jszip.min.js); the client loads it through /assets/vendor/..., so it
+      // must live beside the client bundle in the tier.
+      if (existsSync(join(sourceDir, "vendor"))) {
+        cpSync(join(sourceDir, "vendor"), join(assetDir, "vendor"), { recursive: true });
       }
       if (ext.id === "aiti-editor") {
         if (existsSync(join(sourceDir, "vendor"))) {

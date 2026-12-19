@@ -7,7 +7,7 @@
 // manifest.json maps each repository path to its asset.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { copyFileSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -63,6 +63,21 @@ for (const path of tracked.sort()) {
     writeFileSync(target, scrubText(readFileSync(join(repoDir, path), "utf8")));
   }
   files.push({ path, size, asset });
+}
+
+// Demo-only sample documents (fictional, sanitized) that the office viewers
+// need to demonstrate their real feature: they are not tracked in the source
+// checkout, so they are merged into the snapshot from this repo's fixtures/.
+const FIXTURE_FILES = [
+  { source: join(demoDir, "fixtures", "quarterly-report.docx"), path: "quarterly-report.docx" },
+];
+for (const fixture of FIXTURE_FILES) {
+  if (!existsSync(fixture.source)) continue;
+  if (files.some((file) => file.path === fixture.path)) continue;
+  const size = statSync(fixture.source).size;
+  const asset = createHash("sha1").update(fixture.path).digest("hex").slice(0, 16) + extname(fixture.path).toLowerCase();
+  copyFileSync(fixture.source, join(assetDir, asset));
+  files.push({ path: fixture.path, size, asset });
 }
 
 writeFileSync(join(outDir, "manifest.json"), JSON.stringify({

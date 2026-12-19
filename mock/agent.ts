@@ -143,6 +143,51 @@ export function attachAgentStream(sessionId: string, source: MockEventSource): (
   };
 }
 
+/**
+ * Documentation capture: a pending tool-authorization request, shown only when
+ * the capture sets `demo-show-session-card` (it would otherwise interrupt every
+ * turn in that session). The real host derives the card from an
+ * `interaction_request` event on the agent stream, so this emits the same event
+ * mid-run and leaves the turn open.
+ */
+function maybeEmitDemoInteraction(session: MockSession, text: string): boolean {
+  let show = false;
+  try { show = typeof localStorage !== "undefined" && localStorage.getItem("demo-show-session-card") === "1"; } catch { /* storage blocked */ }
+  if (!show || session.id !== SESSION_IDS.safety || !text.trim()) return false;
+  const zh = currentDemoLocale() === "zh";
+  const message = assistantShell(session);
+  message.content = [{
+    type: "text",
+    text: zh
+      ? "我看了下，工作台起不来是因为设置文件被改坏了。我先把它改回上一个可用的默认模型，这一步要你授权。"
+      : "The workbench fails to start because the settings file was edited into a bad state. I will restore the previous default model first; this step needs your authorization.",
+  }];
+  appendEntry(session, { type: "message", message });
+  emit(session.id, { type: "message_start", message });
+  emit(session.id, { type: "message_end", message });
+  emit(session.id, {
+    type: "interaction_request",
+    requestId: "req_demo_auth_1",
+    kind: "tool_auth",
+    toolName: "Edit",
+    prompt: zh
+      ? "允许修改 `~/.pi/agent/settings.json` 吗？这会把模型默认值改回上一个版本。"
+      : "Allow editing `~/.pi/agent/settings.json`? This restores the previous default model.",
+    options: [
+      { optionId: "allow_once", kind: "allow_once", name: zh ? "允许一次" : "Allow once" },
+      { optionId: "allow_always", kind: "allow_always", name: zh ? "本会话总是允许" : "Always allow in this session" },
+      { optionId: "reject_once", kind: "reject_once", name: zh ? "拒绝" : "Deny" },
+    ],
+    input: {
+      path: "/Users/demo/.pi/agent/settings.json",
+      old_string: '"defaultModel": "deepseek/deepseek-flash"',
+      new_string: '"defaultModel": "demo/Demo Large"',
+      description: zh ? "回退默认模型" : "Restore the default model",
+    },
+  });
+  return true;
+}
+
 // ---------------------------------------------------------------------------
 // Live state
 // ---------------------------------------------------------------------------
@@ -200,6 +245,9 @@ export async function agentState(session: MockSession) {
   // get_usage command (answered below) and lifting the snapshot into the
   // provider-usage slots.
   const backend = backendInfoFor(session.id);
+  // A session with a scripted run row is shown as running, with its queued
+  // steering / follow-up messages so the queue panel has real content.
+  const run = runningSnapshot().runActivity.find((row) => row.sessionId === session.id);
   return {
     sessionId: session.id,
     sessionFile: "",
@@ -212,7 +260,7 @@ export async function agentState(session: MockSession) {
     model: { id: live.model.modelId, provider: live.model.provider },
     messageCount: 0,
     pendingMessageCount: 0,
-    queuedMessages: { steering: [], followUp: [] },
+    queuedMessages: run?.queue ?? { steering: [], followUp: [] },
     contextUsage: tokens === null
       ? { percent: null, contextWindow, tokens: null }
       : { percent: (tokens / contextWindow) * 100, contextWindow, tokens },
@@ -379,6 +427,7 @@ async function runPrompt(session: MockSession, text: string): Promise<void> {
   live.running = true;
   beginRealRun(session.id, { input: text });
   markTouched();
+  let pendingInteraction = false;
   try {
     emit(session.id, { type: "agent_start" });
     const user: AgentMessage = { role: "user", content: [{ type: "text", text }], timestamp: Date.now() };
@@ -386,6 +435,13 @@ async function runPrompt(session: MockSession, text: string): Promise<void> {
     emit(session.id, { type: "message_start", message: user });
     emit(session.id, { type: "message_end", message: user });
     await delay(500);
+
+    if (maybeEmitDemoInteraction(session, text)) {
+      // The card owns the turn now: the agent waits for the answer, so no
+      // agent_end is emitted until the request is answered.
+      pendingInteraction = true;
+      return;
+    }
 
     const plan = composeReply(text, currentDemoLocale(), session);
     let contextTokens = (lastAssistantUsage(session) ?? 9_400) + estimateTokens(text);
@@ -414,13 +470,15 @@ async function runPrompt(session: MockSession, text: string): Promise<void> {
       await streamAssistant(session, { thinking: plan.thinking, text: plan.text }, contextTokens);
     }
   } finally {
-    live.running = false;
-    live.streamingMessage = null;
-    endRealRun(session.id);
-    emit(session.id, { type: "agent_end" });
-    await delay(30);
-    emit(session.id, { type: "agent_settled" });
-    emit(session.id, { type: "prompt_done" });
+    if (!pendingInteraction) {
+      live.running = false;
+      live.streamingMessage = null;
+      endRealRun(session.id);
+      emit(session.id, { type: "agent_end" });
+      await delay(30);
+      emit(session.id, { type: "agent_settled" });
+      emit(session.id, { type: "prompt_done" });
+    }
   }
 }
 

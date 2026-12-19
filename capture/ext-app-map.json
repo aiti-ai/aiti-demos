@@ -1,0 +1,348 @@
+{
+  "aiti-ai-usage": {
+    "target": "file-panel",
+    "field": "toolbar",
+    "labelEn": "Usage",
+    "labelZh": "用量"
+  },
+  "aiti-doc-center": {
+    "target": "file-panel",
+    "field": "toolbar",
+    "labelEn": "Docs",
+    "labelZh": "文档"
+  },
+  "aiti-git-review": {
+    "target": "none"
+  },
+  "aiti-model-gateway": {
+    "target": "float",
+    "floatKey": null,
+    "field": "toolbar",
+    "labelEn": "Gateway",
+    "labelZh": "网关"
+  },
+  "aiti-acp-agent": {
+    "target": "sidebar",
+    "field": "toolbar",
+    "labelEn": "ACP",
+    "labelZh": "ACP"
+  },
+  "aiti-agent-badge": {
+    "target": "none"
+  },
+  "aiti-agent-manager": {
+    "target": "float",
+    "floatKey": null,
+    "field": "toolbar",
+    "labelEn": "Agent manager",
+    "labelZh": "Agent 管理"
+  },
+  "aiti-ai-input": {
+    "target": "none"
+  },
+  "aiti-ai-schedule": {
+    "target": "sidebar",
+    "field": "pages",
+    "labelEn": "Tasks",
+    "labelZh": "任务"
+  },
+  "aiti-ai-speek": {
+    "target": "float",
+    "floatKey": null,
+    "field": "dialogs",
+    "labelEn": "Read-aloud settings",
+    "labelZh": "跟读设置"
+  },
+  "aiti-app-center": {
+    "target": "none"
+  },
+  "aiti-append-system": {
+    "target": "file-panel",
+    "field": "toolbar",
+    "labelEn": "Prompts",
+    "labelZh": "提示词"
+  },
+  "aiti-attach-agent": {
+    "target": "none"
+  },
+  "aiti-backup": {
+    "target": "none"
+  },
+  "aiti-channels": {
+    "target": "float",
+    "floatKey": "aiti-channels:panel",
+    "field": "toolbar",
+    "labelEn": "IM Channels",
+    "labelZh": "IM 渠道"
+  },
+  "aiti-claude-code-agent": {
+    "target": "none"
+  },
+  "aiti-cmd": {
+    "target": "none"
+  },
+  "aiti-codebuddy-agent": {
+    "target": "none"
+  },
+  "aiti-codex-agent": {
+    "target": "none"
+  },
+  "aiti-configs": {
+    "target": "float",
+    "floatKey": null,
+    "field": "toolbar",
+    "labelEn": "Config",
+    "labelZh": "配置"
+  },
+  "aiti-cpu-meter": {
+    "target": "none"
+  },
+  "aiti-ctx-meter": {
+    "target": "none"
+  },
+  "aiti-cursor-agent": {
+    "target": "none"
+  },
+  "aiti-custom-agent": {
+    "target": "none"
+  },
+  "aiti-debug-inject": {
+    "target": "none"
+  },
+  "aiti-devtools": {
+    "target": "none"
+  },
+  "aiti-draft-keeper": {
+    "target": "none"
+  },
+  "aiti-echo-agent": {
+    "target": "none"
+  },
+  "aiti-editor": {
+    "target": "file-panel",
+    "field": "dialogs",
+    "labelEn": "Image preview",
+    "labelZh": "图片预览"
+  },
+  "aiti-event-bus": {
+    "target": "none"
+  },
+  "aiti-extman": {
+    "target": "none"
+  },
+  "aiti-feedback": {
+    "target": "float",
+    "floatKey": null,
+    "field": "dialogs",
+    "labelEn": "Report an issue",
+    "labelZh": "报告问题"
+  },
+  "aiti-float": {
+    "target": "none"
+  },
+  "aiti-folder": {
+    "target": "none"
+  },
+  "aiti-git-ops": {
+    "target": "none"
+  },
+  "aiti-git-trace": {
+    "target": "file-panel",
+    "field": "toolbar",
+    "labelEn": "Watch",
+    "labelZh": "关注路径"
+  },
+  "aiti-helper": {
+    "target": "none"
+  },
+  "aiti-mail": {
+    "target": "file-panel",
+    "field": "toolbar",
+    "labelEn": "Mail",
+    "labelZh": "邮件"
+  },
+  "aiti-model-check": {
+    "target": "dialog",
+    "field": "toolbar",
+    "labelEn": "Models",
+    "labelZh": "模型"
+  },
+  "aiti-model-recent": {
+    "target": "none"
+  },
+  "aiti-model-wizard": {
+    "target": "dialog",
+    "field": "toolbar",
+    "labelEn": "Models",
+    "labelZh": "模型"
+  },
+  "aiti-models-import": {
+    "target": "float",
+    "floatKey": null,
+    "field": "toolbar",
+    "labelEn": "Import model configs",
+    "labelZh": "导入模型配置"
+  },
+  "aiti-msg-anchor": {
+    "target": "none"
+  },
+  "aiti-msg-nav": {
+    "target": "none"
+  },
+  "aiti-msg-share": {
+    "target": "none"
+  },
+  "aiti-msg-smart": {
+    "target": "none"
+  },
+  "aiti-omp-agent": {
+    "target": "none"
+  },
+  "aiti-onlyoffice": {
+    "target": "none"
+  },
+  "aiti-pair": {
+    "target": "float",
+    "floatKey": "aiti-pair:pair",
+    "field": "toolbar",
+    "labelEn": "Device pairing",
+    "labelZh": "设备配对"
+  },
+  "aiti-pi-agent": {
+    "target": "none"
+  },
+  "aiti-prompts": {
+    "target": "float",
+    "floatKey": null,
+    "field": "dialogs",
+    "labelEn": "Export prompts",
+    "labelZh": "导出 Prompts"
+  },
+  "aiti-provider-usage": {
+    "target": "none"
+  },
+  "aiti-qoder-agent": {
+    "target": "none"
+  },
+  "aiti-queue-keeper": {
+    "target": "none"
+  },
+  "aiti-quickstart": {
+    "target": "none"
+  },
+  "aiti-recovery": {
+    "target": "none"
+  },
+  "aiti-session-cards": {
+    "target": "none"
+  },
+  "aiti-sheet-univer": {
+    "target": "none"
+  },
+  "aiti-subagents": {
+    "target": "none"
+  },
+  "aiti-sysmon": {
+    "target": "sidebar",
+    "field": "toolbar",
+    "labelEn": "System Status",
+    "labelZh": "系统状态"
+  },
+  "aiti-testagent": {
+    "target": "file-panel",
+    "field": "toolbar",
+    "labelEn": "Java",
+    "labelZh": "Java"
+  },
+  "aiti-testagent-native": {
+    "target": "file-panel",
+    "field": "toolbar",
+    "labelEn": "Win",
+    "labelZh": "Win"
+  },
+  "aiti-ui-env": {
+    "target": "none"
+  },
+  "aiti-word-docx-preview": {
+    "target": "none"
+  },
+  "aiti-word-superdoc": {
+    "target": "none"
+  },
+  "aiti-zcode-agent": {
+    "target": "none"
+  },
+  "service-tunnels": {
+    "target": "file-panel",
+    "field": "dialogs",
+    "labelEn": "Service ports",
+    "labelZh": "服务端口"
+  },
+  "session-manager": {
+    "target": "none"
+  },
+  "aiti-ark-usage": {
+    "target": "none"
+  },
+  "aiti-codehub": {
+    "target": "file-panel",
+    "field": "dialogs",
+    "labelEn": "Work items",
+    "labelZh": "工作项"
+  },
+  "aiti-containers": {
+    "target": "float",
+    "floatKey": null,
+    "field": "dialogs",
+    "labelEn": "Containers",
+    "labelZh": "容器管理"
+  },
+  "aiti-crash-fatal": {
+    "target": "none"
+  },
+  "aiti-proc-tree": {
+    "target": "float",
+    "floatKey": "aiti-proc-tree:panel",
+    "field": "toolbar",
+    "labelEn": "Processes",
+    "labelZh": "子进程"
+  },
+  "aiti-secret-vault": {
+    "target": "float",
+    "floatKey": "aiti-secret-vault:panel",
+    "field": "dialogs",
+    "labelEn": "Secret Vault",
+    "labelZh": "密钥库"
+  },
+  "aiti-updater": {
+    "target": "float",
+    "floatKey": null,
+    "field": "toolbar",
+    "labelEn": "Updater",
+    "labelZh": "升级助手"
+  },
+  "aiti-codehub-joplin": {
+    "target": "none"
+  },
+  "aiti-toolbox": {
+    "target": "none"
+  },
+  "aiti-git-history": {
+    "target": "none"
+  },
+  "aiti-cmd-log": {
+    "target": "sidebar",
+    "field": "toolbar",
+    "labelEn": "Command log",
+    "labelZh": "命令日志"
+  },
+  "aiti-hotkeys": {
+    "target": "none"
+  },
+  "aiti-search-everywhere": {
+    "target": "dialog",
+    "field": "dialogs",
+    "labelEn": "Search Everywhere",
+    "labelZh": "全局搜索"
+  }
+}

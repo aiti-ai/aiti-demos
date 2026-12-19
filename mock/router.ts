@@ -128,6 +128,53 @@ async function sessionsRoute(request: MockRequest): Promise<Response> {
 
 async function agentRoute(request: MockRequest): Promise<Response> {
   const [, , id, sub] = request.segments;
+  if (id === "recovery") {
+    // Restart recovery wizard: one report of runs interrupted by the last
+    // process restart (fictional sessions from the demo's own catalog).
+    if (sub === "interrupted") {
+      // Off by default: the wizard is a modal on every page, so only the capture
+      // that asks for it (sets the flag, then reloads) gets the report.
+      let show = false;
+      try { show = typeof localStorage !== "undefined" && localStorage.getItem("demo-show-recovery") === "1"; } catch { /* storage blocked */ }
+      if (!show) return json({ items: [], pendingCount: 0, totalQueued: 0 });
+      return json({
+        items: [
+          {
+            sessionId: "demo-welcome",
+            sessionFile: "/Users/demo/.pi/agent/sessions/--Users-demo-code-pi-web--/demo-welcome.jsonl",
+            cwd: "/Users/demo/code/pi-web",
+            kind: "local",
+            interruptedAt: Date.UTC(2026, 11, 18, 8, 42),
+            state: "pending",
+            title: "Welcome to Pi Web",
+            lastPrompt: "Build the docs and run the image gate",
+            lastAssistant: "Running `npm run docs:build` …",
+            queueCount: 2,
+            turnInterrupted: true,
+            resumable: true,
+          },
+          {
+            sessionId: "demo-links",
+            sessionFile: "/Users/demo/.pi/agent/sessions/--Users-demo-code-pi-web--/demo-links.jsonl",
+            cwd: "/Users/demo/code/pi-web",
+            kind: "external",
+            interruptedAt: Date.UTC(2026, 11, 18, 8, 44),
+            state: "pending",
+            title: "Links: confirm, then expose",
+            lastPrompt: "Expose the local dev server to my phone",
+            lastAssistant: "Waiting for the tunnel to come up …",
+            queueCount: 1,
+            turnInterrupted: true,
+            resumable: false,
+            reason: "backend no longer running",
+          },
+        ],
+        pendingCount: 2,
+        totalQueued: 3,
+      });
+    }
+    if (sub === "resolve" && request.method === "POST") return json({ ok: true, failed: [] });
+  }
   if (id === "running") {
     // Full host snapshot: the sidebar merges this with the running SSE frames;
     // runActivity feeds the stage chip / queue badge / third line, runningSources
@@ -304,6 +351,7 @@ const ROUTES: Record<string, Handler> = {
   worktrees: worktreesRoute,
   cwd: cwdRoute,
   home: () => json({ home: HOME }),
+  "boot-resume": () => json({ globalEnabled: true }),
   "default-cwd": () => json({ cwd: SCRATCH_ROOT }),
   "project-trust": () => json({ requiresTrust: false, trusted: true }),
   "app-update": () => {

@@ -32,9 +32,11 @@ import { eventBusRoute } from "./event-bus";
 import { aitiHelperRoute } from "./aiti-helper";
 import { quickstartRoute } from "./quickstart";
 import { folderNestedGitRoute, gitOpsRoute } from "./git-ops";
+import { featureMocksRoute } from "./feature-mocks";
+import { cmdRoute } from "./cmd";
 import { demoOnlyMessage } from "./unavailable";
 
-let demoCounter = 0;
+let demoCounter = 7;
 
 /** aiti-ai-speek's shared polyphone mapping (settings dialog reads/writes it). */
 let polyphoneRules: Array<{ from: string; to: string; regex?: boolean; note?: string }> = [
@@ -46,7 +48,28 @@ let polyphoneRulesAt: number | null = null;
 type ExtensionManifest = Awaited<ReturnType<typeof loadExtensionManifest>>;
 type ManifestExtension = ExtensionManifest["extensions"][number];
 
+function demoFlag(name: string): boolean {
+  try {
+    return typeof localStorage !== "undefined" && localStorage.getItem(name) === "1";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Feature switches normally come from the extension manager. The static demo
+ * has no persistence, so a few "show me this" toggles are driven by a
+ * localStorage flag the capture sets before reloading. Applied to both the
+ * manifest and the status payload: the client reads the former, extman the latter.
+ */
+function withDemoFeatures<T extends { id: string; features?: unknown }>(ext: T): T {
+  if (ext.id !== "aiti-cpu-meter" || !demoFlag("demo-show-cpu-meter")) return ext;
+  const features = Array.isArray(ext.features) ? ext.features as Array<Record<string, unknown>> : [];
+  return { ...ext, features: features.map((feature) => (feature.id === "enabled" ? { ...feature, enabled: true } : feature)) };
+}
+
 function statusEntry(ext: ManifestExtension) {
+  const features = withDemoFeatures(ext).features ?? [];
   return {
     id: ext.id,
     name: ext.name,
@@ -57,7 +80,7 @@ function statusEntry(ext: ManifestExtension) {
     client: ext.clientUrl,
     icon: ext.icon,
     ui: ext.ui,
-    features: ext.features ?? [],
+    features,
     hooks: [],
     deps: [],
   };
@@ -103,7 +126,8 @@ function localeFiltered(manifest: ExtensionManifest): ExtensionManifest {
   if (cached) return cached;
   const narrowed: ExtensionManifest = {
     ...manifest,
-    extensions: manifest.extensions.map((ext) => {
+    extensions: manifest.extensions.map((original) => {
+      const ext = withDemoFeatures(original);
       const i18n = (ext.ui as { i18n?: Record<string, unknown> } | null)?.i18n;
       if (!i18n) return ext;
       const table = (i18n as Record<string, unknown>)[tableKey] ?? Object.values(i18n)[0] ?? {};
@@ -147,6 +171,7 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
   if (request.segments[3] === "assets") {
     return getRealFetch()(request.url.href);
   }
+  if (action === "aiti-cmd") return cmdRoute(request);
   if (action === "aiti-editor") return editorRoute(request);
   if (action === "aiti-models-import") return modelsImportRoute(request);
   if (action === "session-manager") return sessionManagerRoute(request);
@@ -209,11 +234,11 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
     const sub = request.segments[3];
     if (sub === "ping") return json({ pong: true, ts: Date.now() });
     if (sub === "hello") return json({ hello: "hello from the demo extension (static mock)" });
-    if (sub === "core") return json({ sessionCount: 8, runningCount: 0, home: "/Users/demo", sample: [] });
+    if (sub === "core") return json({ sessionCount: 8, runningCount: 1, home: "/Users/demo", sample: [] });
     if (sub === "shared") return json({ protocol: { ok: true, sample: { version: "1.0" } }, displayName: { zh: "示例扩展", en: "Demo Extension" } });
     if (sub === "counter") {
       demoCounter += request.method === "POST" ? 1 : 0;
-      return json({ count: demoCounter, updatedAt: new Date(0).toISOString() });
+      return json({ count: demoCounter, updatedAt: "2026-12-19T05:00:00.000Z" });
     }
     if (sub === "humor") {
       const leaf = request.segments[4];
@@ -224,6 +249,10 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
     }
     return json({ ok: true });
   }
+  // Feature panels whose owner APIs have no recorded response (hand-written,
+  // sanitized fixtures in feature-mocks.ts).
+  const featureMock = await featureMocksRoute(request);
+  if (featureMock) return featureMock;
   // An extension API the mock and the replay table both miss is usually a
   // feature added after the last capture. Keep the 404 status (callers branch
   // on it) but explain the demo boundary instead of echoing the path, which

@@ -102,22 +102,32 @@ export async function editorRoute(request: MockRequest): Promise<Response> {
   if (parts[0] === "ticket" && request.method === "POST") {
     const body = await request.json<{ filePath?: string }>();
     if (!body.filePath) return error("filePath is required", 400);
-    const content = await readProjectFile(body.filePath);
-    if (content === null) return error(currentDemoLocale() === "zh" ? "路径不在白名单内" : "path not in the allowed list", 400);
+    // Existence only: binary documents (docx/xlsx/…) must never be decoded as text.
+    const found = await lookup(body.filePath);
+    if (!found || found.kind !== "file") return error(currentDemoLocale() === "zh" ? "路径不在白名单内" : "path not in the allowed list", 400);
     return json({ ok: true, ticket: encodeTicket(body.filePath), expiresIn: 3600 });
   }
   const ticketPath = parts[0] === "t" ? decodeTicket(parts[1] ?? "") : null;
   if (!ticketPath) return error(currentDemoLocale() === "zh" ? "ticket 无效或已过期" : "invalid or expired ticket", 403);
   const endpoint = parts[2];
   if (endpoint === "stat") {
-    const content = await readProjectFile(ticketPath);
-    if (content === null) return error(currentDemoLocale() === "zh" ? "文件不存在" : "file not found", 404);
-    return json({ ok: true, mtimeMs: 0, size: content.length });
+    const found = await lookup(ticketPath);
+    if (!found || found.kind !== "file") return error(currentDemoLocale() === "zh" ? "文件不存在" : "file not found", 404);
+    return json({ ok: true, mtimeMs: 0, size: found.file.size });
   }
   if (endpoint === "file") {
-    const content = (overrides.get(ticketPath) ?? await readProjectFile(ticketPath));
-    if (content === null) return error(currentDemoLocale() === "zh" ? "文件不存在" : "file not found", 404);
-    return new Response(content, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+    const override = overrides.get(ticketPath);
+    if (override !== undefined) {
+      return new Response(override, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+    }
+    const found = await lookup(ticketPath);
+    if (!found || found.kind !== "file") return error(currentDemoLocale() === "zh" ? "文件不存在" : "file not found", 404);
+    if (isBinaryPath(ticketPath)) {
+      // Office viewers read raw bytes: serve the snapshot asset untouched.
+      const asset = assetUrl(found.file);
+      return asset ? getRealFetch()(asset) : error("file not found", 404);
+    }
+    return new Response(await readFileText(found.file), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
   }
   if (endpoint === "raw") {
     const content = (overrides.get(ticketPath) ?? await readProjectFile(ticketPath));

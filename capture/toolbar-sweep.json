@@ -1,0 +1,354 @@
+[
+  {
+    "title": "Hide sidebar",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Theme: System",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Language",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Tags (0)",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Add tag…",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Command log: full output of past bash calls (toggle the dock panel)",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Open the system status panel",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Open the process tree",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Agent manager (unified logins)",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Tasks: timed tasks & plan management",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Read aloud: AI replies are read out automatically (click to turn on)",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "AI usage report",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Bridge probe (temporary diagnostics: captures SSE/lifecycle events)",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "aiti-channels: cc-connect hosting + IM channels + admin embed",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "aiti-cmd: running / saved commands / terminal",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "CodeHub: work items and repositories",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Repositories: repo list / repo workspace / clone",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "aiti-configs: config versioning (status/commit/restore) + self-check + history shield",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Container management (Docker / Podman / nerdctl)",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Fatal crash drill: crash the page (global-error rescue page) / crash extension startup (⚠ startup-failure indicator)",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Custom Agents: register custom backends (command/args prefix/env/bridge mode)",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Pick a page element (notifies the host to inspect; picked elements enter candidates [Element N])",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "AITI mcp-bridge: bridge / debug target / execute / injection",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Doc center: workspace doc collection & full-text search",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Report an issue / send feedback",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Git history browser (commits / file history / blame / compare / reflog)",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "aiti-git-review: review changes (uncommitted / baseline / two-ref diff)",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Ops timeline",
+    "clicked": true,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "App Center",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Show file panel",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 605,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Customize widgets",
+    "clicked": true,
+    "changed": true,
+    "floats": [],
+    "dialogs": [
+      ""
+    ],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Open Folder",
+    "clicked": false,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  },
+  {
+    "title": "Collapse sidebar & widen panel",
+    "clicked": false,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "More file panel actions",
+    "clicked": false,
+    "changed": true,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": true,
+    "terminal": false
+  },
+  {
+    "title": "Hide file panel",
+    "clicked": false,
+    "changed": false,
+    "floats": [],
+    "dialogs": [],
+    "filePanel": 0,
+    "sidebarChanged": false,
+    "terminal": false
+  }
+]

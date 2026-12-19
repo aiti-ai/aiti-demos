@@ -66,6 +66,13 @@ const PROVIDERS: DemoBackend[] = [
   { type: "aiti-acp-agent/cursor", label: "ACP: cursor", agentKey: "cursor", detachable: true, maxCapabilities: ACP_CAPS },
   { type: "aiti-acp-agent/opencode", label: "ACP: opencode", agentKey: "opencode", detachable: true, maxCapabilities: ACP_CAPS },
   { type: "aiti-zcode-agent/zcode", label: "ZCode CLI (智谱)", agentKey: "zcode", detachable: true, maxCapabilities: { ...ACP_CAPS, gateway: "rpc" } },
+  // The native agent extensions each register their own backend; the labels
+  // mirror what their index.ts registers so the picker groups them correctly.
+  { type: "aiti-claude-code-agent/claude", label: "Claude Code", agentKey: "claude", detachable: true, maxCapabilities: ACP_CAPS },
+  { type: "aiti-codex-agent/codex", label: "Codex CLI", agentKey: "codex", detachable: true, maxCapabilities: ACP_CAPS },
+  { type: "aiti-cursor-agent/cursor", label: "Cursor Agent", agentKey: "cursor", detachable: true, maxCapabilities: ACP_CAPS },
+  { type: "aiti-qoder-agent/qoder", label: "Qoder CLI", agentKey: "qoder", detachable: true, maxCapabilities: ACP_CAPS },
+  { type: "aiti-codebuddy-agent/codebuddy", label: "CodeBuddy Code", agentKey: "codebuddy", detachable: true, maxCapabilities: ACP_CAPS },
   { type: "aiti-attach-agent/attach", label: "Attached agent (socket)", maxCapabilities: ATTACH_CAPS },
   { type: "aiti-echo-agent/echo", label: "Echo Agent (无 LLM 演示)", maxCapabilities: ECHO_CAPS },
   // One not-installed row: the dropdown shows it disabled with the install hint.
@@ -110,6 +117,28 @@ const MODELS: Record<string, ModelRow[]> = {
   "aiti-zcode-agent/zcode": [
     { id: "glm-4.6", provider: "zai", label: "GLM-4.6" },
     { id: "glm-4.5-air", provider: "zai", label: "GLM-4.5 Air" },
+  ],
+  "aiti-claude-code-agent/claude": [
+    { id: "claude-sonnet-4-5", provider: "anthropic", label: "Claude Sonnet 4.5", hint: "default" },
+    { id: "claude-opus-4-1", provider: "anthropic", label: "Claude Opus 4.1", hint: "deep reasoning" },
+    { id: "claude-haiku-4-5", provider: "anthropic", label: "Claude Haiku 4.5", hint: "fast" },
+  ],
+  "aiti-codex-agent/codex": [
+    { id: "gpt-5.1-codex", provider: "codex", label: "GPT-5.1 Codex", hint: "default" },
+    { id: "gpt-5.1", provider: "codex", label: "GPT-5.1" },
+    { id: "gpt-5-codex-mini", provider: "codex", label: "GPT-5 Codex Mini", hint: "fast" },
+  ],
+  "aiti-cursor-agent/cursor": [
+    { id: "auto", provider: "cursor", label: "Auto", hint: "default" },
+    { id: "composer-1", provider: "cursor", label: "Composer 1" },
+  ],
+  "aiti-qoder-agent/qoder": [
+    { id: "qwen3-coder-plus", provider: "qoder", label: "Qwen3 Coder Plus", hint: "default" },
+    { id: "kimi-k2", provider: "qoder", label: "Kimi K2" },
+  ],
+  "aiti-codebuddy-agent/codebuddy": [
+    { id: "hunyuan-code", provider: "codebuddy", label: "Hunyuan Code", hint: "default" },
+    { id: "deepseek-v3", provider: "codebuddy", label: "DeepSeek V3" },
   ],
   "aiti-attach-agent/attach": [
     { id: "inherit", provider: "attach", label: "Use the attached session's model" },

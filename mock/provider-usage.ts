@@ -214,12 +214,24 @@ const reports: Array<{ id: string; name: string; build: ReportFactory }> = [
   },
   {
     // Plan-quota provider registered by aiti-ark-usage over the host's
-    // usage-adapter channel (Volcano Ark Coding/Agent plan windows). No AK/SK is
-    // configured in the demo — exactly the auth-unavailable state a fresh
-    // install shows, so the provider-usage overview carries the new row.
+    // usage-adapter channel (Volcano Ark Coding/Agent plan windows). The demo
+    // shows a configured plan so the quota block carries real-shaped windows.
     id: "ark-plan",
     name: "Volcano Ark Plan",
-    build: () => ({ providerId: "ark-plan", providerName: "Volcano Ark Plan", capturedAt: 0, buckets: [], metrics: [] }),
+    build: (now) => ({
+      providerId: "ark-plan",
+      providerName: "Volcano Ark Plan",
+      capturedAt: now,
+      buckets: [
+        { id: "5h", label: "5h", used: 1280000, remaining: 720000, limit: 2000000, unit: "count", resetsAt: resetsIn(2 * HOUR + 12 * MINUTE, now), windowMinutes: 5 * 60, status: "ok" },
+        { id: "1w", label: "1w", used: 6400000, remaining: 3600000, limit: 10000000, unit: "count", resetsAt: resetsIn(4 * DAY + 6 * HOUR, now), windowMinutes: WEEK / MINUTE, status: "ok" },
+      ],
+      metrics: [
+        { id: "5h:doubao-pro", label: "doubao-pro", value: 860000, unit: "count", groupLabel: "5h" },
+        { id: "5h:doubao-lite", label: "doubao-lite", value: 420000, unit: "count", groupLabel: "5h" },
+      ],
+      notes: ["Plan level: Coding"],
+    }),
   },
 ];
 
@@ -229,7 +241,7 @@ function overview(now: number): { capturedAt: number; providers: OverviewEntry[]
     .map(({ id, name, build }) => ({ id, name, report: build(now) }))
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(({ id, name, report }): OverviewEntry => {
-      if (id === "github-copilot" || id === "ark-plan") {
+      if (id === "github-copilot") {
         return { providerId: id, providerName: name, kind: "usage", status: "auth-unavailable", message: "Connect this provider before querying usage." };
       }
       if (id === "siliconflow") {
@@ -255,7 +267,7 @@ export async function providerUsageRoute(request: MockRequest): Promise<Response
     const providerId = typeof body?.providerId === "string" ? body.providerId : "";
     const found = reports.find((report) => report.id === providerId);
     if (!found) return json({ providerId, status: "unsupported", message: "Unsupported provider" });
-    if (providerId === "github-copilot" || providerId === "ark-plan") return json({ providerId, status: "auth-unavailable", message: "Connect this provider before querying usage." });
+    if (providerId === "github-copilot") return json({ providerId, status: "auth-unavailable", message: "Connect this provider before querying usage." });
     if (providerId === "siliconflow") return json({ providerId, status: "query-failed", message: "The provider usage endpoint returned HTTP 503." });
     const now = Date.now();
     return json({ providerId, status: "ready", report: { ...found.build(now), providerId, providerName: found.name } });

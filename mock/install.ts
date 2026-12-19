@@ -71,6 +71,11 @@ if (typeof window !== "undefined" && !window.__piWebDemoInstalled) {
 
   window.fetch = async (input: RequestInfo | URL, init?: RequestInit): Promise<Response> => {
     const url = toUrl(input);
+    // The demo extension's middleware self-check pings a non-API path; the static
+    // build has no middleware, so answer it here instead of hitting the server.
+    if (url.origin === window.location.origin && url.pathname === "/demo-middleware") {
+      return new Response("middleware ok · x-demo: 1", { status: 200, headers: { "content-type": "text/plain" } });
+    }
     if (!isApiUrl(url)) return realFetch(input, init);
     const request = input instanceof Request ? input : null;
     const method = init?.method ?? request?.method ?? "GET";

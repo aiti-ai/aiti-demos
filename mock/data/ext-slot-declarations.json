@@ -22,6 +22,7 @@
     "aiti-model-wizard",
     "aiti-models-import",
     "aiti-pair",
+    "aiti-plan-first",
     "aiti-prompts",
     "aiti-subagents",
     "aiti-sysmon",
@@ -38,7 +39,8 @@
     "aiti-model-gateway",
     "aiti-git-history",
     "aiti-cmd-log",
-    "aiti-ppt"
+    "aiti-ppt",
+    "demo"
   ],
   "sidebarExplorerDock": [
     "aiti-acp-agent",
@@ -50,7 +52,8 @@
     "aiti-subagents",
     "aiti-sysmon",
     "aiti-codehub",
-    "aiti-proc-tree"
+    "aiti-proc-tree",
+    "demo"
   ],
   "rightFileDock": [
     "aiti-acp-agent",
@@ -70,7 +73,8 @@
     "aiti-ui-env",
     "service-tunnels",
     "aiti-codehub",
-    "aiti-model-gateway"
+    "aiti-model-gateway",
+    "demo"
   ],
   "dialogs": [
     "aiti-acp-agent",
@@ -91,6 +95,7 @@
     "aiti-model-wizard",
     "aiti-models-import",
     "aiti-msg-share",
+    "aiti-plan-first",
     "aiti-prompts",
     "aiti-recovery",
     "aiti-subagents",
@@ -104,13 +109,15 @@
     "aiti-secret-vault",
     "aiti-updater",
     "aiti-model-gateway",
-    "aiti-search-everywhere"
+    "aiti-search-everywhere",
+    "demo"
   ],
   "newSessionBackendOptions": [
     "aiti-acp-agent"
   ],
   "chatInputTop": [
-    "aiti-ai-input"
+    "aiti-ai-input",
+    "demo"
   ],
   "sessionStats": [
     "aiti-ai-input",
@@ -122,11 +129,13 @@
     "aiti-append-system",
     "aiti-doc-center",
     "aiti-model-check",
-    "aiti-ppt"
+    "aiti-ppt",
+    "demo"
   ],
   "sessionTopbar": [
     "aiti-ai-speek",
-    "session-manager"
+    "session-manager",
+    "demo"
   ],
   "assistantMessageActions": [
     "aiti-ai-speek",
@@ -137,7 +146,8 @@
     "aiti-folder",
     "aiti-msg-share",
     "aiti-containers",
-    "aiti-search-everywhere"
+    "aiti-search-everywhere",
+    "demo"
   ],
   "terminalDock": [
     "aiti-cmd"
@@ -157,30 +167,39 @@
   "banners": [
     "aiti-git-trace",
     "aiti-model-wizard",
-    "service-tunnels"
+    "service-tunnels",
+    "demo"
   ],
   "modelSelectorFooter": [
     "aiti-model-wizard"
   ],
   "userMessageActions": [
-    "aiti-msg-share"
+    "aiti-msg-share",
+    "demo"
+  ],
+  "sessionRowLeading": [
+    "aiti-plan-first"
   ],
   "sessionInfoPanel": [
-    "aiti-provider-usage"
+    "aiti-provider-usage",
+    "demo"
   ],
   "sessionStatsInline": [
     "aiti-provider-usage",
-    "aiti-sysmon"
+    "aiti-sysmon",
+    "demo"
   ],
   "queuePanel": [
     "aiti-queue-keeper"
   ],
   "newSessionWidgets": [
-    "aiti-quickstart"
+    "aiti-quickstart",
+    "demo"
   ],
   "workspacePickerActions": [
     "aiti-quickstart",
-    "session-manager"
+    "session-manager",
+    "demo"
   ],
   "recoveryDialog": [
     "aiti-recovery"
@@ -201,7 +220,8 @@
     "aiti-cmd-log"
   ],
   "sidebar": [
-    "session-manager"
+    "session-manager",
+    "demo"
   ],
   "sidebarProjects": [
     "session-manager"
@@ -213,10 +233,12 @@
     "session-manager"
   ],
   "sessionRowMeta": [
-    "session-manager"
+    "session-manager",
+    "demo"
   ],
   "sessionRowActions": [
-    "session-manager"
+    "session-manager",
+    "demo"
   ],
   "newSessionSelectors": [
     "session-manager"

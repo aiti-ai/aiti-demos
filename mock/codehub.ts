@@ -52,6 +52,9 @@ const iso = (ms: number) => new Date(ms).toISOString();
 
 const GH_INSTANCE_ID = "github";
 const GH_USER = "octo-demo";
+const JOPLIN_INSTANCE_ID = "joplin";
+const JOPLIN_USER = "demo-notes";
+const isConfigured = (id: string) => id === GH_INSTANCE_ID || id === JOPLIN_INSTANCE_ID;
 
 function instanceOf(platform: Platform, configured: boolean) {
   const base = {
@@ -85,6 +88,7 @@ function instanceOf(platform: Platform, configured: boolean) {
       },
     };
   }
+  const joplin = platform.id === JOPLIN_INSTANCE_ID;
   return {
     ...base,
     virtual: false,
@@ -94,13 +98,15 @@ function instanceOf(platform: Platform, configured: boolean) {
       hasToken: true,
       hasClientSecret: false,
       needsLogin: false,
-      account: {
-        username: GH_USER,
-        displayName: "Octo Demo",
-        extra: { "Organizations": "demo-labs", "Token scope": "repo, read:user" },
-      },
+      account: joplin
+        ? { username: JOPLIN_USER, displayName: "Demo notes", extra: { "Notebooks": "4", "Notes": "9" } }
+        : {
+          username: GH_USER,
+          displayName: "Octo Demo",
+          extra: { "Organizations": "demo-labs", "Token scope": "repo, read:user" },
+        },
       orgId: "",
-      baseUrl: "https://api.github.com",
+      baseUrl: joplin ? "http://127.0.0.1:41184" : "https://api.github.com",
       clientId: "",
     },
   };
@@ -123,9 +129,22 @@ const CONFIG_PAYLOAD = {
       account: { username: GH_USER, displayName: "Octo Demo" },
       baseUrl: "https://api.github.com",
     },
+    [JOPLIN_INSTANCE_ID]: {
+      authType: "pat",
+      alias: "Joplin",
+      aliasAuto: false,
+      ghHost: "",
+      ghUser: JOPLIN_USER,
+      hasToken: true,
+      hasRefreshToken: false,
+      hasClientSecret: false,
+      needsLogin: false,
+      account: { username: JOPLIN_USER, displayName: "Demo notes" },
+      baseUrl: "http://127.0.0.1:41184",
+    },
   },
-  providers: DESCRIPTORS.map((platform) => instanceOf(platform, platform.id === GH_INSTANCE_ID)),
-  instances: DESCRIPTORS.map((platform) => instanceOf(platform, platform.id === GH_INSTANCE_ID)),
+  providers: DESCRIPTORS.map((platform) => instanceOf(platform, isConfigured(platform.id))),
+  instances: DESCRIPTORS.map((platform) => instanceOf(platform, isConfigured(platform.id))),
 };
 
 /* ── repositories (work-item scopes are repos on GitHub) ────────────────── */
@@ -187,6 +206,65 @@ const REPOS: RepoRow[] = [
 ];
 
 const repoById = new Map(REPOS.map((repo) => [repo.id, repo]));
+
+/* ── Joplin notes (the Web Clipper Data API, mapped by aiti-codehub-joplin) ── */
+
+const JOPLIN_ALL = "__all__";
+const JOPLIN_SCOPES = [
+  { id: JOPLIN_ALL, name: "All notes" },
+  { id: "nb-eng", name: "Engineering" },
+  { id: "nb-eng-standup", name: "Engineering / Standup" },
+  { id: "nb-reading", name: "Reading list" },
+];
+
+type NoteRow = {
+  id: string;
+  scopeId: string;
+  title: string;
+  isTodo: boolean;
+  done: boolean;
+  updatedAt: number;
+  body: string;
+};
+
+const JOPLIN_NOTES: NoteRow[] = [
+  { id: "n1a2b3c4d5", scopeId: "nb-eng-standup", title: "Standup 2026-12-18: bridge reconnect fix", isTodo: false, done: false, updatedAt: ago(25 * MINUTE), body: "Fixed the bridge reconnect loop; the session list no longer flickers on resume.\n\n- root cause: stale endpoint after reload\n- fix: re-resolve on SSE error" },
+  { id: "n2b3c4d5e6", scopeId: "nb-eng-standup", title: "Review the worktree diff before merging", isTodo: true, done: false, updatedAt: ago(40 * MINUTE), body: "- [ ] read the diff\n- [ ] run the extension tests" },
+  { id: "n3c4d5e6f7", scopeId: "nb-eng-standup", title: "Write down the deploy checklist", isTodo: true, done: true, updatedAt: ago(2 * HOUR), body: "Deploy checklist is in the runbook notebook." },
+  { id: "n4d5e6f7a8", scopeId: "nb-eng", title: "Idea: cache the extension manifest by content hash", isTodo: false, done: false, updatedAt: ago(3 * HOUR), body: "The manifest is static per deploy; hashing the file would skip a parse on every boot." },
+  { id: "n5e6f7a8b9", scopeId: "nb-eng", title: "Flaky test: terminal resize races the xterm fit", isTodo: true, done: false, updatedAt: ago(5 * HOUR), body: "The fit addon fires before the container has its final size in the headless run." },
+  { id: "n6f7a8b9c0", scopeId: "nb-eng", title: "Pin the docs build to the node version in .nvmrc", isTodo: true, done: false, updatedAt: ago(1 * DAY), body: "" },
+  { id: "n7a8b9c0d1", scopeId: "nb-reading", title: "Read: designing event-driven UIs", isTodo: false, done: false, updatedAt: ago(2 * DAY), body: "Notes while reading the article on event buses." },
+  { id: "n8b9c0d1e2", scopeId: "nb-reading", title: "Try the SQLite WAL tuning tips", isTodo: true, done: false, updatedAt: ago(3 * DAY), body: "wal_autocheckpoint, busy_timeout, and batching writes." },
+  { id: "n9c0d1e2f3", scopeId: "nb-reading", title: "Bookmark: accessibility checklist", isTodo: false, done: false, updatedAt: ago(4 * DAY), body: "Contrast, focus order, reduced motion, keyboard traps." },
+];
+
+function mapNote(row: NoteRow) {
+  const scope = { kind: "project", id: row.scopeId, label: JOPLIN_SCOPES.find((s) => s.id === row.scopeId)?.name ?? row.scopeId };
+  return {
+    id: row.id,
+    key: row.id.slice(0, 8),
+    title: row.title,
+    type: row.isTodo ? "todo" : "note",
+    status: row.isTodo ? (row.done ? "done" : "todo") : "note",
+    state: row.done ? "closed" : "open",
+    tags: [],
+    description: row.body,
+    descriptionFormat: "markdown" as const,
+    createdAt: row.updatedAt,
+    updatedAt: row.updatedAt,
+    webUrl: `joplin://x-callback-url/openNote?id=${encodeURIComponent(row.id)}`,
+    scope,
+  };
+}
+
+function joplinRows(scopeId: string, keyword: string, states: string[], excludeTerminal: boolean) {
+  let rows = scopeId === JOPLIN_ALL ? JOPLIN_NOTES : JOPLIN_NOTES.filter((note) => note.scopeId === scopeId);
+  if (keyword) rows = rows.filter((note) => note.title.toLowerCase().includes(keyword) || note.body.toLowerCase().includes(keyword));
+  if (states.length) rows = rows.filter((note) => states.includes(note.done ? "closed" : "open"));
+  else if (excludeTerminal) rows = rows.filter((note) => !note.done);
+  return [...rows].sort((a, b) => b.updatedAt - a.updatedAt);
+}
 
 /* ── work items (GitHub issues) ─────────────────────────────────────────── */
 
@@ -375,6 +453,78 @@ const COMMENTS: Record<string, Array<{ id: string; author: string; body: string;
     },
   ],
 };
+
+/* ── pull requests & discussions (capability-gated tabs in the repo workspace) ── */
+
+const PR_SCOPE = { kind: "repo", id: "demo-labs/pi-web-demo", label: "demo-labs/pi-web-demo" };
+
+const PULL_REQUESTS = [
+  {
+    id: "pr-1044", key: "1044", number: 1044,
+    title: "feat(session): per-session timer chip",
+    type: "PullRequest", state: "open", status: "open",
+    pr: { sourceBranch: "feat/session-timer", targetBranch: "main", draft: false },
+    creator: "octo-maintainer",
+    tags: [],
+    description: "Adds the per-session timer chip behind `feature.sessionTimer`. Ships the store slice and the composer affordance; docs follow in a separate pass.",
+    descriptionFormat: "markdown" as const,
+    createdAt: ago(2 * DAY), updatedAt: ago(3 * HOUR), scope: PR_SCOPE,
+  },
+  {
+    id: "pr-1039", key: "1039", number: 1039,
+    title: "release: v0.19.0",
+    type: "PullRequest", state: "closed", status: "merged",
+    pr: { sourceBranch: "release/v0.19", targetBranch: "main", merged: true },
+    creator: "octo-maintainer",
+    tags: ["release"],
+    description: "Version bump, changelog and the fixture layout docs recorded for the 0.19 cut.",
+    descriptionFormat: "markdown" as const,
+    createdAt: ago(4 * DAY), updatedAt: ago(2 * DAY), scope: PR_SCOPE,
+  },
+  {
+    id: "pr-1035", key: "1035", number: 1035,
+    title: "draft(docs): fixture layout guide",
+    type: "PullRequest", state: "open", status: "draft",
+    pr: { sourceBranch: "docs/fixture-layout", targetBranch: "main", draft: true },
+    creator: GH_USER,
+    tags: ["docs"],
+    description: "Work in progress: where fixtures live, how shards are cut, and how to regenerate them.",
+    descriptionFormat: "markdown" as const,
+    createdAt: ago(26 * HOUR), updatedAt: ago(9 * HOUR), scope: PR_SCOPE,
+  },
+];
+
+const DISCUSSION_CATEGORIES = [
+  { id: "general", name: "General" },
+  { id: "ideas", name: "Ideas" },
+  { id: "q-a", name: "Q&A" },
+];
+
+const DISCUSSIONS = [
+  {
+    id: "disc-12", key: "12", number: 12,
+    title: "Ideas: pin a repo workspace per session",
+    type: "Discussion", state: "open", status: "open",
+    creator: "octo-maintainer",
+    tags: ["Ideas"],
+    description: "Remembering the last repo per provider is nice; would a per-session pin be even better? Curious how often people switch between two repos in one sitting.",
+    descriptionFormat: "markdown" as const,
+    createdAt: ago(3 * DAY), updatedAt: ago(30 * HOUR), scope: PR_SCOPE,
+  },
+  {
+    id: "disc-9", key: "9", number: 9,
+    title: "Q&A: does the Local tab need the git-ops engine?",
+    type: "Discussion", state: "open", status: "answered",
+    creator: GH_USER,
+    tags: ["Q&A"],
+    description: "The Local tab reads branch / dirty files through aiti-git-ops — is that engine required, or does it degrade gracefully without it?",
+    descriptionFormat: "markdown" as const,
+    createdAt: ago(6 * DAY), updatedAt: ago(5 * DAY), scope: PR_SCOPE,
+  },
+];
+
+const codehubItemById = (id: string) =>
+  PULL_REQUESTS.find((row) => row.id === id) ?? DISCUSSIONS.find((row) => row.id === id) ?? null;
 
 /* ── repository files (a small, plausible tree) ─────────────────────────── */
 
@@ -659,8 +809,13 @@ export async function codehubRoute(request: MockRequest): Promise<Response> {
   if (method === "POST" && head === "state" && sub === "recent") return json({ ok: true, recents: STATE.recents });
 
   if (head === "workitems") {
+    const provider = request.query("provider") ?? GH_INSTANCE_ID;
     if (method === "GET" && sub === "scopes") {
       const q = (request.query("q") ?? "").trim().toLowerCase();
+      if (provider === JOPLIN_INSTANCE_ID) {
+        const rows = JOPLIN_SCOPES.filter((scope) => !q || scope.name.toLowerCase().includes(q));
+        return json(pageOf(rows, request, 100));
+      }
       const rows = REPOS.filter((repo) => !q || repo.description.toLowerCase().includes(q) || repo.path.toLowerCase().includes(q));
       return json(pageOf(rows, request, 100));
     }
@@ -671,6 +826,11 @@ export async function codehubRoute(request: MockRequest): Promise<Response> {
       for (const scope of scopes) {
         const id = String(scope.scopeId ?? scope.id ?? "");
         if (!id) continue;
+        if (String(body.provider ?? "") === JOPLIN_INSTANCE_ID) {
+          const open = joplinRows(id, "", [], true).length;
+          counts[id] = { open, changed: id === "nb-eng-standup" ? 1 : 0, seenAt: null };
+          continue;
+        }
         const open = ISSUES.filter((issue) => issue.repoId === id && issue.state === "open").length;
         counts[id] = { open, changed: id === "demo-labs/pi-web-demo" ? 2 : 0, seenAt: null };
       }
@@ -684,14 +844,28 @@ export async function codehubRoute(request: MockRequest): Promise<Response> {
       return json({ ok: true, comments: COMMENTS[sub] ?? [] });
     }
     if (method === "GET" && sub) {
+      if (provider === JOPLIN_INSTANCE_ID) {
+        const note = JOPLIN_NOTES.find((row) => row.id === sub);
+        if (!note) return json({ ok: false, code: "not_found", error: `No note ${sub} in this demo` }, 404);
+        return json({ ok: true, item: mapNote(note), usage: {} });
+      }
       const issue = ISSUES.find((row) => row.id === sub);
-      if (!issue) return json({ ok: false, code: "not_found", error: `No issue ${sub} in this demo` }, 404);
+      if (!issue) {
+        const extra = codehubItemById(sub);
+        if (extra) return json({ ok: true, item: extra, usage: {} });
+        return json({ ok: false, code: "not_found", error: `No issue ${sub} in this demo` }, 404);
+      }
       return json({ ok: true, item: mapIssue(issue), usage: STATE.usage[`github:${sub}`] ?? {} });
     }
     if (method === "GET" && !sub) {
-      const scopeId = request.query("scopeId") ?? "demo-labs/pi-web-demo";
+      const scopeId = request.query("scopeId") ?? (provider === JOPLIN_INSTANCE_ID ? JOPLIN_ALL : "demo-labs/pi-web-demo");
       const keyword = (request.query("keyword") ?? "").trim().toLowerCase();
       const states = listOf(request.query("states"));
+      if (provider === JOPLIN_INSTANCE_ID) {
+        const rows = joplinRows(scopeId, keyword, states, request.query("excludeTerminal") === "1");
+        const page = pageOf(rows, request, 50);
+        return json({ ...page, items: page.items.map(mapNote) });
+      }
       const labels = listOf(request.query("labels"));
       const assignee = request.query("assignee") ?? "";
       const excludeTerminal = request.query("excludeTerminal") === "1";
@@ -704,6 +878,24 @@ export async function codehubRoute(request: MockRequest): Promise<Response> {
       rows = [...rows].sort((a, b) => b.updatedAt - a.updatedAt);
       const page = pageOf(rows, request, 50);
       return json({ ...page, items: page.items.map(mapIssue) });
+    }
+  }
+
+  if (method === "GET" && head === "pullrequests") {
+    const state = request.query("state") ?? "open";
+    let rows = PULL_REQUESTS;
+    if (state === "open") rows = rows.filter((pr) => pr.state === "open");
+    if (state === "closed") rows = rows.filter((pr) => pr.state === "closed");
+    rows = [...rows].sort((a, b) => b.updatedAt - a.updatedAt);
+    return json(pageOf(rows, request, 50));
+  }
+
+  if (head === "discussions") {
+    if (method === "GET" && sub === "categories") return json({ ok: true, categories: DISCUSSION_CATEGORIES });
+    if (method === "GET" && !sub) return json(pageOf([...DISCUSSIONS].sort((a, b) => b.updatedAt - a.updatedAt), request, 50));
+    if (method === "GET" && sub) {
+      const row = DISCUSSIONS.find((d) => d.id === sub);
+      return row ? json({ ok: true, item: row, usage: {} }) : json({ ok: false, code: "not_found", error: `No discussion ${sub} in this demo` }, 404);
     }
   }
 
