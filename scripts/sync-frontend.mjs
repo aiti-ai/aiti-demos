@@ -132,8 +132,23 @@ for (const f of ["file-name.ts", "file-type-icons.ts", "dock-icons.ts"]) {
 }
 
 // Public assets referenced by the UI (served from /icons and /provider-icons.svg).
-rmSync(join(demoDir, "public", "icons"), { recursive: true, force: true });
-cpSync(join(sourceRoot, "public", "icons"), join(demoDir, "public", "icons"), { recursive: true });
+// The brand mark (favicon / app icon / apple touch icon) is the one thing NOT
+// taken from the host: aiti-demos ships its own green-marked copy in
+// assets/brand so the demo stays visually distinct from the official site.
+const BRAND_ICONS = ["icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const demoIcons = join(demoDir, "public", "icons");
+const sourceIcons = join(sourceRoot, "public", "icons");
+rmSync(demoIcons, { recursive: true, force: true });
+mkdirSync(demoIcons, { recursive: true });
+for (const name of readdirSync(sourceIcons)) {
+  if (BRAND_ICONS.includes(name)) continue;
+  cpSync(join(sourceIcons, name), join(demoIcons, name), { recursive: true });
+}
+for (const name of BRAND_ICONS) {
+  const src = join(demoDir, "assets", "brand", name);
+  if (!existsSync(src)) throw new Error(`missing demo brand asset: ${src}`);
+  cpSync(src, join(demoIcons, name));
+}
 for (const name of ["provider-icons.svg"]) {
   const src = join(sourceRoot, "public", name);
   if (existsSync(src)) cpSync(src, join(demoDir, "public", name));
