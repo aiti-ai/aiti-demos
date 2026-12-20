@@ -38,6 +38,7 @@ import { attachTerminalStream, terminalRoutes } from "./terminal";
 import { hostingRoute } from "./session-hosting";
 import { sessionBackendsRoute } from "./session-backends";
 import { sessionStatsRoute, sessionUiStateRoute } from "./session-meta";
+import { worktreeProvisioningRoute } from "./worktree-provisioning";
 
 type Handler = (request: MockRequest) => Promise<Response> | Response;
 
@@ -281,10 +282,17 @@ async function fileIndexRoute(request: MockRequest): Promise<Response> {
 }
 
 async function worktreesRoute(request: MockRequest): Promise<Response> {
+  const provisioning = worktreeProvisioningRoute(request);
+  if (provisioning) return provisioning;
   if (request.method === "POST" && request.segments[2] === "query") {
     const body = await request.json<{ cwd?: string }>();
     request = new MockRequest(new URL(`/api/worktrees?cwd=${encodeURIComponent(body.cwd ?? "")}`, request.url), "GET", null, request.signal);
   }
+  if (request.method === "POST") {
+    const body = await request.json<{ branch?: string }>();
+    return json({ path: WORKTREE_ROOT, branch: typeof body.branch === "string" ? body.branch : WORKTREE_BRANCH });
+  }
+  if (request.method === "DELETE") return json({ success: true });
   if (request.method !== "GET") return error(demoOnlyMessage(), 501);
   const cwd = request.query("cwd");
   const root = projectRoot(cwd);
