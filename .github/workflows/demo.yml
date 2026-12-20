@@ -70,6 +70,11 @@ jobs:
         with:
           repository: aiti-ai/aiti-ai
           path: aiti-ai
+      # A fresh aiti-ai clone has no node_modules, but its extension sources
+      # import @aiti-ai/ext-shared by package name. Materialize the in-repo link
+      # (the same helper local builds run) before the manifest build imports them.
+      - name: Link ext-shared in the aiti-ai checkout
+        run: node aiti-ai/scripts/link-shared-deps.mjs
       - uses: actions/setup-node@v7
         with:
           node-version: 26.15.1

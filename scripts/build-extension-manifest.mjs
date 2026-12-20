@@ -465,7 +465,15 @@ if (fullMode) {
     const sourceDir = join(sourceRoot, "extensions", id);
     const indexPath = join(sourceDir, "index.ts");
     if (!existsSync(indexPath)) { console.log(`[ext] force ${id}: no source at ${sourceDir}`); continue; }
-    const mod = await jiti.import(pathToFileURL(indexPath).href);
+    // A forced extension is a bonus tier entry: one unresolvable dependency must
+    // not take down the whole build (the regular tier entries already tolerate it).
+    let mod;
+    try {
+      mod = await jiti.import(pathToFileURL(indexPath).href);
+    } catch (err) {
+      console.log(`[ext] force ${id}: import failed (${err?.message ?? err})`);
+      continue;
+    }
     const ext = mod.default;
     const clientRel = String(ext?.client ?? "");
     if (!ext?.id || !clientRel || !existsSync(join(sourceDir, clientRel))) { console.log(`[ext] force ${id}: client bundle not built`); continue; }
