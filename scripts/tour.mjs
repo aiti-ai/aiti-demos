@@ -402,11 +402,18 @@ try {
     // inside the detector's timing window) and assert one result per provider.
     await go(base);
     await page.evaluate(() => new Promise((resolve) => {
-      const press = () => window.dispatchEvent(new KeyboardEvent("keydown", {
-        key: "Shift", code: "ShiftLeft", shiftKey: true, bubbles: true,
+      // The detector follows IntelliJ's ModifierKeyDoubleClickHandler: a complete
+      // Shift down -> up -> down -> up sequence, firing on the second release.
+      const fire = (type, shiftKey) => window.dispatchEvent(new KeyboardEvent(type, {
+        key: "Shift", code: "ShiftLeft", shiftKey, bubbles: true,
       }));
-      press();
-      setTimeout(() => { press(); setTimeout(resolve, 50); }, 120);
+      fire("keydown", true);
+      fire("keyup", false);
+      setTimeout(() => {
+        fire("keydown", true);
+        fire("keyup", false);
+        setTimeout(resolve, 50);
+      }, 120);
     }));
     await page.waitForSelector('[role="dialog"] input', { timeout: 15_000 });
     await page.evaluate(() => {
