@@ -4,6 +4,7 @@
       "id": "aiti-acp-agent",
       "name": "ACP Agents (通用 ACP 驱动)",
       "version": "0.3.30",
+      "client": "dist/acp-manager.mjs",
       "clientUrl": "/api/extensions/aiti-acp-agent/assets/dist/acp-manager.mjs?v=22849844cf8f",
       "ui": {
         "clientImmediately": true,
@@ -159,6 +160,7 @@
       "id": "aiti-agent-badge",
       "name": "Agent Badge",
       "version": "0.1.15",
+      "client": "dist/aiti-agent-badge.mjs",
       "clientUrl": "/api/extensions/aiti-agent-badge/assets/dist/aiti-agent-badge.mjs?v=ebade4ed7e3d",
       "ui": {
         "composerTools": [],
@@ -434,6 +436,7 @@
       "id": "aiti-agent-manager",
       "name": "Agent 管理界面",
       "version": "0.2.21",
+      "client": "dist/agent-manager-client.mjs",
       "clientUrl": "/api/extensions/aiti-agent-manager/assets/dist/agent-manager-client.mjs?v=921fae03b2b8",
       "ui": {
         "clientImmediately": false,
@@ -706,6 +709,7 @@
       "id": "aiti-ai-input",
       "name": "AI input",
       "version": "0.4.31",
+      "client": "dist/aiti-ai-input-client.mjs",
       "clientUrl": "/api/extensions/aiti-ai-input/assets/dist/aiti-ai-input-client.mjs?v=77d4349f9875",
       "ui": {
         "toolbar": [
@@ -1203,6 +1207,7 @@
       "id": "aiti-ai-schedule",
       "name": "AI 自调度（计划管理）",
       "version": "0.4.26",
+      "client": "dist/aiti-ai-schedule.mjs",
       "clientUrl": "/api/extensions/aiti-ai-schedule/assets/dist/aiti-ai-schedule.mjs?v=4d779f472ee6",
       "ui": {
         "clientImmediately": false,
@@ -1751,6 +1756,7 @@
       "id": "aiti-ai-speek",
       "name": "跟读模式（AI 输出朗读）",
       "version": "0.2.16",
+      "client": "dist/aiti-ai-speek-client.mjs",
       "clientUrl": "/api/extensions/aiti-ai-speek/assets/dist/aiti-ai-speek-client.mjs?v=616c48b72002",
       "ui": {
         "toolbar": [
@@ -2393,6 +2399,7 @@
       "id": "aiti-ai-usage",
       "name": "AI Usage",
       "version": "0.1.23",
+      "client": "dist/aiti-ai-usage.mjs",
       "clientUrl": "/api/extensions/aiti-ai-usage/assets/dist/aiti-ai-usage.mjs?v=6578d082340c",
       "ui": {
         "clientImmediately": false,
@@ -2755,6 +2762,7 @@
       "id": "aiti-app-center",
       "name": "应用中心",
       "version": "0.2.28",
+      "client": "dist/aiti-app-center-client.mjs",
       "clientUrl": "/api/extensions/aiti-app-center/assets/dist/aiti-app-center-client.mjs?v=1a01108b993c",
       "ui": {
         "clientImmediately": false,
@@ -2901,6 +2909,7 @@
       "id": "aiti-append-system",
       "name": "追加系统提示词（APPEND_SYSTEM.md 管理）",
       "version": "0.1.0",
+      "client": "dist/aiti-append-system-client.mjs",
       "clientUrl": "/api/extensions/aiti-append-system/assets/dist/aiti-append-system-client.mjs?v=e2f47eee953f",
       "ui": {
         "toolbar": [
@@ -3039,6 +3048,7 @@
       "id": "aiti-channels",
       "name": "IM 渠道（cc-connect 大前端）",
       "version": "0.1.27",
+      "client": "dist/aiti-channels-client.mjs",
       "clientUrl": "/api/extensions/aiti-channels/assets/dist/aiti-channels-client.mjs?v=eb0ef06c5640",
       "ui": {
         "clientImmediately": false,
@@ -4331,6 +4341,7 @@
       "id": "aiti-cmd",
       "name": "aiti 命令管理器（真 TTY 终端 + 常用命令）",
       "version": "0.3.22",
+      "client": "dist/aiti-cmd-client.mjs",
       "clientUrl": "/api/extensions/aiti-cmd/assets/dist/aiti-cmd-client.mjs?v=c30403ddbdca",
       "ui": {
         "composerTools": [],
@@ -5571,6 +5582,7 @@
       "id": "aiti-configs",
       "name": "配置版本化 + 崩溃自检（安全网）",
       "version": "0.1.24",
+      "client": "dist/aiti-configs-client.mjs",
       "clientUrl": "/api/extensions/aiti-configs/assets/dist/aiti-configs-client.mjs?v=e235509a34d3",
       "ui": {
         "clientImmediately": false,
@@ -5770,6 +5782,7 @@
       "id": "aiti-cpu-meter",
       "name": "主线程流畅度检测器（读秒 + 0-100 分 + 可注入任意站点）",
       "version": "0.2.22",
+      "client": "dist/aiti-cpu-meter-client.mjs",
       "clientUrl": "/api/extensions/aiti-cpu-meter/assets/dist/aiti-cpu-meter-client.mjs?v=8b389c20965c",
       "ui": {
         "i18n": {
@@ -5858,6 +5871,7 @@
       "id": "aiti-ctx-meter",
       "name": "上下文圆环（context %）",
       "version": "0.1.25",
+      "client": "dist/aiti-ctx-meter-client.mjs",
       "clientUrl": "/api/extensions/aiti-ctx-meter/assets/dist/aiti-ctx-meter-client.mjs?v=234fef3e3114",
       "ui": {
         "i18n": {
@@ -5950,6 +5964,7 @@
       "id": "aiti-custom-agent",
       "name": "自定义 Agent",
       "version": "0.1.24",
+      "client": "dist/custom-agent-client.mjs",
       "clientUrl": "/api/extensions/aiti-custom-agent/assets/dist/custom-agent-client.mjs?v=1d7f11ea2d8a",
       "ui": {
         "i18n": {
@@ -6181,6 +6196,7 @@
       "id": "aiti-debug-inject",
       "name": "AITI 远程调试注入（可配置目标 pi-web）",
       "version": "0.3.19",
+      "client": "dist/aiti-debug-inject-client.mjs",
       "clientUrl": "/api/extensions/aiti-debug-inject/assets/dist/aiti-debug-inject-client.mjs?v=42862a200407",
       "ui": {
         "i18n": {
@@ -6222,6 +6238,7 @@
       "id": "aiti-devtools",
       "name": "aiti devtools（页面内 AI 调试助手）",
       "version": "0.2.2",
+      "client": "dist/aiti-client.mjs",
       "clientUrl": "/api/extensions/aiti-devtools/assets/dist/aiti-client.mjs?v=4a378e298f20",
       "ui": {
         "toolbar": [
@@ -6455,6 +6472,7 @@
       "id": "aiti-doc-center",
       "name": "文档中心",
       "version": "0.1.26",
+      "client": "dist/aiti-doc-center-client.mjs",
       "clientUrl": "/api/extensions/aiti-doc-center/assets/dist/aiti-doc-center-client.mjs?v=b8396d63e710",
       "ui": {
         "clientImmediately": false,
@@ -6759,6 +6777,7 @@
       "id": "aiti-draft-keeper",
       "name": "Draft Keeper",
       "version": "0.1.20",
+      "client": "dist/aiti-draft-keeper-client.mjs",
       "clientUrl": "/api/extensions/aiti-draft-keeper/assets/dist/aiti-draft-keeper-client.mjs?v=03ad013935fa",
       "ui": null,
       "source": "user",
@@ -6790,6 +6809,7 @@
       "id": "aiti-editor",
       "name": "aiti-editor",
       "version": "1.0.38",
+      "client": "dist/aiti-editor-client.mjs",
       "clientUrl": "/api/extensions/aiti-editor/assets/dist/aiti-editor-client.mjs?v=c6332b37bb35",
       "ui": {
         "clientImmediately": false,
@@ -8078,6 +8098,7 @@
       "id": "aiti-event-bus",
       "name": "页面事件总线",
       "version": "0.1.21",
+      "client": "dist/aiti-event-bus-client.mjs",
       "clientUrl": "/api/extensions/aiti-event-bus/assets/dist/aiti-event-bus-client.mjs?v=dbb0bede9788",
       "ui": {
         "i18n": {
@@ -8098,6 +8119,7 @@
       "id": "aiti-extman",
       "name": "aiti 扩展管理器",
       "version": "0.1.33",
+      "client": "dist/aiti-extman-client.mjs",
       "clientUrl": "/api/extensions/aiti-extman/assets/dist/aiti-extman-client.mjs?v=86ee81a5a0c4",
       "ui": {
         "clientImmediately": false,
@@ -8611,6 +8633,7 @@
       "id": "aiti-feedback",
       "name": "报告问题",
       "version": "0.1.8",
+      "client": "dist/aiti-feedback-client.mjs",
       "clientUrl": "/api/extensions/aiti-feedback/assets/dist/aiti-feedback-client.mjs?v=3614a021eeb1",
       "ui": {
         "clientImmediately": false,
@@ -8725,6 +8748,7 @@
       "id": "aiti-float",
       "name": "弹窗浮动增强",
       "version": "0.5.24",
+      "client": "dist/aiti-float-client.mjs",
       "clientUrl": "/api/extensions/aiti-float/assets/dist/aiti-float-client.mjs?v=13a4da7f2946",
       "ui": {
         "i18n": {
@@ -8745,6 +8769,7 @@
       "id": "aiti-folder",
       "name": "aiti-folder",
       "version": "0.1.33",
+      "client": "dist/aiti-folder-client.mjs",
       "clientUrl": "/api/extensions/aiti-folder/assets/dist/aiti-folder-client.mjs?v=2895d43aa2a4",
       "ui": {
         "fileViewer": [
@@ -9078,6 +9103,7 @@
       "id": "aiti-git-review",
       "name": "Git 代码审核",
       "version": "0.2.24",
+      "client": "dist/aiti-git-review-client.mjs",
       "clientUrl": "/api/extensions/aiti-git-review/assets/dist/aiti-git-review-client.mjs?v=31c50dabf1a2",
       "ui": {
         "clientImmediately": false,
@@ -9206,6 +9232,7 @@
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
       "version": "0.2.32",
+      "client": "dist/aiti-git-trace-client.mjs",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
         "composerTools": [],
@@ -9894,6 +9921,7 @@
       "id": "aiti-helper",
       "name": "AI Helper（扩展的一句话 AI 能力）",
       "version": "0.5.26",
+      "client": "dist/aiti-helper-client.mjs",
       "clientUrl": "/api/extensions/aiti-helper/assets/dist/aiti-helper-client.mjs?v=09ca23bbda64",
       "ui": {
         "clientImmediately": true,
@@ -10171,6 +10199,7 @@
       "id": "aiti-mail",
       "name": "邮件发送",
       "version": "0.1.21",
+      "client": "dist/aiti-mail-client.mjs",
       "clientUrl": "/api/extensions/aiti-mail/assets/dist/aiti-mail-client.mjs?v=606b227fff02",
       "ui": {
         "clientImmediately": false,
@@ -10298,6 +10327,7 @@
       "id": "aiti-model-check",
       "name": "模型可用性管理（探测 / 429 限流识别）",
       "version": "0.1.23",
+      "client": "dist/aiti-model-check-client.mjs",
       "clientUrl": "/api/extensions/aiti-model-check/assets/dist/aiti-model-check-client.mjs?v=26f69f442501",
       "ui": {
         "clientImmediately": true,
@@ -10977,6 +11007,7 @@
       "id": "aiti-model-recent",
       "name": "Model Recent",
       "version": "0.1.23",
+      "client": "dist/aiti-model-recent.mjs",
       "clientUrl": "/api/extensions/aiti-model-recent/assets/dist/aiti-model-recent.mjs?v=a9117c0ec923",
       "ui": {
         "i18n": {
@@ -11002,6 +11033,7 @@
       "id": "aiti-model-wizard",
       "name": "模型添加向导（目录搜索 / 反向匹配 / 自动探测）",
       "version": "0.1.37",
+      "client": "dist/aiti-model-wizard-client.mjs",
       "clientUrl": "/api/extensions/aiti-model-wizard/assets/dist/aiti-model-wizard-client.mjs?v=ec0d5c801b52",
       "ui": {
         "toolbar": [
@@ -13338,6 +13370,7 @@
       "id": "aiti-models-import",
       "name": "模型配置导入（从其他 agent）",
       "version": "0.1.25",
+      "client": "dist/aiti-models-import.mjs",
       "clientUrl": "/api/extensions/aiti-models-import/assets/dist/aiti-models-import.mjs?v=224c27fafdcf",
       "ui": {
         "toolbar": [
@@ -13654,6 +13687,7 @@
       "id": "aiti-msg-anchor",
       "name": "消息锚点横幅",
       "version": "0.1.22",
+      "client": "dist/aiti-msg-anchor-client.mjs",
       "clientUrl": "/api/extensions/aiti-msg-anchor/assets/dist/aiti-msg-anchor-client.mjs?v=6d99678aa30f",
       "ui": {
         "clientDependsOn": [
@@ -13748,6 +13782,7 @@
       "id": "aiti-msg-nav",
       "name": "消息滚动导航",
       "version": "0.1.22",
+      "client": "dist/aiti-msg-nav-client.mjs",
       "clientUrl": "/api/extensions/aiti-msg-nav/assets/dist/aiti-msg-nav-client.mjs?v=d41b04eeb972",
       "ui": {
         "clientDependsOn": [],
@@ -13798,6 +13833,7 @@
       "id": "aiti-msg-share",
       "name": "消息分享",
       "version": "0.1.24",
+      "client": "dist/aiti-msg-share-client.mjs",
       "clientUrl": "/api/extensions/aiti-msg-share/assets/dist/aiti-msg-share-client.mjs?v=6d0285979b9e",
       "ui": {
         "i18n": {
@@ -14118,6 +14154,7 @@
       "id": "aiti-msg-smart",
       "name": "消息智能（段落点击识别）",
       "version": "0.1.27",
+      "client": "dist/aiti-msg-smart-client.mjs",
       "clientUrl": "/api/extensions/aiti-msg-smart/assets/dist/aiti-msg-smart-client.mjs?v=a0dc9ad12e35",
       "ui": {
         "clientDependsOn": [],
@@ -14475,6 +14512,7 @@
       "id": "aiti-onlyoffice",
       "name": "aiti-onlyoffice",
       "version": "0.2.4",
+      "client": "dist/aiti-onlyoffice-client.mjs",
       "clientUrl": "/api/extensions/aiti-onlyoffice/assets/dist/aiti-onlyoffice-client.mjs?v=a34e9d6c4a54",
       "ui": {
         "i18n": {
@@ -14577,6 +14615,7 @@
       "id": "aiti-pair",
       "name": "设备互连（临时聊天 / 互传文件）",
       "version": "0.1.16",
+      "client": "dist/aiti-pair-client.mjs",
       "clientUrl": "/api/extensions/aiti-pair/assets/dist/aiti-pair-client.mjs?v=b537929a5d65",
       "ui": {
         "rightFileDock": [
@@ -14696,6 +14735,7 @@
       "id": "aiti-plan-first",
       "name": "方案先行",
       "version": "0.2.10",
+      "client": "dist/aiti-plan-first-client.mjs",
       "clientUrl": "/api/extensions/aiti-plan-first/assets/dist/aiti-plan-first-client.mjs?v=69ba9682efe8",
       "ui": {
         "toolbar": [
@@ -15156,6 +15196,7 @@
       "id": "aiti-prompts",
       "name": "aiti prompt 片段收藏库",
       "version": "0.1.24",
+      "client": "dist/aiti-prompts-client.mjs",
       "clientUrl": "/api/extensions/aiti-prompts/assets/dist/aiti-prompts-client.mjs?v=9914912d2038",
       "ui": {
         "clientImmediately": false,
@@ -15557,6 +15598,7 @@
       "id": "aiti-provider-usage",
       "name": "Provider Usage",
       "version": "0.1.25",
+      "client": "dist/aiti-provider-usage.mjs",
       "clientUrl": "/api/extensions/aiti-provider-usage/assets/dist/aiti-provider-usage.mjs?v=d53ffde1dad1",
       "ui": {
         "sessionInfoPanel": [
@@ -15711,8 +15753,9 @@
     {
       "id": "aiti-qoder-agent",
       "name": "Qoder CLI (国际/CN 独立 CLI·非 IDE)",
-      "version": "0.4.30",
-      "clientUrl": null,
+      "version": "0.4.32",
+      "client": "dist/qoder-client.mjs",
+      "clientUrl": "/api/extensions/aiti-qoder-agent/assets/dist/qoder-client.mjs?v=2026c01f2817",
       "ui": {
         "provides": [
           "session-agent-source"
@@ -15838,6 +15881,7 @@
       "id": "aiti-queue-keeper",
       "name": "Queue Keeper",
       "version": "0.1.24",
+      "client": "dist/aiti-queue-keeper.mjs",
       "clientUrl": "/api/extensions/aiti-queue-keeper/assets/dist/aiti-queue-keeper.mjs?v=6763af5f8bc7",
       "ui": {
         "composerTools": [],
@@ -16018,6 +16062,7 @@
       "id": "aiti-quickstart",
       "name": "快速上手",
       "version": "0.3.6",
+      "client": "dist/aiti-quickstart-client.mjs",
       "clientUrl": "/api/extensions/aiti-quickstart/assets/dist/aiti-quickstart-client.mjs?v=2a068a8ac3d0",
       "ui": {
         "clientImmediately": false,
@@ -16416,6 +16461,7 @@
       "id": "aiti-recovery",
       "name": "Recovery",
       "version": "0.1.23",
+      "client": "dist/aiti-recovery.mjs",
       "clientUrl": "/api/extensions/aiti-recovery/assets/dist/aiti-recovery.mjs?v=6a1e0254c6ed",
       "ui": {
         "recoveryDialog": [
@@ -16632,6 +16678,7 @@
       "id": "aiti-session-cards",
       "name": "会话请求卡（审批/问答/授权）",
       "version": "0.1.28",
+      "client": "dist/aiti-session-cards.mjs",
       "clientUrl": "/api/extensions/aiti-session-cards/assets/dist/aiti-session-cards.mjs?v=4c228dff1688",
       "ui": {
         "i18n": {
@@ -16658,6 +16705,7 @@
       "id": "aiti-sheet-univer",
       "name": "aiti-sheet-univer",
       "version": "0.1.20",
+      "client": "dist/aiti-sheet-univer-client.mjs",
       "clientUrl": "/api/extensions/aiti-sheet-univer/assets/dist/aiti-sheet-univer-client.mjs?v=0ae1a7581bc9",
       "ui": {
         "clientImmediately": false,
@@ -16690,6 +16738,7 @@
       "id": "aiti-subagents",
       "name": "子代理（ai 委托 · 多 agent 协作）",
       "version": "0.4.27",
+      "client": "dist/aiti-subagents-client.mjs",
       "clientUrl": "/api/extensions/aiti-subagents/assets/dist/aiti-subagents-client.mjs?v=21bed8633810",
       "ui": {
         "i18n": {
@@ -17105,6 +17154,7 @@
       "id": "aiti-sysmon",
       "name": "系统状态（服务器 CPU/内存/磁盘/网络/温度）",
       "version": "0.2.9",
+      "client": "dist/aiti-sysmon-client.mjs",
       "clientUrl": "/api/extensions/aiti-sysmon/assets/dist/aiti-sysmon-client.mjs?v=3bba6ccc6e08",
       "ui": {
         "clientImmediately": true,
@@ -17219,6 +17269,7 @@
       "id": "aiti-testagent",
       "name": "TestAgent 连桥（Java 进程扫描 / Attach）",
       "version": "0.1.22",
+      "client": "dist/aiti-testagent-client.mjs",
       "clientUrl": "/api/extensions/aiti-testagent/assets/dist/aiti-testagent-client.mjs?v=546fa5a33ac7",
       "ui": {
         "toolbar": [
@@ -17305,6 +17356,7 @@
       "id": "aiti-testagent-native",
       "name": "testagent-native（Windows API/COM 追踪面板）",
       "version": "0.1.25",
+      "client": "dist/aiti-testagent-native-client.mjs",
       "clientUrl": "/api/extensions/aiti-testagent-native/assets/dist/aiti-testagent-native-client.mjs?v=0d69e2442d4f",
       "ui": {
         "toolbar": [
@@ -17374,6 +17426,7 @@
       "id": "aiti-ui-env",
       "name": "UI 环境（桌面/无头虚拟屏）",
       "version": "0.1.22",
+      "client": "dist/aiti-ui-env-client.mjs",
       "clientUrl": "/api/extensions/aiti-ui-env/assets/dist/aiti-ui-env-client.mjs?v=9783ed4eb84a",
       "ui": {
         "clientImmediately": true,
@@ -18599,6 +18652,7 @@
       "id": "aiti-word-docx-preview",
       "name": "aiti-word-docx-preview",
       "version": "0.1.22",
+      "client": "dist/aiti-word-docx-preview-client.mjs",
       "clientUrl": "/api/extensions/aiti-word-docx-preview/assets/dist/aiti-word-docx-preview-client.mjs?v=35b387bf922d",
       "ui": {
         "clientImmediately": false,
@@ -18621,6 +18675,7 @@
       "id": "aiti-word-superdoc",
       "name": "aiti-word-superdoc",
       "version": "0.1.21",
+      "client": "dist/aiti-word-superdoc-client.mjs",
       "clientUrl": "/api/extensions/aiti-word-superdoc/assets/dist/aiti-word-superdoc-client.mjs?v=a8f887f2b6ae",
       "ui": {
         "clientImmediately": false,
@@ -18653,6 +18708,7 @@
       "id": "aiti-zcode-agent",
       "name": "ZCode CLI",
       "version": "0.1.26",
+      "client": "dist/aiti-zcode-cards.mjs",
       "clientUrl": "/api/extensions/aiti-zcode-agent/assets/dist/aiti-zcode-cards.mjs?v=37a148244b44",
       "ui": {
         "i18n": {
@@ -18811,6 +18867,7 @@
       "id": "service-tunnels",
       "name": "Service Tunnels",
       "version": "0.4.7",
+      "client": "dist/service-tunnels.mjs",
       "clientUrl": "/api/extensions/service-tunnels/assets/dist/service-tunnels.mjs?v=607c29fadb85",
       "ui": {
         "clientImmediately": true,
@@ -20064,6 +20121,7 @@
       "id": "session-manager",
       "name": "Session Manager",
       "version": "0.2.43",
+      "client": "dist/session-manager.mjs",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
         "provides": [
@@ -21448,6 +21506,7 @@
       "id": "aiti-codehub",
       "name": "研发平台",
       "version": "0.2.6",
+      "client": "dist/aiti-codehub-client.mjs",
       "clientUrl": "/api/extensions/aiti-codehub/assets/dist/aiti-codehub-client.mjs?v=28ca187c03e2",
       "ui": {
         "clientImmediately": false,
@@ -23658,6 +23717,7 @@
       "id": "aiti-containers",
       "name": "容器管理（Docker / Podman / nerdctl）",
       "version": "0.2.4",
+      "client": "dist/aiti-containers-client.mjs",
       "clientUrl": "/api/extensions/aiti-containers/assets/dist/aiti-containers-client.mjs?v=ef20c51ad0d8",
       "ui": {
         "toolbar": [
@@ -24028,6 +24088,7 @@
       "id": "aiti-crash-fatal",
       "name": "Fatal 崩溃测试（破坏核心文件 → global-error 急救页）",
       "version": "0.0.3",
+      "client": "dist/crash-fatal-client.mjs",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -24126,6 +24187,7 @@
       "id": "aiti-proc-tree",
       "name": "子进程管理",
       "version": "0.1.13",
+      "client": "dist/aiti-proc-tree-client.mjs",
       "clientUrl": "/api/extensions/aiti-proc-tree/assets/dist/aiti-proc-tree-client.mjs?v=4716162bf691",
       "ui": {
         "clientImmediately": true,
@@ -24319,6 +24381,7 @@
       "id": "aiti-secret-vault",
       "name": "Secret Vault",
       "version": "0.3.12",
+      "client": "dist/aiti-secret-vault-client.mjs",
       "clientUrl": "/api/extensions/aiti-secret-vault/assets/dist/aiti-secret-vault-client.mjs?v=344494bd47d8",
       "ui": {
         "clientImmediately": true,
@@ -24490,6 +24553,7 @@
       "id": "aiti-updater",
       "name": "aiti-updater",
       "version": "0.1.13",
+      "client": "dist/aiti-updater-client-v2.mjs",
       "clientUrl": "/api/extensions/aiti-updater/assets/dist/aiti-updater-client-v2.mjs?v=c0e8cebb750a",
       "ui": {
         "clientImmediately": true,
@@ -24591,6 +24655,7 @@
       "id": "aiti-model-gateway",
       "name": "Model Gateway",
       "version": "0.1.8",
+      "client": "dist/aiti-model-gateway-client.mjs",
       "clientUrl": "/api/extensions/aiti-model-gateway/assets/dist/aiti-model-gateway-client.mjs?v=6b74fb5162ea",
       "ui": {
         "clientImmediately": false,
@@ -24793,6 +24858,7 @@
       "id": "aiti-toolbox",
       "name": "Toolbox（工具箱）",
       "version": "0.2.6",
+      "client": "dist/aiti-toolbox.mjs",
       "clientUrl": "/api/extensions/aiti-toolbox/assets/dist/aiti-toolbox.mjs?v=5d4006dcff49",
       "ui": {
         "composerTools": [
@@ -25005,6 +25071,7 @@
       "id": "aiti-git-history",
       "name": "Git 历史浏览器",
       "version": "0.1.5",
+      "client": "dist/aiti-git-history-client.mjs",
       "clientUrl": "/api/extensions/aiti-git-history/assets/dist/aiti-git-history-client.mjs?v=e566a89d9938",
       "ui": {
         "clientImmediately": false,
@@ -25136,6 +25203,7 @@
       "id": "aiti-cmd-log",
       "name": "命令日志",
       "version": "0.1.9",
+      "client": "dist/aiti-cmd-log-client.mjs",
       "clientUrl": "/api/extensions/aiti-cmd-log/assets/dist/aiti-cmd-log-client.mjs?v=3fbd02985fc3",
       "ui": {
         "toolbar": [
@@ -25365,6 +25433,7 @@
       "id": "aiti-hotkeys",
       "name": "Keyboard Shortcuts",
       "version": "0.1.5",
+      "client": "dist/aiti-hotkeys.mjs",
       "clientUrl": "/api/extensions/aiti-hotkeys/assets/dist/aiti-hotkeys.mjs?v=8fcae2ac97f4",
       "ui": {
         "i18n": {
@@ -25426,6 +25495,7 @@
       "id": "aiti-search-everywhere",
       "name": "Search Everywhere",
       "version": "0.1.4",
+      "client": "dist/aiti-search-everywhere.mjs",
       "clientUrl": "/api/extensions/aiti-search-everywhere/assets/dist/aiti-search-everywhere.mjs?v=900e6e092d60",
       "ui": {
         "clientImmediately": true,
@@ -25578,6 +25648,7 @@
       "id": "aiti-ppt",
       "name": "PPT 导出（HTML → PPTX）",
       "version": "0.1.0",
+      "client": "dist/aiti-ppt.mjs",
       "clientUrl": "/api/extensions/aiti-ppt/assets/dist/aiti-ppt.mjs?v=4e902d51d123",
       "ui": {
         "toolbar": [
@@ -25637,6 +25708,7 @@
       "id": "aiti-session-draft",
       "name": "New Session Draft Pad",
       "version": "0.1.3",
+      "client": "dist/aiti-session-draft.mjs",
       "clientUrl": "/api/extensions/aiti-session-draft/assets/dist/aiti-session-draft.mjs?v=c7f38af283a2",
       "ui": {
         "dialogs": [
@@ -26168,6 +26240,11 @@
         "id": "aiti-session-draft",
         "url": "/api/extensions/aiti-session-draft/assets/dist/aiti-session-draft.mjs?rev=c7f38af283a2",
         "rev": "c7f38af283a2"
+      },
+      {
+        "id": "aiti-qoder-agent",
+        "url": "/api/extensions/aiti-qoder-agent/assets/dist/qoder-client.mjs?rev=2026c01f2817",
+        "rev": "2026c01f2817"
       }
     ],
     "bundle": {

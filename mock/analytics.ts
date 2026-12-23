@@ -19,8 +19,9 @@
  * its own id), so demo traffic does not mix into the docs reports.
  */
 const BAIDU_ID = "dcf7ea3c9a329de3430ace118f12d88c";
-/** Counterscale site id. */
-const COUNTERSCALE_SITE = "aiti.pw";
+/** Counterscale site id — must match the site registered on the dashboard
+ * (demo.aiti.pw), otherwise traffic lands under the docs site's record. */
+const COUNTERSCALE_SITE = "demo.aiti.pw";
 const COUNTERSCALE_SRC = "https://stats.justdb.ai/tracker.js";
 
 const ENABLED = (process.env.DEMO_ANALYTICS ?? "on").toLowerCase() !== "off";

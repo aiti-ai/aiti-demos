@@ -57,6 +57,9 @@ function buildRow(id, ext, pkg, recorded, clientUrl) {
     id,
     name: ext.name ?? id,
     version: pkg.version ?? recorded?.version ?? "0.0.0",
+    // The declaration itself travels with the row: downstream consumers (the
+    // tier build's broken-slot check, the deploy self-check) need to see it.
+    ...(typeof ext.client === "string" && ext.client ? { client: ext.client } : {}),
     // clientUrl + its content rev stay as recorded: the boot graph (and the
     // browser cache keys built from it) must not shift between captures.
     clientUrl: clientUrl ?? recorded?.clientUrl ?? null,
@@ -123,16 +126,42 @@ function hashDist(dir) {
   return hash.digest("hex").slice(0, 12);
 }
 
+const NOT_EXTENSIONS = new Set(["node_modules", "_shared", "templates", "sm-demo-source", "demo"]);
+const CATALOG_ONLY = new Set(["aiti-crash-fatal"]);
+const graph = (catalog.graph ??= { rev: "source", entries: [] });
+const graphIds = new Set((graph.entries ?? []).map((row) => row.id));
 for (const id of recordedById.keys()) {
   const dir = join(sourceRoot, "extensions", id);
   const ext = await loadEntry(dir);
   if (!ext) continue;
   const pkg = loadPkg(dir);
   const recorded = recordedById.get(id);
+  // Grown a browser surface since the recording: a client declaration (and a
+  // built dist/) that the captured row lacks. Refresh clientUrl and append the
+  // graph entry the same way the append pass does — without this an extension
+  // that added, say, sessionInfoPanel/modelSelectorFooter slots stays
+  // clientless in the demo forever (the host would flag it clientless).
+  const declared = typeof ext.client === "string" ? ext.client.replace(/^\/+/, "") : "";
+  const hasClient = !!declared && existsSync(join(dir, declared)) && !CATALOG_ONLY.has(id);
+  let sourceClientUrl = null;
+  if (hasClient) {
+    const rev = hashDist(declared.startsWith("dist/") ? join(dir, "dist") : dir);
+    sourceClientUrl = `/api/extensions/${id}/assets/${declared}?v=${rev}`;
+    if (!graphIds.has(id)) {
+      graph.entries ??= [];
+      graph.entries.push({
+        id,
+        url: `/api/extensions/${id}/assets/${declared}?rev=${rev}`,
+        rev,
+        ...(ext.ui?.clientImmediately === false ? { immediately: false } : {}),
+      });
+      graphIds.add(id);
+    }
+  }
   // Scrub before the comparison: the recorded row already carries the scrubbed
   // form, so comparing the raw source would report a phantom change on every run
   // (and rewrite the file forever).
-  const next = scrubPrivateIps(buildRow(id, ext, pkg, recorded));
+  const next = scrubPrivateIps(buildRow(id, ext, pkg, recorded, recorded?.clientUrl ?? sourceClientUrl));
   if (JSON.stringify(next) !== JSON.stringify(recorded)) {
     updated += 1;
     touched.push(`${id} ${recorded.version ?? "?"} → ${next.version}`);
@@ -149,10 +178,6 @@ for (const id of recordedById.keys()) {
  * extension with no built `dist/` gets no client either — the tier build treats
  * `clientUrl: null` as catalog-only.
  */
-const NOT_EXTENSIONS = new Set(["node_modules", "_shared", "templates", "sm-demo-source", "demo"]);
-const CATALOG_ONLY = new Set(["aiti-crash-fatal"]);
-const graph = (catalog.graph ??= { rev: "source", entries: [] });
-const graphIds = new Set((graph.entries ?? []).map((row) => row.id));
 const appended = [];
 for (const name of readdirSync(join(sourceRoot, "extensions")).sort()) {
   if (NOT_EXTENSIONS.has(name) || name.startsWith(".")) continue;

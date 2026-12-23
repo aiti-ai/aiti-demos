@@ -174,7 +174,8 @@
     "demo"
   ],
   "modelSelectorFooter": [
-    "aiti-model-wizard"
+    "aiti-model-wizard",
+    "aiti-qoder-agent"
   ],
   "userMessageActions": [
     "aiti-msg-share",
@@ -185,6 +186,7 @@
   ],
   "sessionInfoPanel": [
     "aiti-provider-usage",
+    "aiti-qoder-agent",
     "demo"
   ],
   "sessionStatsInline": [
