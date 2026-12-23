@@ -76,7 +76,20 @@
   "overrides": {
     "eslint-plugin-react-hooks": "7.1.1",
     "@earendil-works/pi-coding-agent": {
-      "minimatch": "11.0.21"
+      "minimatch": "11.0.21",
+      "semver": "7.8.6"
+    },
+    "is-bun-module": {
+      "semver": "7.8.6"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "semver": "7.8.6"
+    },
+    "rehype-katex": {
+      "katex": "$katex"
+    },
+    "micromark-extension-math": {
+      "katex": "$katex"
     }
   }
 }
