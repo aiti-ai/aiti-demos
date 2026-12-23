@@ -3,7 +3,7 @@
     {
       "id": "aiti-acp-agent",
       "name": "ACP Agents (通用 ACP 驱动)",
-      "version": "0.3.29",
+      "version": "0.3.30",
       "clientUrl": "/api/extensions/aiti-acp-agent/assets/dist/acp-manager.mjs?v=22849844cf8f",
       "ui": {
         "clientImmediately": true,
@@ -158,7 +158,7 @@
     {
       "id": "aiti-agent-badge",
       "name": "Agent Badge",
-      "version": "0.1.14",
+      "version": "0.1.15",
       "clientUrl": "/api/extensions/aiti-agent-badge/assets/dist/aiti-agent-badge.mjs?v=ebade4ed7e3d",
       "ui": {
         "composerTools": [],
@@ -209,6 +209,18 @@
             "badge.mode.subprocess-detached.desc": "独立进程，pi-web 重启后仍存活",
             "badge.field.agent": "Agent",
             "badge.field.backend": "后端",
+            "badge.cli.title": "CLI",
+            "badge.cli.check": "检查",
+            "badge.cli.checking": "检查中…",
+            "badge.cli.update": "升级",
+            "badge.cli.updating": "升级中…",
+            "badge.cli.updateAvailable": "可更新到 {version}",
+            "badge.cli.upToDate": "已是最新",
+            "badge.cli.managed": "pi-web 内置（随 pi-web 更新）",
+            "badge.cli.notInstalled": "未安装",
+            "badge.cli.running": "先停止会话再升级",
+            "badge.cli.done": "已更新到 {version}",
+            "badge.cli.failed": "更新失败：{error}",
             "badge.field.pid": "PID",
             "badge.pid.agent": "agent 进程 PID",
             "badge.pid.host": "pi-web 宿主进程 PID",
@@ -324,6 +336,18 @@
             "badge.mode.subprocess-detached.desc": "Dedicated process; survives a pi-web restart",
             "badge.field.agent": "Agent",
             "badge.field.backend": "Backend",
+            "badge.cli.title": "CLI",
+            "badge.cli.check": "Check",
+            "badge.cli.checking": "Checking…",
+            "badge.cli.update": "Update",
+            "badge.cli.updating": "Updating…",
+            "badge.cli.updateAvailable": "Update available: {version}",
+            "badge.cli.upToDate": "Up to date",
+            "badge.cli.managed": "Managed by pi-web",
+            "badge.cli.notInstalled": "Not installed",
+            "badge.cli.running": "Stop the session first",
+            "badge.cli.done": "Updated to {version}",
+            "badge.cli.failed": "Update failed: {error}",
             "badge.field.pid": "PID",
             "badge.pid.agent": "agent process pid",
             "badge.pid.host": "pi-web host process pid",
@@ -409,7 +433,7 @@
     {
       "id": "aiti-agent-manager",
       "name": "Agent 管理界面",
-      "version": "0.2.20",
+      "version": "0.2.21",
       "clientUrl": "/api/extensions/aiti-agent-manager/assets/dist/agent-manager-client.mjs?v=921fae03b2b8",
       "ui": {
         "clientImmediately": false,
@@ -433,6 +457,15 @@
             "am.foot": "登录操作代理到各扩展既有 /login/* 端点；账号档存于 configDir/agent-accounts.json（备份加密）。CodeBuddy 浏览器 OAuth 的终端渲染在 aiti-cmd 面板（sid 共享，可一键打开）。",
             "am.actionFailed": "{action} 失败：{error}",
             "am.accounts.title": "账号档",
+            "am.tab.accounts": "登录与账号",
+            "am.tab.backends": "Backends",
+            "am.backends.empty": "没有已注册的后端。",
+            "am.backends.missing": "未安装",
+            "am.backends.check": "检查",
+            "am.backends.update": "升级",
+            "am.backends.updating": "升级中…",
+            "am.backends.updated": "已更新到 {version}",
+            "am.backends.failed": "更新失败：{error}",
             "am.accounts.count": "{n} 个",
             "am.accounts.hint": "这里只列已保存的账号档（供切换 / 删除）；新增保存用上方「当前登录」旁的「保存为账号档…」；登录 / 切换前旧状态自动存 _auto-before-* 保险档。",
             "am.accounts.empty": "暂无账号档——先保存当前登录，或直接登录新账号",
@@ -543,6 +576,15 @@
             "am.foot": "Login actions proxy to each extension's existing /login/* endpoints; account profiles live in configDir/agent-accounts.json (encrypted backups). CodeBuddy browser-OAuth terminal rendering happens in the aiti-cmd panel (shared sid, one-click open).",
             "am.actionFailed": "{action} failed: {error}",
             "am.accounts.title": "Account profiles",
+            "am.tab.accounts": "Sign-in & accounts",
+            "am.tab.backends": "Backends",
+            "am.backends.empty": "No registered backends.",
+            "am.backends.missing": "not installed",
+            "am.backends.check": "Check",
+            "am.backends.update": "Update",
+            "am.backends.updating": "Updating…",
+            "am.backends.updated": "Updated to {version}",
+            "am.backends.failed": "Update failed: {error}",
             "am.accounts.count": "{n}",
             "am.accounts.hint": "Only saved profiles are listed here (for switching / deletion); save new ones via “Save as profile…” next to “Current login” above. Prior state is auto-saved as an _auto-before-* snapshot before login / switch.",
             "am.accounts.empty": "No profiles yet — save the current login first, or log in to a new account directly",
@@ -663,7 +705,7 @@
     {
       "id": "aiti-ai-input",
       "name": "AI input",
-      "version": "0.4.30",
+      "version": "0.4.31",
       "clientUrl": "/api/extensions/aiti-ai-input/assets/dist/aiti-ai-input-client.mjs?v=77d4349f9875",
       "ui": {
         "toolbar": [
@@ -781,6 +823,14 @@
             "suggest.appToggleOn": "开",
             "suggest.appToggleOff": "关",
             "suggest.appRunTitle": "点击直接执行（应用命令，不填入输入框）",
+            "qp.title": "Prompt 快捷输入",
+            "qp.appLabel": "Prompt 应用 · 快速输入",
+            "qp.appHint": "管理常用 prompts",
+            "qp.appTitle": "打开 Prompt 收藏（管理常用 prompts）",
+            "qp.toggle": "空输入时提示",
+            "qp.toggleTitle": "输入框为空时是否弹出 Prompt 收藏（与扩展管理里的同名功能开关同步）",
+            "qp.close": "关闭",
+            "qp.quietTitle": "静默此 Prompt：空输入不再提示；短词匹配需 2 倍字数",
             "aux.title": "其他辅助 AI 用量",
             "aux.voiceFix": "AI 语音修正",
             "aux.complete": "AI 续写",
@@ -856,6 +906,7 @@
             "feat.autocomplete.ctx.medium": "Context: medium (~2.9k per call, default)",
             "feat.autocomplete.ctx.large": "Context: large (~5.5k per call)",
             "feat.suggest.enabled": "Prompt/command suggestions (in the suggest area)",
+            "feat.quickPrompts.enabled": "Saved prompts while the input is empty (reuses the suggestion layer)",
             "feat.ai-input.commandHints": "App command hints (suggest apps/panels/toggles from App Center while typing; click to run)",
             "feat.suggest.looseLen": "Short-input strict-filter threshold (loose matching only beyond this many chars)",
             "feat.ai-input.suggestRun": "One-click ⚡ run for suggest commands (run button next to candidates, dangerous ones confirmed twice)",
@@ -903,6 +954,14 @@
             "suggest.appToggleOn": "on",
             "suggest.appToggleOff": "off",
             "suggest.appRunTitle": "Click to run (app command; nothing is inserted into the input)",
+            "qp.title": "Prompt shortcuts",
+            "qp.appLabel": "Prompts · quick fill",
+            "qp.appHint": "Manage saved prompts",
+            "qp.appTitle": "Open Prompt favorites to manage saved prompts",
+            "qp.toggle": "Hint when empty",
+            "qp.toggleTitle": "Whether an empty input shows saved prompts (same switch as in the extension manager)",
+            "qp.close": "Close",
+            "qp.quietTitle": "Quiet this prompt: no empty-input hint; short matches need twice the text",
             "aux.title": "Other auxiliary AI usage",
             "aux.voiceFix": "AI voice fix",
             "aux.complete": "AI continuation",
@@ -987,6 +1046,13 @@
           "id": "suggest.enabled",
           "type": "boolean",
           "label": "收藏/命令联想（建议区显示）",
+          "enabled": true
+        },
+        {
+          "id": "quickPrompts.enabled",
+          "type": "boolean",
+          "label": "空输入时显示 Prompt 收藏（复用联想弹层）",
+          "description": "输入框为空（或仅空白）且聚焦时，在现有联想弹层/建议条中列出常用 Prompt 收藏和一个「Prompt 应用」入口；点收藏填入输入框，点应用打开 Prompt 收藏弹窗。",
           "enabled": true
         },
         {
@@ -1136,7 +1202,7 @@
     {
       "id": "aiti-ai-schedule",
       "name": "AI 自调度（计划管理）",
-      "version": "0.4.25",
+      "version": "0.4.26",
       "clientUrl": "/api/extensions/aiti-ai-schedule/assets/dist/aiti-ai-schedule.mjs?v=4d779f472ee6",
       "ui": {
         "clientImmediately": false,
@@ -1255,6 +1321,10 @@
             "cc.empty": "该项目暂无会话",
             "ed.edit": "编辑计划 · {name}",
             "ed.new": "新建计划",
+            "ed.copyTitle": "复制任务 · {name}",
+            "ed.copySave": "创建副本",
+            "ed.copyExpiredHint": "原任务已过期，请设置新的执行时间",
+            "ed.copyAttachHint": "附件不会随复制带上",
             "ed.tab.form": "设置",
             "ed.sec.basic": "基本",
             "ed.sec.content": "内容",
@@ -1263,6 +1333,12 @@
             "ed.name": "名称",
             "ed.namePh": "如：每日9点项目日报",
             "ed.sched": "调度",
+            "ed.once": "一次性（到点执行一次后自动停）",
+            "ed.oncePast": "一次性时间已过去，请选未来时间",
+            "ed.required": "必填",
+            "ed.schedOrTrig": "调度（或选择事件触发）",
+            "ed.needFields": "还差：{fields}",
+            "ed.listSep": "、",
             "ed.chip.5m": "每 5 分钟",
             "ed.chip.hourly": "每小时",
             "ed.chip.daily9": "每天 9 点",
@@ -1329,7 +1405,9 @@
             "ed.saveFail": "保存失败：{e}",
             "ed.validateFail": "校验失败",
             "ed.fixSuffix": "（保存前请修正）",
-            "run.title": "运行历史",
+            "run.title": "记录",
+            "run.onlySessions": "仅看会话",
+            "run.empty": "暂无记录",
             "run.filter": "任务",
             "run.filterAll": "全部任务",
             "run.th.time": "时间",
@@ -1357,15 +1435,20 @@
             "dlg.emptyActive": "没有进行中的任务",
             "dlg.emptyPaused": "没有已暂停的任务",
             "dlg.emptyDone": "没有已处理的任务",
-            "dlg.badge.ai": "AI计划",
+            "dlg.badge.ai": "AI 计划",
+            "dlg.badge.aiTip": "AI 计划：可编辑、复制、查看会话与运行历史",
+            "dlg.badge.aiOnceTip": "AI 计划 · 一次性（可编辑、可复制）",
+            "dlg.badge.aiRepeatTip": "AI 计划 · 定期（可编辑、可复制）",
             "dlg.badge.ext": "扩展任务",
+            "dlg.badge.extTip": "扩展任务：由已安装扩展声明注册，只读",
             "dlg.approveTip": "批准该 AI 创建的计划生效",
             "dlg.approve": "批准",
-            "dlg.run": "▶ 执行",
+            "dlg.run": "执行",
             "dlg.pause": "暂停",
             "dlg.enable": "启用",
             "dlg.sessions": "会话",
             "dlg.edit": "编辑",
+            "dlg.copy": "复制",
             "dlg.delete": "删除",
             "dlg.delConfirm": "删除计划「{name}」？",
             "dlg.next": "下次",
@@ -1480,6 +1563,10 @@
             "cc.empty": "No sessions in this project",
             "ed.edit": "Edit plan · {name}",
             "ed.new": "New plan",
+            "ed.copyTitle": "Copy task · {name}",
+            "ed.copySave": "Create copy",
+            "ed.copyExpiredHint": "The original one-shot has expired - set a new run time",
+            "ed.copyAttachHint": "Attachments are not carried over by a copy",
             "ed.tab.form": "Settings",
             "ed.sec.basic": "Basics",
             "ed.sec.content": "Content",
@@ -1488,6 +1575,12 @@
             "ed.name": "Name",
             "ed.namePh": "e.g. Daily 9am project report",
             "ed.sched": "Schedule",
+            "ed.once": "One-shot (runs once at the set time, then stops)",
+            "ed.oncePast": "One-shot time is in the past — pick a future time",
+            "ed.required": "Required",
+            "ed.schedOrTrig": "Schedule (or pick an event trigger)",
+            "ed.needFields": "Still needed: {fields}",
+            "ed.listSep": ", ",
             "ed.chip.5m": "Every 5 min",
             "ed.chip.hourly": "Hourly",
             "ed.chip.daily9": "Daily 9:00",
@@ -1554,7 +1647,9 @@
             "ed.saveFail": "Save failed: {e}",
             "ed.validateFail": "Validation failed",
             "ed.fixSuffix": " (fix before saving)",
-            "run.title": "Run history",
+            "run.title": "Records",
+            "run.onlySessions": "Sessions only",
+            "run.empty": "No records yet",
             "run.filter": "Task",
             "run.filterAll": "All tasks",
             "run.th.time": "Time",
@@ -1583,14 +1678,19 @@
             "dlg.emptyPaused": "No paused tasks",
             "dlg.emptyDone": "No processed tasks",
             "dlg.badge.ai": "AI plan",
+            "dlg.badge.aiTip": "AI plan: editable and copyable, with sessions and run history",
+            "dlg.badge.aiOnceTip": "AI plan · one-shot (editable, copyable)",
+            "dlg.badge.aiRepeatTip": "AI plan · recurring (editable, copyable)",
             "dlg.badge.ext": "Ext task",
+            "dlg.badge.extTip": "Extension task: registered by an installed extension, read-only",
             "dlg.approveTip": "Approve this AI-created plan",
             "dlg.approve": "Approve",
-            "dlg.run": "▶ Run",
+            "dlg.run": "Run",
             "dlg.pause": "Pause",
             "dlg.enable": "Enable",
             "dlg.sessions": "Sessions",
             "dlg.edit": "Edit",
+            "dlg.copy": "Copy",
             "dlg.delete": "Delete",
             "dlg.delConfirm": "Delete plan \"{name}\"?",
             "dlg.next": "Next",
@@ -1650,7 +1750,7 @@
     {
       "id": "aiti-ai-speek",
       "name": "跟读模式（AI 输出朗读）",
-      "version": "0.2.15",
+      "version": "0.2.16",
       "clientUrl": "/api/extensions/aiti-ai-speek/assets/dist/aiti-ai-speek-client.mjs?v=616c48b72002",
       "ui": {
         "toolbar": [
@@ -2855,7 +2955,7 @@
     {
       "id": "aiti-attach-agent",
       "name": "Session Attach (socket 附着后端)",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -2938,7 +3038,7 @@
     {
       "id": "aiti-channels",
       "name": "IM 渠道（cc-connect 大前端）",
-      "version": "0.1.26",
+      "version": "0.1.27",
       "clientUrl": "/api/extensions/aiti-channels/assets/dist/aiti-channels-client.mjs?v=eb0ef06c5640",
       "ui": {
         "clientImmediately": false,
@@ -4169,7 +4269,7 @@
     {
       "id": "aiti-claude-code-agent",
       "name": "Claude Code (resume)",
-      "version": "0.1.24",
+      "version": "0.1.25",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -4230,7 +4330,7 @@
     {
       "id": "aiti-cmd",
       "name": "aiti 命令管理器（真 TTY 终端 + 常用命令）",
-      "version": "0.3.21",
+      "version": "0.3.22",
       "clientUrl": "/api/extensions/aiti-cmd/assets/dist/aiti-cmd-client.mjs?v=c30403ddbdca",
       "ui": {
         "composerTools": [],
@@ -5249,7 +5349,7 @@
     {
       "id": "aiti-codebuddy-agent",
       "name": "CodeBuddy Code (腾讯)",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5409,7 +5509,7 @@
     {
       "id": "aiti-codex-agent",
       "name": "Codex CLI",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5756,19 +5856,25 @@
     },
     {
       "id": "aiti-ctx-meter",
-      "name": "上下文比例条（context %）",
-      "version": "0.1.24",
+      "name": "上下文圆环（context %）",
+      "version": "0.1.25",
       "clientUrl": "/api/extensions/aiti-ctx-meter/assets/dist/aiti-ctx-meter-client.mjs?v=234fef3e3114",
       "ui": {
         "i18n": {
           "en": {
             "ext.displayName": "Context Meter (context %)",
+            "meter.title": "Context",
             "meter.none": "No context data yet (idle or external backend)",
+            "meter.remaining": "Remaining",
+            "meter.openStats": "Click for session stats",
             "meter.compacting": "Compacting…",
             "meter.queued": "Compaction queued"
           },
           "zh-CN": {
+            "meter.title": "上下文",
             "meter.none": "暂无上下文数据（空闲会话或外部后端）",
+            "meter.remaining": "剩余",
+            "meter.openStats": "点击查看会话统计",
             "meter.compacting": "压缩中…",
             "meter.queued": "压缩已排队"
           }
@@ -5776,13 +5882,13 @@
       },
       "source": "user",
       "icon": "icons/meter-vertical.svg",
-      "description": "Input-area context ratio-bar indicator — desktop compactLead vertical bar + small-screen modelInfoLead leading slot, four-tier urgency color scale + critical breathing, click opens the host session stats panel",
+      "description": "Input-area context ring indicator — desktop compactLead ring + small-screen modelInfoLead leading slot, four-tier urgency color scale + critical breathing, hover card with token details, click opens the host session stats panel",
       "features": null
     },
     {
       "id": "aiti-cursor-agent",
       "name": "Cursor Agent",
-      "version": "0.1.24",
+      "version": "0.1.25",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -6348,7 +6454,7 @@
     {
       "id": "aiti-doc-center",
       "name": "文档中心",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "clientUrl": "/api/extensions/aiti-doc-center/assets/dist/aiti-doc-center-client.mjs?v=b8396d63e710",
       "ui": {
         "clientImmediately": false,
@@ -6652,7 +6758,7 @@
     {
       "id": "aiti-draft-keeper",
       "name": "Draft Keeper",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-draft-keeper/assets/dist/aiti-draft-keeper-client.mjs?v=03ad013935fa",
       "ui": null,
       "source": "user",
@@ -6683,7 +6789,7 @@
     {
       "id": "aiti-editor",
       "name": "aiti-editor",
-      "version": "1.0.37",
+      "version": "1.0.38",
       "clientUrl": "/api/extensions/aiti-editor/assets/dist/aiti-editor-client.mjs?v=c6332b37bb35",
       "ui": {
         "clientImmediately": false,
@@ -6884,6 +6990,8 @@
             "在新窗口打开（独立查看窗口）": "在新窗口打开（独立查看窗口）",
             "在服务器的虚拟桌面用 LibreOffice 打开本文件，经浏览器 VNC 远程查看/编辑（需 aiti-ui-env 扩展）": "在服务器的虚拟桌面用 LibreOffice 打开本文件，经浏览器 VNC 远程查看/编辑（需 aiti-ui-env 扩展）",
             "在目录打开": "在目录打开",
+            "在文件管理器打开（显示当前文件）": "在文件管理器打开（显示当前文件）",
+            "打开文件管理器失败 ({status})": "打开文件管理器失败 ({status})",
             "复制": "复制",
             "复制内容": "复制内容",
             "复制图片到剪贴板（PNG）": "复制图片到剪贴板（PNG）",
@@ -7036,6 +7144,8 @@
             "将当前文件写入聊天输入框": "将当前文件写入聊天输入框",
             "尝试其他编辑器": "尝试其他编辑器",
             "工作区 vs HEAD 有未提交变更（{label}{dirty}）；点击在 最新/左右 视图间切换": "工作区 vs HEAD 有未提交变更（{label}{dirty}）；点击在 最新/左右 视图间切换",
+            "工作区 vs HEAD 有未提交变更（{label}{dirty}）": "工作区 vs HEAD 有未提交变更（{label}{dirty}）",
+            "点击循环视图：最新 → 左右 → 合并（下一个：{next}）": "点击循环视图：最新 → 左右 → 合并（下一个：{next}）",
             "左侧编辑·右侧预览": "左侧编辑·右侧预览",
             "左右": "左右",
             "已切换到 {name}": "已切换到 {name}",
@@ -7553,6 +7663,8 @@
             "在新窗口打开（独立查看窗口）": "Open in new window (standalone viewer)",
             "在服务器的虚拟桌面用 LibreOffice 打开本文件，经浏览器 VNC 远程查看/编辑（需 aiti-ui-env 扩展）": "Opens this file with LibreOffice in the server's virtual desktop, viewed/edited remotely via browser VNC (requires the aiti-ui-env extension)",
             "在目录打开": "Reveal in folder",
+            "在文件管理器打开（显示当前文件）": "Open in file manager (show this file)",
+            "打开文件管理器失败 ({status})": "Failed to open the file manager ({status})",
             "复制": "Copy",
             "复制内容": "Copy content",
             "复制图片到剪贴板（PNG）": "Copy image to clipboard (PNG)",
@@ -7705,6 +7817,8 @@
             "将当前文件写入聊天输入框": "Write the current file into the chat input box",
             "尝试其他编辑器": "Try another editor",
             "工作区 vs HEAD 有未提交变更（{label}{dirty}）；点击在 最新/左右 视图间切换": "Workspace vs HEAD has uncommitted changes ({label}{dirty}); click to toggle Latest / Side-by-side",
+            "工作区 vs HEAD 有未提交变更（{label}{dirty}）": "Workspace vs HEAD has uncommitted changes ({label}{dirty})",
+            "点击循环视图：最新 → 左右 → 合并（下一个：{next}）": "Click to cycle views: Latest → Side-by-side → Inline (next: {next})",
             "左侧编辑·右侧预览": "Editor left · preview right",
             "左右": "Side-by-side",
             "已切换到 {name}": "Switched to {name}",
@@ -7983,7 +8097,7 @@
     {
       "id": "aiti-extman",
       "name": "aiti 扩展管理器",
-      "version": "0.1.32",
+      "version": "0.1.33",
       "clientUrl": "/api/extensions/aiti-extman/assets/dist/aiti-extman-client.mjs?v=86ee81a5a0c4",
       "ui": {
         "clientImmediately": false,
@@ -8630,7 +8744,7 @@
     {
       "id": "aiti-folder",
       "name": "aiti-folder",
-      "version": "0.1.32",
+      "version": "0.1.33",
       "clientUrl": "/api/extensions/aiti-folder/assets/dist/aiti-folder-client.mjs?v=2895d43aa2a4",
       "ui": {
         "fileViewer": [
@@ -8946,7 +9060,7 @@
     {
       "id": "aiti-git-ops",
       "name": "Git Ops（共享 Git 操作引擎）",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -8963,7 +9077,7 @@
     {
       "id": "aiti-git-review",
       "name": "Git 代码审核",
-      "version": "0.2.23",
+      "version": "0.2.24",
       "clientUrl": "/api/extensions/aiti-git-review/assets/dist/aiti-git-review-client.mjs?v=31c50dabf1a2",
       "ui": {
         "clientImmediately": false,
@@ -9091,7 +9205,7 @@
     {
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
-      "version": "0.2.31",
+      "version": "0.2.32",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
         "composerTools": [],
@@ -10056,7 +10170,7 @@
     {
       "id": "aiti-mail",
       "name": "邮件发送",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "clientUrl": "/api/extensions/aiti-mail/assets/dist/aiti-mail-client.mjs?v=606b227fff02",
       "ui": {
         "clientImmediately": false,
@@ -10887,7 +11001,7 @@
     {
       "id": "aiti-model-wizard",
       "name": "模型添加向导（目录搜索 / 反向匹配 / 自动探测）",
-      "version": "0.1.36",
+      "version": "0.1.37",
       "clientUrl": "/api/extensions/aiti-model-wizard/assets/dist/aiti-model-wizard-client.mjs?v=ec0d5c801b52",
       "ui": {
         "toolbar": [
@@ -13683,7 +13797,7 @@
     {
       "id": "aiti-msg-share",
       "name": "消息分享",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": "/api/extensions/aiti-msg-share/assets/dist/aiti-msg-share-client.mjs?v=6d0285979b9e",
       "ui": {
         "i18n": {
@@ -14003,7 +14117,7 @@
     {
       "id": "aiti-msg-smart",
       "name": "消息智能（段落点击识别）",
-      "version": "0.1.26",
+      "version": "0.1.27",
       "clientUrl": "/api/extensions/aiti-msg-smart/assets/dist/aiti-msg-smart-client.mjs?v=a0dc9ad12e35",
       "ui": {
         "clientDependsOn": [],
@@ -14287,7 +14401,7 @@
     {
       "id": "aiti-omp-agent",
       "name": "Oh My Pi (omp 子进程后端)",
-      "version": "0.2.7",
+      "version": "0.2.8",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -14360,7 +14474,7 @@
     {
       "id": "aiti-onlyoffice",
       "name": "aiti-onlyoffice",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "clientUrl": "/api/extensions/aiti-onlyoffice/assets/dist/aiti-onlyoffice-client.mjs?v=a34e9d6c4a54",
       "ui": {
         "i18n": {
@@ -14516,7 +14630,7 @@
     {
       "id": "aiti-pi-agent",
       "name": "Pi Spawn (子进程后端)",
-      "version": "0.1.29",
+      "version": "0.1.30",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -14581,7 +14695,7 @@
     {
       "id": "aiti-plan-first",
       "name": "方案先行",
-      "version": "0.2.9",
+      "version": "0.2.10",
       "clientUrl": "/api/extensions/aiti-plan-first/assets/dist/aiti-plan-first-client.mjs?v=69ba9682efe8",
       "ui": {
         "toolbar": [
@@ -14694,6 +14808,10 @@
             "feat.plan.autoCloseSuggestSec.desc": "How long before the md-change binding wizard (suspected plan) auto-collapses",
             "feat.plan.autoCloseStaleSec.desc": "How long before the heavy-change reminder auto-collapses; 0 = persistent",
             "feat.plan.autoCloseLeadSec.desc": "How long before the lead reminder auto-collapses; 0 = persistent",
+            "feat.plan.staleCooldownMin.desc": "Base cooldown after a heavy-change reminder; doubles while the user keeps ignoring it (cap 4h)",
+            "feat.plan.leadCooldownMin.desc": "Base cooldown after a lead reminder; doubles while ignored (cap 4h)",
+            "feat.plan.suggestCooldownMin.desc": "Base cooldown after a dismissed binding wizard (plan-like md still asks immediately, min 5min apart)",
+            "feat.plan.dailyBudget.desc": "Max popups per reminder kind per session per day; beyond it only the toolbar badge updates (0 = unlimited)",
             "it.aiti-plan-first-dropdown.label": "Plan First dropdown",
             "ext.displayName": "Plan-First Reminder",
             "feat.plan.toolbar": "Toolbar button",
@@ -14706,6 +14824,10 @@
             "feat.plan.autoCloseSuggestSec": "Wizard auto-collapse (sec)",
             "feat.plan.autoCloseStaleSec": "Stale reminder auto-collapse (sec)",
             "feat.plan.autoCloseLeadSec": "Lead reminder auto-collapse (sec)",
+            "feat.plan.staleCooldownMin": "Stale cooldown (min)",
+            "feat.plan.leadCooldownMin": "Lead cooldown (min)",
+            "feat.plan.suggestCooldownMin": "Wizard cooldown (min)",
+            "feat.plan.dailyBudget": "Daily popup budget per kind",
             "feat.aiti-plan-first-leading": "Plan binding badge",
             "feat.aiti-plan-first-dropdown": "Plan First dropdown",
             "pf.app.label": "Plan first",
@@ -14869,6 +14991,42 @@
           "placeholder": "10",
           "enabled": true,
           "value": ""
+        },
+        {
+          "id": "plan.staleCooldownMin",
+          "type": "string",
+          "label": "大改未跟冷却(分钟)",
+          "description": "每次「大改未跟」提醒后的基础冷却；连续未响应时翻倍（上限 4 小时）",
+          "placeholder": "30",
+          "enabled": true,
+          "value": ""
+        },
+        {
+          "id": "plan.leadCooldownMin",
+          "type": "string",
+          "label": "领先提醒冷却(分钟)",
+          "description": "每次「先做方案」提醒后的基础冷却；连续未响应时翻倍（上限 4 小时）",
+          "placeholder": "60",
+          "enabled": true,
+          "value": ""
+        },
+        {
+          "id": "plan.suggestCooldownMin",
+          "type": "string",
+          "label": "绑定向导冷却(分钟)",
+          "description": "被拒后的绑定向导基础冷却（方案命名的 md 仍即时问，但同会话至少间隔 5 分钟）",
+          "placeholder": "30",
+          "enabled": true,
+          "value": ""
+        },
+        {
+          "id": "plan.dailyBudget",
+          "type": "string",
+          "label": "每类每日上限",
+          "description": "每会话每类提醒每天最多弹几次；超出后只更新工具条徽标，不再弹窗（0=不限）",
+          "placeholder": "4",
+          "enabled": true,
+          "value": ""
         }
       ]
     },
@@ -14997,7 +15155,7 @@
     {
       "id": "aiti-prompts",
       "name": "aiti prompt 片段收藏库",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": "/api/extensions/aiti-prompts/assets/dist/aiti-prompts-client.mjs?v=9914912d2038",
       "ui": {
         "clientImmediately": false,
@@ -15111,6 +15269,10 @@
             "删除分组「": "Delete group \"",
             "刷新": "Refresh",
             "参与智能提示（aiti-ai-input 联想/补全）": "Include in smart suggestions (aiti-ai-input hints/completion)",
+            "静默": "Quiet",
+            "空输入不提示；短词搜索需约 2 倍匹配字数": "Hidden from empty hints; short searches need about twice the match",
+            "已静默（空输入不提示，短词加严 2 倍）": "Quiet (hidden from empty hints; short matches need 2×)",
+            "静默（空输入不提示，短词加严 2 倍）": "Quiet (hide from empty hints; short matches need 2×)",
             "发送通道不可用：": "Send channel unavailable: ",
             "发送（followUp 排队：agent 全部收尾后投递）": "Send (followUp: delivered after the agent wraps up)",
             "发送（steer 插队：agent 忙时优先应答）": "Send (steer: answered first while the agent is busy)",
@@ -15549,15 +15711,41 @@
     {
       "id": "aiti-qoder-agent",
       "name": "Qoder CLI (国际/CN 独立 CLI·非 IDE)",
-      "version": "0.4.29",
+      "version": "0.4.30",
       "clientUrl": null,
       "ui": {
         "provides": [
           "session-agent-source"
         ],
+        "sessionInfoPanel": [
+          {
+            "id": "context-window",
+            "label": "i18n:qoderContextWindow.title"
+          }
+        ],
+        "modelSelectorFooter": [
+          {
+            "id": "context-window",
+            "label": "i18n:qoderContextWindow.footerTitle"
+          }
+        ],
         "i18n": {
           "zh-CN": {
-            "ext.displayName": "Qoder 会话后端"
+            "ext.displayName": "Qoder 会话后端",
+            "qoderContextWindow.title": "上下文窗口",
+            "qoderContextWindow.footerTitle": "Qoder 上下文窗口",
+            "qoderContextWindow.default": "默认",
+            "qoderContextWindow.auto": "自动",
+            "qoderContextWindow.max": "最大",
+            "qoderContextWindow.applying": "正在应用…",
+            "qoderContextWindow.applied": "已生效",
+            "qoderContextWindow.saved": "已保存，下次启动生效",
+            "qoderContextWindow.deferredRunning": "已保存；停止当前回合后重启会话生效",
+            "qoderContextWindow.savedRestartLater": "已保存；重启会话后生效",
+            "qoderContextWindow.saveFailed": "保存失败",
+            "qoderContextWindow.loadFailed": "读取上下文窗口失败",
+            "qoderContextWindow.modelUnknown": "当前模型未知",
+            "qoderContextWindow.catalogUnavailable": "模型窗口列表不可用"
           },
           "en": {
             "feat.spawn.env": "Spawn environment",
@@ -15568,7 +15756,21 @@
             "feat.spawn.command.desc": "Empty = use this extension's default CLI. When set, it replaces the default CLI command (docker wrapper: put docker here and use \"spawn argument prefix\" for run --rm -i … image CLI). Supports $VAR / ${cwd} references (expanded at spawn). Takes effect on the next spawn. Note: the command can run any local program, so only the machine owner should configure it (same trust level as spawn.env).",
             "feat.spawn.argsPrefix": "Spawn argument prefix",
             "feat.spawn.argsPrefix.desc": "One argument per line, prepended before the driver's built-in arguments (docker: run / --rm / -i / -v mount / image name / CLI inside the container). Supports $VAR / ${VAR} / ${cwd} (session working directory) references, expanded at spawn; # and blank lines are ignored. Takes effect on the next spawn. The docker recipe needs -v ${cwd}:${cwd} -w ${cwd} so in-container paths match the host history.",
-            "ext.displayName": "Qoder Session Backend"
+            "ext.displayName": "Qoder Session Backend",
+            "qoderContextWindow.title": "Context window",
+            "qoderContextWindow.footerTitle": "Qoder context window",
+            "qoderContextWindow.default": "Default",
+            "qoderContextWindow.auto": "Auto",
+            "qoderContextWindow.max": "Max",
+            "qoderContextWindow.applying": "Applying…",
+            "qoderContextWindow.applied": "Applied",
+            "qoderContextWindow.saved": "Saved; takes effect next start",
+            "qoderContextWindow.deferredRunning": "Saved; stop the current turn, then restart the session to apply",
+            "qoderContextWindow.savedRestartLater": "Saved; takes effect after restarting the session",
+            "qoderContextWindow.saveFailed": "Save failed",
+            "qoderContextWindow.loadFailed": "Could not read context window",
+            "qoderContextWindow.modelUnknown": "Current model unknown",
+            "qoderContextWindow.catalogUnavailable": "Model window options unavailable"
           }
         }
       },
@@ -15620,13 +15822,22 @@
           "placeholder": "allow | ask",
           "enabled": true,
           "value": "allow"
+        },
+        {
+          "id": "qoder.contextWindow",
+          "type": "string",
+          "label": "上下文窗口",
+          "description": "auto（不改写，新建时沿用 Qoder 设置，默认 200K）| 200K | 400K | 1M | max（模型最大档）。仅在该模型无单独设置时写入；会话信息面板可按当前模型即时调整",
+          "placeholder": "auto | 200K | 400K | 1M | max",
+          "enabled": true,
+          "value": "auto"
         }
       ]
     },
     {
       "id": "aiti-queue-keeper",
       "name": "Queue Keeper",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "clientUrl": "/api/extensions/aiti-queue-keeper/assets/dist/aiti-queue-keeper.mjs?v=6763af5f8bc7",
       "ui": {
         "composerTools": [],
@@ -16420,7 +16631,7 @@
     {
       "id": "aiti-session-cards",
       "name": "会话请求卡（审批/问答/授权）",
-      "version": "0.1.27",
+      "version": "0.1.28",
       "clientUrl": "/api/extensions/aiti-session-cards/assets/dist/aiti-session-cards.mjs?v=4c228dff1688",
       "ui": {
         "i18n": {
@@ -16446,7 +16657,7 @@
     {
       "id": "aiti-sheet-univer",
       "name": "aiti-sheet-univer",
-      "version": "0.1.19",
+      "version": "0.1.20",
       "clientUrl": "/api/extensions/aiti-sheet-univer/assets/dist/aiti-sheet-univer-client.mjs?v=0ae1a7581bc9",
       "ui": {
         "clientImmediately": false,
@@ -16478,7 +16689,7 @@
     {
       "id": "aiti-subagents",
       "name": "子代理（ai 委托 · 多 agent 协作）",
-      "version": "0.4.26",
+      "version": "0.4.27",
       "clientUrl": "/api/extensions/aiti-subagents/assets/dist/aiti-subagents-client.mjs?v=21bed8633810",
       "ui": {
         "i18n": {
@@ -16496,6 +16707,18 @@
             "(无描述)": "(无描述)",
             "(无输出)": "(无输出)",
             "Agent 管理": "Agent 管理",
+            "Agent": "Agent",
+            "任务": "任务",
+            "上下文": "上下文",
+            "启动": "启动",
+            "启动中…": "启动中…",
+            "启动子代理": "启动子代理",
+            "启动子代理（由你发起，父 AI 认领）": "启动子代理（由你发起，父 AI 认领）",
+            "已启动子代理": "已启动子代理",
+            "请填写任务": "请填写任务",
+            "继承当前对话（fork）": "继承当前对话（fork）",
+            "全新上下文（fresh）": "全新上下文（fresh）",
+            "告诉子代理要做什么；它默认接着当前对话继续。": "告诉子代理要做什么；它默认接着当前对话继续。",
             "SSE 实时": "SSE 实时",
             "bridge 未连接（": "bridge 未连接（",
             "excludeTools 黑名单（逗号分隔，排除交互类等）": "excludeTools 黑名单（逗号分隔，排除交互类等）",
@@ -16654,6 +16877,18 @@
             "(无描述)": "(no description)",
             "(无输出)": "(no output)",
             "Agent 管理": "Agent management",
+            "Agent": "Agent",
+            "任务": "Task",
+            "上下文": "Context",
+            "启动": "Launch",
+            "启动中…": "Launching…",
+            "启动子代理": "Launch subagent",
+            "启动子代理（由你发起，父 AI 认领）": "Launch a subagent (you start it; the parent AI owns it)",
+            "已启动子代理": "Subagent launched",
+            "请填写任务": "Please enter a task",
+            "继承当前对话（fork）": "Continue this conversation (fork)",
+            "全新上下文（fresh）": "Fresh context",
+            "告诉子代理要做什么；它默认接着当前对话继续。": "Tell the subagent what to do; it continues this conversation by default.",
             "SSE 实时": "SSE live",
             "bridge 未连接（": "bridge not connected (",
             "excludeTools 黑名单（逗号分隔，排除交互类等）": "excludeTools denylist (comma-separated, excludes interactive ones etc.)",
@@ -17138,7 +17373,7 @@
     {
       "id": "aiti-ui-env",
       "name": "UI 环境（桌面/无头虚拟屏）",
-      "version": "0.1.21",
+      "version": "0.1.22",
       "clientUrl": "/api/extensions/aiti-ui-env/assets/dist/aiti-ui-env-client.mjs?v=9783ed4eb84a",
       "ui": {
         "clientImmediately": true,
@@ -17186,6 +17421,17 @@
             "Windows 无 Xvfb：虚拟显示器是 IddCx 驱动。绑定是窗口放置+捕获区域，不是进程隔离；主屏/驱动改动会影响当前桌面。": "Windows has no Xvfb: virtual monitors come from an IddCx driver. Binding means window placement + capture region, not process isolation; changing the primary screen or the driver affects the current desktop.",
             "安装失败：请点右上角 🤖 用 AI 助手（ai-helper）安装，或查看 ui-env 的 Windows 虚拟显示器 skill": "Install failed: use the 🤖 AI helper (top right) to install it, or see the ui-env Windows virtual display skill",
             "同步 VNC 端口": "Sync VNC ports",
+            "VNC 端口已同步": "VNC ports in sync",
+            "VNC 端口待同步": "VNC ports out of sync",
+            "其它 TightVNC 实例在运行": "another TightVNC instance is running",
+            "停止其它实例": "Stop it",
+            "停止其它 TightVNC 实例？这会中断正在使用它的 VNC 会话。": "Stop the other TightVNC instance? This interrupts VNC sessions using it.",
+            "快速布局": "Quick layout",
+            "并排（横）": "Side by side",
+            "并排（竖）": "Stacked",
+            "对角线": "Diagonal",
+            "还原布局": "Restore layout",
+            "显示设置": "Display settings",
             "打开 VNC": "Open VNC",
             "全部屏": "All screens",
             "仅主屏": "Primary only",
@@ -17662,6 +17908,17 @@
             "Windows 无 Xvfb：虚拟显示器是 IddCx 驱动。绑定是窗口放置+捕获区域，不是进程隔离；主屏/驱动改动会影响当前桌面。": "Windows 无 Xvfb：虚拟显示器是 IddCx 驱动。绑定是窗口放置+捕获区域，不是进程隔离；主屏/驱动改动会影响当前桌面。",
             "安装失败：请点右上角 🤖 用 AI 助手（ai-helper）安装，或查看 ui-env 的 Windows 虚拟显示器 skill": "安装失败：请点右上角 🤖 用 AI 助手（ai-helper）安装，或查看 ui-env 的 Windows 虚拟显示器 skill",
             "同步 VNC 端口": "同步 VNC 端口",
+            "VNC 端口已同步": "VNC 端口已同步",
+            "VNC 端口待同步": "VNC 端口待同步",
+            "其它 TightVNC 实例在运行": "其它 TightVNC 实例在运行",
+            "停止其它实例": "停止其它实例",
+            "停止其它 TightVNC 实例？这会中断正在使用它的 VNC 会话。": "停止其它 TightVNC 实例？这会中断正在使用它的 VNC 会话。",
+            "快速布局": "快速布局",
+            "并排（横）": "并排（横）",
+            "并排（竖）": "并排（竖）",
+            "对角线": "对角线",
+            "还原布局": "还原布局",
+            "显示设置": "显示设置",
             "打开 VNC": "打开 VNC",
             "全部屏": "全部屏",
             "仅主屏": "仅主屏",
@@ -18341,7 +18598,7 @@
     {
       "id": "aiti-word-docx-preview",
       "name": "aiti-word-docx-preview",
-      "version": "0.1.21",
+      "version": "0.1.22",
       "clientUrl": "/api/extensions/aiti-word-docx-preview/assets/dist/aiti-word-docx-preview-client.mjs?v=35b387bf922d",
       "ui": {
         "clientImmediately": false,
@@ -18395,7 +18652,7 @@
     {
       "id": "aiti-zcode-agent",
       "name": "ZCode CLI",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "clientUrl": "/api/extensions/aiti-zcode-agent/assets/dist/aiti-zcode-cards.mjs?v=37a148244b44",
       "ui": {
         "i18n": {
@@ -18553,7 +18810,7 @@
     {
       "id": "service-tunnels",
       "name": "Service Tunnels",
-      "version": "0.4.6",
+      "version": "0.4.7",
       "clientUrl": "/api/extensions/service-tunnels/assets/dist/service-tunnels.mjs?v=607c29fadb85",
       "ui": {
         "clientImmediately": true,
@@ -19806,7 +20063,7 @@
     {
       "id": "session-manager",
       "name": "Session Manager",
-      "version": "0.2.42",
+      "version": "0.2.43",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
         "provides": [
@@ -20076,6 +20333,7 @@
             "sm.rename": "Rename",
             "sm.renameFailed": "Rename failed",
             "sm.fork": "Fork",
+            "sm.forkedToastTitle": "Forked",
             "sm.forkedToast": "Forked “{title}”",
             "sm.forkNotFound": "This session no longer exists",
             "sm.forkUnsaved": "This session has not been saved yet. Send a message before forking it.",
@@ -20219,38 +20477,28 @@
             "sm.composerArchivePending": "Pending archive — archives once the run finishes normally; click to cancel",
             "sm.composerArm": "Running — click to arm a pending archive (archives after the run finishes normally)",
             "sm.composerArchiveExt": "Archive (external source: opens the archive menu)",
-            "sm.composerArchiveTitle": "Archive session",
-            "sm.composerArchiveConfirm": "Archive this session now? It moves into the archived group (restorable from there).",
-            "sm.composerArchiveChildrenConfirm": "This session has {count} child session(s) (forks/subagents). Archive only this session, or archive it together with all children?",
-            "sm.composerArchiveChildrenRunning": "{count} running child session(s) are skipped.",
-            "sm.composerArchiveOnly": "This session only",
-            "sm.composerArchiveTogether": "With {count} children",
-            "sm.pendingArmed": "Pending archive: it will be archived 3 minutes after the run finishes normally; errors or stops cancel it",
-            "sm.pendingArmedGrace": "Pending archive: it will be archived {minutes} minutes after the run finishes normally; errors or stops cancel it",
-            "sm.pendingArmConfirmTitle": "Arm a pending archive?",
-            "sm.pendingArmConfirmBody": "This session will be archived 3 minutes after the run finishes normally. Errors, stops or an unfinished run cancel it automatically.",
-            "sm.pendingArmConfirmBodyGrace": "This session will be archived {minutes} minutes after the run finishes normally. Errors, stops or an unfinished run cancel it automatically.",
-            "sm.pendingArmConfirmOk": "Arm pending archive",
-            "sm.pendingArmChildrenConfirmBody": "This session is running. It will be archived {minutes} minutes after it finishes normally. It has {count} child session(s): arm for this session only, or for the children too? Running children are skipped.",
-            "sm.pendingArmOnly": "This session only",
-            "sm.pendingArmTogether": "With {count} children",
+            "sm.pendingArmedTitle": "Pending archive set",
+            "sm.pendingArmedNote": "Archives {minutes} minute(s) after the run finishes normally; errors or stops cancel it",
+            "sm.pendingChildrenTogetherBtn": "Queue the {count} children too",
+            "sm.pendingChildrenKeepBtn": "Queue the main session only",
+            "sm.pendingChildrenHint": "archived after a normal finish; running children are skipped",
             "sm.rowPendingWaiting": "Pending archive: set to archive after this run finishes normally",
             "sm.rowPendingCountdown": "Pending archive: about {minutes} min left before it is archived",
-            "sm.pendingCancelledUser": "Pending archive cancelled",
-            "sm.pendingArchived": "Session archived: {title}",
-            "sm.pendingArchivedSkipped": "Session archived: {title} ({count} child session(s) skipped)",
-            "sm.pendingCancelFailed": "Run failed — not archived: {title}",
-            "sm.pendingCancelAborted": "Run stopped — not archived: {title}",
-            "sm.pendingCancelInterrupted": "Run did not finish — not archived: {title}",
-            "sm.pendingCancelExpired": "Pending archive expired: {title}",
-            "sm.pendingCancelArchiveFailed": "Archive failed — pending archive cancelled: {title}",
-            "sm.pendingCancelUnindexed": "Session is gone — pending archive cancelled: {title}",
+            "sm.pendingArchivedTitle": "Session archived",
+            "sm.pendingArchivedSkippedNote": "{count} running child session(s) skipped",
+            "sm.pendingCancelFailed": "Run failed — not archived",
+            "sm.pendingCancelAborted": "Run stopped — not archived",
+            "sm.pendingCancelInterrupted": "Run did not finish — not archived",
+            "sm.pendingCancelExpired": "Pending archive expired",
+            "sm.pendingCancelArchiveFailed": "Archive failed — pending archive cancelled",
+            "sm.pendingCancelUnindexed": "Session is gone — pending archive cancelled",
             "feat.behavior.composer-archive.desc": "Archive button in the composer toolbar (mobile: plus panel): one click archives an idle session; a running session arms a pending archive that fires after a normal finish and cancels on errors/stops",
             "feat.behavior.pending-archive-grace.desc": "Minutes to wait after a pending-archive run finishes normally before archiving (default 3; fractional values allowed)",
             "feat.handoff.max-mb": "Handoff package cap (MB)",
             "feat.handoff.max-mb.desc": "Total size cap for the handoff packages written when an external session is imported (default 100 MB); beyond it the oldest packages are removed first.",
             "feat.handoff.tail-chars": "Handoff prompt tail excerpt",
             "feat.handoff.tail-chars.desc": "Characters of the most recent conversation inlined into the handoff prompt (default 36000); 0 inlines nothing and leaves the summary plus the JSONL path.",
+            "sm.archiveRunningHint": "Running: tags apply now; the session is archived once the run finishes normally",
             "sm.archiveDialogTitle": "Archive session",
             "sm.archiveResolved": "Archive as resolved",
             "sm.archiveUnresolved": "Archive as unresolved",
@@ -20269,6 +20517,7 @@
             "sm.pendingRemoval": "Removing…",
             "sm.optSlow": "Still processing in the background — rows stay hidden until it lands; the list refreshes when done",
             "sm.archiveFailed": "Archive failed",
+            "sm.archivedToast": "Archived \"{name}\"",
             "sm.archiveSkipped": "{count} session(s) open/running — skipped",
             "sm.extRemoveTitle": "Move to the archived group; hidden from the list. Recoverable anytime — data inside ZCode/Cursor etc. is not touched.",
             "sm.extChildrenTogetherBtn": "Remove the {count} children too",
@@ -20558,38 +20807,30 @@
             "sm.archiveFailed": "歸檔失敗",
             "sm.cancel": "取消",
             "sm.archive": "歸檔",
+            "sm.archiveRunningHint": "執行中：標籤立即生效，歸檔在正常結束後自動執行",
+            "sm.archivedToast": "已歸檔「{name}」",
             "sm.archiveSkipped": "{count} 個會話正在開啟/執行中，已跳過",
             "sm.composerArchive": "歸檔會話",
             "sm.composerArchiveShort": "歸檔",
             "sm.composerArchivePending": "待歸檔——執行正常結束後自動歸檔；點擊可取消",
             "sm.composerArm": "執行中——點擊設為待歸檔（正常結束後自動歸檔）",
             "sm.composerArchiveExt": "歸檔（外部來源：開啟歸檔選單）",
-            "sm.composerArchiveTitle": "歸檔會話",
-            "sm.composerArchiveConfirm": "立即歸檔此會話？會移入歸檔分組（可隨時恢復）。",
-            "sm.composerArchiveChildrenConfirm": "此會話有 {count} 個子會話（fork／子代理）。只歸檔本會話，還是連同全部子會話一起歸檔？",
-            "sm.composerArchiveChildrenRunning": "{count} 個執行中的子會話會被跳過。",
-            "sm.composerArchiveOnly": "只歸檔本會話",
-            "sm.composerArchiveTogether": "連同 {count} 個子會話",
-            "sm.pendingArmed": "已設為待歸檔：執行正常結束 3 分鐘後自動歸檔；報錯或中止會自動取消",
-            "sm.pendingArmedGrace": "已設為待歸檔：執行正常結束 {minutes} 分鐘後自動歸檔；報錯或中止會自動取消",
-            "sm.pendingArmConfirmTitle": "設為待歸檔？",
-            "sm.pendingArmConfirmBody": "此會話會在執行正常結束 3 分鐘後自動歸檔；報錯、中止或未正常結束會自動取消。",
-            "sm.pendingArmConfirmBodyGrace": "此會話會在執行正常結束 {minutes} 分鐘後自動歸檔；報錯、中止或未正常結束會自動取消。",
-            "sm.pendingArmConfirmOk": "設為待歸檔",
-            "sm.pendingArmChildrenConfirmBody": "此會話正在執行，會在正常結束 {minutes} 分鐘後自動歸檔。它有 {count} 個子會話：只設本會話，還是連同子會話一起？執行中的子會話會被跳過。",
-            "sm.pendingArmOnly": "只設本會話",
-            "sm.pendingArmTogether": "連同 {count} 個子會話",
+            "sm.forkedToastTitle": "已分叉",
+            "sm.pendingArmedTitle": "已設為待歸檔",
+            "sm.pendingArmedNote": "執行正常結束 {minutes} 分鐘後自動歸檔；報錯或中止會自動取消",
+            "sm.pendingChildrenTogetherBtn": "同時待歸檔 {count} 個子會話",
+            "sm.pendingChildrenKeepBtn": "只待歸檔主會話",
+            "sm.pendingChildrenHint": "正常結束後歸檔；執行中的子會話會被跳過",
             "sm.rowPendingWaiting": "待歸檔：本輪正常結束後自動歸檔",
             "sm.rowPendingCountdown": "待歸檔：約 {minutes} 分鐘後歸檔",
-            "sm.pendingCancelledUser": "已取消待歸檔",
-            "sm.pendingArchived": "會話已歸檔：{title}",
-            "sm.pendingArchivedSkipped": "會話已歸檔：{title}（{count} 個子會話被跳過）",
-            "sm.pendingCancelFailed": "執行報錯，未歸檔：{title}",
-            "sm.pendingCancelAborted": "執行已停止，未歸檔：{title}",
-            "sm.pendingCancelInterrupted": "執行未正常結束，未歸檔：{title}",
-            "sm.pendingCancelExpired": "待歸檔已逾時取消：{title}",
-            "sm.pendingCancelArchiveFailed": "歸檔失敗，待歸檔已取消：{title}",
-            "sm.pendingCancelUnindexed": "會話已不存在，待歸檔已取消：{title}",
+            "sm.pendingArchivedTitle": "會話已歸檔",
+            "sm.pendingArchivedSkippedNote": "{count} 個執行中的子會話被跳過",
+            "sm.pendingCancelFailed": "執行報錯，未歸檔",
+            "sm.pendingCancelAborted": "執行已停止，未歸檔",
+            "sm.pendingCancelInterrupted": "執行未正常結束，未歸檔",
+            "sm.pendingCancelExpired": "待歸檔已逾時取消",
+            "sm.pendingCancelArchiveFailed": "歸檔失敗，待歸檔已取消",
+            "sm.pendingCancelUnindexed": "會話已不存在，待歸檔已取消",
             "feat.behavior.composer-archive.desc": "輸入框工具列顯示歸檔按鈕（手機在 ＋ 面板）：空閒會話一鍵歸檔；執行中的會話改為待歸檔（正常結束後自動歸檔，報錯/中止自動取消）",
             "feat.behavior.pending-archive-grace.desc": "待歸檔會話正常結束後等待幾分鐘再歸檔（預設 3，可用小數）",
             "feat.handoff.max-mb.desc": "匯入外部會話時生成的 handoff 包總體積上限（預設 100MB）；超出後從最舊的包開始刪除。",
@@ -20781,6 +21022,7 @@
             "sm.rename": "重命名",
             "sm.renameFailed": "重命名失败",
             "sm.fork": "分叉",
+            "sm.forkedToastTitle": "已分叉",
             "sm.forkedToast": "已分叉「{title}」",
             "sm.forkNotFound": "该会话已不存在",
             "sm.forkUnsaved": "该会话尚未保存，请先发送一条消息。",
@@ -20924,34 +21166,24 @@
             "sm.composerArchivePending": "待归档——运行正常结束后自动归档；点击可取消",
             "sm.composerArm": "运行中——点击设为待归档（正常结束后自动归档）",
             "sm.composerArchiveExt": "归档（外部源：打开归档菜单）",
-            "sm.composerArchiveTitle": "归档会话",
-            "sm.composerArchiveConfirm": "立即归档此会话？会移入归档分组（可随时恢复）。",
-            "sm.composerArchiveChildrenConfirm": "此会话有 {count} 个子会话（fork/子代理）。只归档本会话，还是连同全部子会话一起归档？",
-            "sm.composerArchiveChildrenRunning": "{count} 个运行中的子会话会被跳过。",
-            "sm.composerArchiveOnly": "只归档本会话",
-            "sm.composerArchiveTogether": "连同 {count} 个子会话",
-            "sm.pendingArmed": "已设为待归档：运行正常结束 3 分钟后自动归档；报错或中止会自动取消",
-            "sm.pendingArmedGrace": "已设为待归档：运行正常结束 {minutes} 分钟后自动归档；报错或中止会自动取消",
-            "sm.pendingArmConfirmTitle": "设为待归档？",
-            "sm.pendingArmConfirmBody": "此会话会在运行正常结束 3 分钟后自动归档；报错、中止或未正常结束会自动取消。",
-            "sm.pendingArmConfirmBodyGrace": "此会话会在运行正常结束 {minutes} 分钟后自动归档；报错、中止或未正常结束会自动取消。",
-            "sm.pendingArmConfirmOk": "设为待归档",
-            "sm.pendingArmChildrenConfirmBody": "此会话正在运行，会在正常结束 {minutes} 分钟后自动归档。它有 {count} 个子会话：只设本会话，还是连同子会话一起？运行中的子会话会被跳过。",
-            "sm.pendingArmOnly": "只设本会话",
-            "sm.pendingArmTogether": "连同 {count} 个子会话",
+            "sm.pendingArmedTitle": "已设为待归档",
+            "sm.pendingArmedNote": "运行正常结束 {minutes} 分钟后自动归档；报错或中止会自动取消",
+            "sm.pendingChildrenTogetherBtn": "同时待归档 {count} 个子会话",
+            "sm.pendingChildrenKeepBtn": "只待归档主会话",
+            "sm.pendingChildrenHint": "正常结束后归档；运行中的子会话会被跳过",
             "sm.rowPendingWaiting": "待归档：本轮正常结束后自动归档",
             "sm.rowPendingCountdown": "待归档：约 {minutes} 分钟后归档",
-            "sm.pendingCancelledUser": "已取消待归档",
-            "sm.pendingArchived": "会话已归档：{title}",
-            "sm.pendingArchivedSkipped": "会话已归档：{title}（{count} 个子会话被跳过）",
-            "sm.pendingCancelFailed": "运行报错，未归档：{title}",
-            "sm.pendingCancelAborted": "运行已停止，未归档：{title}",
-            "sm.pendingCancelInterrupted": "运行未正常结束，未归档：{title}",
-            "sm.pendingCancelExpired": "待归档已超时取消：{title}",
-            "sm.pendingCancelArchiveFailed": "归档失败，待归档已取消：{title}",
-            "sm.pendingCancelUnindexed": "会话已不存在，待归档已取消：{title}",
+            "sm.pendingArchivedTitle": "会话已归档",
+            "sm.pendingArchivedSkippedNote": "{count} 个运行中的子会话已跳过",
+            "sm.pendingCancelFailed": "运行报错，未归档",
+            "sm.pendingCancelAborted": "运行已停止，未归档",
+            "sm.pendingCancelInterrupted": "运行未正常结束，未归档",
+            "sm.pendingCancelExpired": "待归档已超时取消",
+            "sm.pendingCancelArchiveFailed": "归档失败，待归档已取消",
+            "sm.pendingCancelUnindexed": "会话已不存在，待归档已取消",
             "feat.behavior.composer-archive.desc": "输入框工具条显示归档按钮（手机在 ＋ 面板）：空闲会话一键归档；运行中的会话改为待归档（正常结束后自动归档，报错/中止自动取消）",
             "feat.behavior.pending-archive-grace.desc": "待归档会话正常结束后等待几分钟再归档（默认 3，可用小数）",
+            "sm.archiveRunningHint": "运行中：标签立即生效，归档在正常结束后自动执行",
             "sm.archiveDialogTitle": "归档会话",
             "sm.archiveResolved": "已解决归档",
             "sm.archiveUnresolved": "未解决归档",
@@ -20970,6 +21202,7 @@
             "sm.pendingRemoval": "处理中…",
             "sm.optSlow": "操作仍在后台处理，行会保持隐藏直到完成；完成后列表会自动刷新",
             "sm.archiveFailed": "归档失败",
+            "sm.archivedToast": "已归档「{name}」",
             "sm.archiveSkipped": "{count} 个会话正在打开/运行中，已跳过",
             "sm.extRemoveTitle": "收进已归档分组，列表不再显示；随时可恢复接管，ZCode 等应用内数据不受影响。",
             "sm.extChildrenTogetherBtn": "同时移除 {count} 个子会话",
@@ -21214,7 +21447,7 @@
     {
       "id": "aiti-codehub",
       "name": "研发平台",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "clientUrl": "/api/extensions/aiti-codehub/assets/dist/aiti-codehub-client.mjs?v=28ca187c03e2",
       "ui": {
         "clientImmediately": false,
@@ -21316,8 +21549,11 @@
         "composerTools": [
           {
             "id": "commit-workitems",
-            "label": "#",
-            "title": "i18n:ch.rule.buttonTitleStatic"
+            "label": "i18n:ch.rule.buttonLabel",
+            "title": "i18n:ch.rule.buttonTitleStatic",
+            "icon": {
+              "svg": "<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>"
+            }
           }
         ],
         "i18n": {
@@ -21421,6 +21657,7 @@
             "ch.rule.bindingTitle": "Work items of this session",
             "ch.rule.buttonTitle": "Bound work items ({count}) — click to manage",
             "ch.rule.buttonTitleStatic": "Bound work items",
+            "ch.rule.buttonLabel": "Work items",
             "ch.rule.boundTitle": "Work items ({count})",
             "ch.rule.noneBound": "Nothing bound yet — pick from any connected platform",
             "ch.rule.bindMore": "Bind work item",
@@ -22067,6 +22304,7 @@
             "ch.rule.bindingTitle": "本会话的工作项",
             "ch.rule.buttonTitle": "已绑定工作项（{count}）——点击管理",
             "ch.rule.buttonTitleStatic": "已绑定工作项",
+            "ch.rule.buttonLabel": "工作项",
             "ch.rule.boundTitle": "工作项（{count}）",
             "ch.rule.noneBound": "还没有绑定——从任意已连接平台挑选",
             "ch.rule.bindMore": "绑定工作项",
@@ -22713,6 +22951,7 @@
             "ch.rule.bindingTitle": "本會話的工作項",
             "ch.rule.buttonTitle": "已綁定工作項（{count}）——點擊管理",
             "ch.rule.buttonTitleStatic": "已綁定工作項",
+            "ch.rule.buttonLabel": "工作項",
             "ch.rule.boundTitle": "工作項（{count}）",
             "ch.rule.noneBound": "還沒有綁定——從任意已連接平台挑選",
             "ch.rule.bindMore": "綁定工作項",
@@ -23886,7 +24125,7 @@
     {
       "id": "aiti-proc-tree",
       "name": "子进程管理",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "clientUrl": "/api/extensions/aiti-proc-tree/assets/dist/aiti-proc-tree-client.mjs?v=4716162bf691",
       "ui": {
         "clientImmediately": true,
@@ -24250,7 +24489,7 @@
     {
       "id": "aiti-updater",
       "name": "aiti-updater",
-      "version": "0.1.12",
+      "version": "0.1.13",
       "clientUrl": "/api/extensions/aiti-updater/assets/dist/aiti-updater-client-v2.mjs?v=c0e8cebb750a",
       "ui": {
         "clientImmediately": true,
@@ -24351,7 +24590,7 @@
     {
       "id": "aiti-model-gateway",
       "name": "Model Gateway",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "clientUrl": "/api/extensions/aiti-model-gateway/assets/dist/aiti-model-gateway-client.mjs?v=6b74fb5162ea",
       "ui": {
         "clientImmediately": false,
@@ -24553,7 +24792,7 @@
     {
       "id": "aiti-toolbox",
       "name": "Toolbox（工具箱）",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "clientUrl": "/api/extensions/aiti-toolbox/assets/dist/aiti-toolbox.mjs?v=5d4006dcff49",
       "ui": {
         "composerTools": [
@@ -24765,7 +25004,7 @@
     {
       "id": "aiti-git-history",
       "name": "Git 历史浏览器",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "clientUrl": "/api/extensions/aiti-git-history/assets/dist/aiti-git-history-client.mjs?v=e566a89d9938",
       "ui": {
         "clientImmediately": false,
@@ -24896,7 +25135,7 @@
     {
       "id": "aiti-cmd-log",
       "name": "命令日志",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "clientUrl": "/api/extensions/aiti-cmd-log/assets/dist/aiti-cmd-log-client.mjs?v=3fbd02985fc3",
       "ui": {
         "toolbar": [
@@ -25186,7 +25425,7 @@
     {
       "id": "aiti-search-everywhere",
       "name": "Search Everywhere",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "clientUrl": "/api/extensions/aiti-search-everywhere/assets/dist/aiti-search-everywhere.mjs?v=900e6e092d60",
       "ui": {
         "clientImmediately": true,
@@ -25220,6 +25459,10 @@
             "se.placeholder": "Search commands, sessions, files, documents, work items…",
             "se.close.label": "Close",
             "se.sheet.title": "Shortcuts",
+            "se.sheet.group.open": "Open",
+            "se.sheet.group.navigate": "Navigate",
+            "se.sheet.group.insert": "Insert",
+            "se.sheet.group.ranges": "Ranges",
             "se.sheet.select": "Select",
             "se.sheet.open": "Open",
             "se.sheet.close": "Close",
@@ -25228,8 +25471,8 @@
             "se.sheet.help": "All shortcuts",
             "se.sheet.openSearch": "Search Everywhere",
             "se.sheet.promptHistory": "Prompt history",
-            "se.sheet.doubleShift": "Open search (double Shift)",
-            "se.sheet.insert": "Append selection to composer",
+            "se.sheet.doubleShift": "Search (double Shift)",
+            "se.sheet.insert": "Append to input",
             "se.range.all": "All",
             "se.range.commands": "Commands",
             "se.range.sessions": "Sessions",
@@ -25267,6 +25510,10 @@
             "se.placeholder": "搜索命令、会话、文件、文档、工作项…",
             "se.close.label": "关闭",
             "se.sheet.title": "快捷键",
+            "se.sheet.group.open": "打开",
+            "se.sheet.group.navigate": "导航",
+            "se.sheet.group.insert": "插入",
+            "se.sheet.group.ranges": "范围",
             "se.sheet.select": "选择",
             "se.sheet.open": "打开",
             "se.sheet.close": "关闭",
@@ -25275,8 +25522,8 @@
             "se.sheet.help": "全部快捷键",
             "se.sheet.openSearch": "全局搜索",
             "se.sheet.promptHistory": "提示词历史",
-            "se.sheet.doubleShift": "打开搜索（双击 Shift）",
-            "se.sheet.insert": "把选中项追加进输入框",
+            "se.sheet.doubleShift": "搜索（双击 Shift）",
+            "se.sheet.insert": "追加到输入框",
             "se.range.all": "全部",
             "se.range.commands": "命令",
             "se.range.sessions": "会话",
@@ -25383,6 +25630,144 @@
           "label": "顶部工具条显示「PPT」按钮",
           "description": "默认隐藏：面板从扩展管理器「打开」进入；打开后顶部工具条常显按钮",
           "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "aiti-session-draft",
+      "name": "New Session Draft Pad",
+      "version": "0.1.3",
+      "clientUrl": "/api/extensions/aiti-session-draft/assets/dist/aiti-session-draft.mjs?v=c7f38af283a2",
+      "ui": {
+        "dialogs": [
+          {
+            "id": "draft-pad",
+            "label": "i18n:pad.title"
+          }
+        ],
+        "rightFileDock": [
+          {
+            "id": "draft-pad",
+            "label": "i18n:pad.title"
+          }
+        ],
+        "sidebarExplorerDock": [
+          {
+            "id": "draft-pad",
+            "label": "i18n:pad.title"
+          }
+        ],
+        "composerTools": [
+          {
+            "id": "draft-pad-open",
+            "label": "i18n:pad.title"
+          }
+        ],
+        "i18n": {
+          "zh-CN": {
+            "ext.displayName": "新会话草稿台",
+            "pad.title": "新会话草稿",
+            "pad.empty": "从会话里复制文字，或直接粘贴截图。",
+            "pad.target": "目标",
+            "pad.options": "选项",
+            "pad.home": "回首页",
+            "pad.sendSwitch": "新建并切换",
+            "pad.sendStay": "新建并继续",
+            "pad.minimize": "最小化",
+            "pad.discard": "丢弃草稿",
+            "pad.discardConfirm": "再点一次丢弃",
+            "pad.close": "关闭",
+            "pad.sent": "已在新会话发送",
+            "pad.openSent": "打开会话",
+            "pad.pasteHint": "Ctrl+V 或粘贴按钮粘贴文字或截图 · Ctrl+Enter 新建并继续 · 回首页可改更多选项 · 选中内容后点新会话也会加入这里",
+            "pad.addImage": "添加图片",
+            "pad.attachFile": "添加附件",
+            "pad.paste": "粘贴剪贴板",
+            "pad.pasteBlocked": "读不到剪贴板，请在输入框里长按粘贴",
+            "pad.imageSkipped": "部分图片超过 10 MB 或格式不支持，已跳过",
+            "pad.uploadFailed": "附件上传失败：{message}",
+            "pad.uploadNoTarget": "还没有目标目录，先选一个项目",
+            "pad.draftMode": "草稿模式",
+            "pad.draftModeHint": "新建会话默认打开草稿台；关闭后新建按钮回到普通新会话页，草稿台仍可手动打开",
+            "pad.draftModeFailed": "无法保存草稿模式，请在 ExtMan 里修改",
+            "pad.images": "图片",
+            "pad.removeImage": "移除图片",
+            "pad.clearInput": "清空输入",
+            "pad.count": "{images} 图 · {chars} 字",
+            "pad.optModel": "模型 {value}",
+            "pad.optReasoning": "reasoning {value}",
+            "pad.optBackend": "后端 {value}",
+            "pad.optTools": "工具 {value}",
+            "pad.optPermission": "权限 {value}",
+            "pad.optAgent": "Agent {value}",
+            "pad.optionsHint": "模型/推理/权限 · 点此修改",
+            "pad.delay": "定时发送",
+            "pad.delayClear": "取消定时",
+            "pad.scheduled": "已排定 {time}",
+            "pad.delayNoSwitch": "定时发送不会立即创建会话，请用「新建并继续」",
+            "pad.commandOnly": "以 / 或 ! 开头的草稿请用回首页或新建并切换发送",
+            "pad.noHost": "当前宿主不支持草稿台接口，只保留本地显示。",
+            "pad.dockRight": "右栏",
+            "pad.dockSidebar": "左栏"
+          },
+          "en": {
+            "ext.displayName": "New Session Draft Pad",
+            "pad.title": "New session draft",
+            "pad.empty": "Copy text from a session, or paste a screenshot.",
+            "pad.target": "Target",
+            "pad.options": "Options",
+            "pad.home": "Home",
+            "pad.sendSwitch": "Create & switch",
+            "pad.sendStay": "Create & stay",
+            "pad.minimize": "Minimize",
+            "pad.discard": "Discard draft",
+            "pad.discardConfirm": "Click again to discard",
+            "pad.close": "Close",
+            "pad.sent": "Sent in a new session",
+            "pad.openSent": "Open session",
+            "pad.pasteHint": "Ctrl+V or the paste button for text or a screenshot · Ctrl+Enter creates & stays · Home to change more options · Selecting content then New also lands here",
+            "pad.addImage": "Add image",
+            "pad.attachFile": "Attach file",
+            "pad.paste": "Paste from clipboard",
+            "pad.pasteBlocked": "Can't read the clipboard; long-press inside the input to paste",
+            "pad.imageSkipped": "Some images were over 10 MB or unsupported and got skipped",
+            "pad.uploadFailed": "Attachment upload failed: {message}",
+            "pad.uploadNoTarget": "No target directory yet; pick a project first",
+            "pad.draftMode": "Draft mode",
+            "pad.draftModeHint": "New session opens the draft pad by default; off returns the New button to the normal new-session page (the pad still opens manually)",
+            "pad.draftModeFailed": "Couldn't save draft mode; change it in ExtMan",
+            "pad.images": "Images",
+            "pad.removeImage": "Remove image",
+            "pad.clearInput": "Clear input",
+            "pad.count": "{images} img · {chars} chars",
+            "pad.optModel": "Model {value}",
+            "pad.optReasoning": "reasoning {value}",
+            "pad.optBackend": "Backend {value}",
+            "pad.optTools": "Tools {value}",
+            "pad.optPermission": "Permission {value}",
+            "pad.optAgent": "Agent {value}",
+            "pad.optionsHint": "Model/reasoning/permission · click to change",
+            "pad.delay": "Schedule send",
+            "pad.delayClear": "Clear schedule",
+            "pad.scheduled": "Scheduled {time}",
+            "pad.delayNoSwitch": "A scheduled send creates the session later; use Create & stay",
+            "pad.commandOnly": "A draft starting with / or ! goes through the home page or create & switch",
+            "pad.noHost": "This host has no draft-pad API; showing local content only.",
+            "pad.dockRight": "Right panel",
+            "pad.dockSidebar": "Sidebar"
+          }
+        }
+      },
+      "source": "user",
+      "icon": "icon.svg",
+      "description": "Floating, dockable draft pad for the next new session: keep collecting text and screenshots while reading an old session, then send or hand the whole draft to the full new-session page",
+      "features": [
+        {
+          "id": "draftMode",
+          "type": "boolean",
+          "label": "Draft mode",
+          "description": "The New-session button opens the draft pad by default. Off: New goes to the normal new-session page; the pad still opens from its own button.",
+          "enabled": true
         }
       ]
     }
@@ -25778,6 +26163,11 @@
         "id": "aiti-ppt",
         "url": "/api/extensions/aiti-ppt/assets/dist/aiti-ppt.mjs?rev=4e902d51d123",
         "rev": "4e902d51d123"
+      },
+      {
+        "id": "aiti-session-draft",
+        "url": "/api/extensions/aiti-session-draft/assets/dist/aiti-session-draft.mjs?rev=c7f38af283a2",
+        "rev": "c7f38af283a2"
       }
     ],
     "bundle": {

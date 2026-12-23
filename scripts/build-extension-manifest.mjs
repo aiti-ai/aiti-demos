@@ -653,11 +653,49 @@ if (fullMode) {
       .map((ext) => ({ id: ext.id, slots: declaringSlots(ext.ui) }))
       .filter((row) => row.slots.length > 0);
     if (broken.length) {
-      console.error("[ext] ✗ this tier would show the host's \"no browser client\" error:");
-      for (const row of broken) console.error(`[ext]   ${row.id} — declares ${row.slots.join("/")} but has no client bundle`);
-      console.error("[ext] build the client(s) in the aiti-ai checkout first, e.g.:");
-      console.error(`[ext]   cd ${sourceRoot}/extensions/<id> && npm run build:client   # zero-build extensions: copy client/src/<bundle> into dist/`);
-      process.exit(1);
+      // Two kinds of "declares slots but no client":
+      //   (a) the slot is DATA-DRIVEN (toolbar / composerTools / ...): the host
+      //       renders the declarative items straight from the manifest, so the
+      //       tier keeps them and they are NOT broken;
+      //   (b) the slot needs a real implementation component (sessionInfoPanel /
+      //       modelSelectorFooter / ...): without a client declaration it can
+      //       never render here, and the host would show the "no browser client"
+      //       pill — strip those arrays and keep the extension as a catalog row;
+      //   (c) the entry HAS a client: declaration whose dist file is missing → a
+      //       real packaging bug, keep failing the build.
+      const SERVER_RENDERED_SLOTS = new Set(["sessionInfoPanel", "modelSelectorFooter"]);
+      const realBroken = broken.filter((row) => {
+        const ext = extensions.find((e) => e.id === row.id);
+        return Boolean(ext && ext.client); // declared a client bundle but its dist file is missing
+      });
+      const strippableIds = new Set(
+        broken
+          .filter((row) => !realBroken.includes(row))
+          .filter((row) => row.slots.some((s) => SERVER_RENDERED_SLOTS.has(s)))
+          .map((row) => row.id),
+      );
+      const strippable = broken
+        .filter((row) => strippableIds.has(row.id))
+        .map((row) => ({ ...row, slots: row.slots.filter((s) => SERVER_RENDERED_SLOTS.has(s)) }));
+      const leftover = broken.filter((row) => !realBroken.includes(row) && !strippableIds.has(row.id));
+      for (const row of strippable) {
+        const ext = extensions.find((e) => e.id === row.id);
+        if (ext?.ui) for (const key of row.slots) delete ext.ui[key];
+        console.warn(`[ext] ~ ${row.id}: server-rendered slots (${row.slots.join(", ")}) stripped from the static tier`);
+      }
+      if (leftover.length || realBroken.length) {
+        if (realBroken.length) {
+          console.error("[ext] ✗ this tier would show the host's \"no browser client\" error:");
+          for (const row of realBroken) console.error(`[ext]   ${row.id} — declares ${row.slots.join("/")} but has no client bundle`);
+        }
+        if (leftover.length) {
+          console.error("[ext] ✗ clientless slot declarers that the static tier cannot carry:");
+          for (const row of leftover) console.error(`[ext]   ${row.id} — ${row.slots.join("/")} with no client declaration`);
+        }
+        console.error("[ext] build the client(s) in the aiti-ai checkout first, e.g.:");
+        console.error(`[ext]   cd ${sourceRoot}/extensions/<id> && npm run build:client   # zero-build extensions: copy client/src/<bundle> into dist/`);
+        process.exit(1);
+      }
     }
   }
   // [first-load chunk governance] The office viewer extensions are lazy upstream
@@ -692,6 +730,17 @@ if (fullMode) {
     manifest.graph = { ...manifest.graph, entries: [...local.map((item) => item.row), ...(manifest.graph?.entries ?? []).filter((row) => !localIds.has(row.id))] };
   }
   await buildEagerBundle(manifest);
+  // The host registers composerTools static (zero-bundle) entries only for lazy
+  // extensions that declare ui.clientImmediately === false explicitly; an unset
+  // flag makes the host RETIRE the static entries instead (removeStaticItems),
+  // so a chunked extension's composer button would never appear. For the static
+  // tier every declarative composerTools row is click-to-materialize anyway —
+  // pin the flag so the placeholder buttons (Toolbox, service ports, ...) render.
+  for (const ext of manifest.extensions) {
+    if (Array.isArray(ext.ui?.composerTools) && ext.ui.composerTools.length > 0 && ext.ui.clientImmediately === undefined) {
+      ext.ui.clientImmediately = false;
+    }
+  }
   writeFileSync(join(demoDir, "mock", "data", "extension-manifest.json"), JSON.stringify(manifest) + "\n");
   writeHostSeeds(manifest);
   console.log(`[ext] full manifest: ${manifest.extensions.length} extension(s), ${manifest.graph.entries.length} client bundle(s) (${captureRun ? `capture ${captureRun}` : `source ${sourceRoot}`}${local.length ? `, ${local.length} local` : ""})`);

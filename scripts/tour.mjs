@@ -226,18 +226,23 @@ try {
     );
   });
   await check("backends", async () => {
-    // The new-session backend dropdown lists the extension-registered agents
-    // (ACP, pi spawn, ...) plus a disabled not-installed row.
+    // 0.24: the backend dropdown is a model-selector-style listbox (role=option
+    // rows, disabled rows as aria-disabled) — the old <select> is gone. And the
+    // toolbar New now opens the floating draft pad; the full new-session page
+    // (which hosts the backend picker) is the pad's Home action.
     await go(base);
     await page.getByRole("button", { name: "New", exact: true }).first().click({ timeout: 10_000 });
+    const padHome = page.locator("[data-ext-float] button", { hasText: /^Home$|回首页$/ }).first();
+    await padHome.click({ timeout: 15_000 });
+    await page.locator("button[aria-haspopup='listbox']").first().click({ timeout: 20_000 });
     await page.waitForFunction(
-      () => [...document.querySelectorAll("select")].some((select) => [...select.options].some((option) => /ACP: claude-code/.test(option.text))),
+      () => [...document.querySelectorAll("[role='option']")].some((option) => /ACP: claude-code/.test(option.textContent || "")),
       undefined,
       { timeout: 30_000 },
     );
     const counts = await page.evaluate(() => {
-      const select = [...document.querySelectorAll("select")].find((candidate) => [...candidate.options].some((option) => /ACP: claude-code/.test(option.text)));
-      return { total: select ? select.options.length : 0, disabled: select ? [...select.options].filter((option) => option.disabled).length : 0 };
+      const options = [...document.querySelectorAll("[role='option']")];
+      return { total: options.length, disabled: options.filter((option) => option.getAttribute("aria-disabled") === "true").length };
     });
     if (counts.total < 10 || counts.disabled < 1) throw new Error(`backend dropdown incomplete: ${JSON.stringify(counts)}`);
   });
@@ -367,8 +372,10 @@ try {
     }
     // 0.20 train: the toolbox lives in the composerTools slot (not toolbar),
     // over the hand-written mocks (agent tools / skills / mcp / helper).
+    // 0.24: the static composer entry renders as the compact "Tools" button —
+    // the full Toolbox description lives on aria-label, so match that.
     if (hasClient("aiti-toolbox")) {
-      await page.click("button[title*='Toolbox']");
+      await page.click("button[aria-label*='Toolbox']");
       await page.waitForFunction(
         (text) => document.body.textContent.includes(text),
         "Built-in tools",

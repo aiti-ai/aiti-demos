@@ -53,6 +53,7 @@
     "aiti-sysmon",
     "aiti-codehub",
     "aiti-proc-tree",
+    "aiti-session-draft",
     "demo"
   ],
   "rightFileDock": [
@@ -74,6 +75,7 @@
     "service-tunnels",
     "aiti-codehub",
     "aiti-model-gateway",
+    "aiti-session-draft",
     "demo"
   ],
   "dialogs": [
@@ -110,6 +112,7 @@
     "aiti-updater",
     "aiti-model-gateway",
     "aiti-search-everywhere",
+    "aiti-session-draft",
     "demo"
   ],
   "newSessionBackendOptions": [
@@ -217,7 +220,8 @@
     "service-tunnels",
     "aiti-codehub",
     "aiti-toolbox",
-    "aiti-cmd-log"
+    "aiti-cmd-log",
+    "aiti-session-draft"
   ],
   "sidebar": [
     "session-manager",
