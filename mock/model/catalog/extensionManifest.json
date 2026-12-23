@@ -16704,7 +16704,7 @@
     {
       "id": "aiti-sheet-univer",
       "name": "aiti-sheet-univer",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "client": "dist/aiti-sheet-univer-client.mjs",
       "clientUrl": "/api/extensions/aiti-sheet-univer/assets/dist/aiti-sheet-univer-client.mjs?v=0ae1a7581bc9",
       "ui": {
