@@ -126,7 +126,7 @@ for (const rel of ["lib/subagent-extension.ts", "lib/terminal-manager.ts"]) {
 // package to them. A missing module only matters when an import actually
 // references it; that fails loudly at build time with module-not-found.
 mkdirSync(join(generated, "ext-shared"), { recursive: true });
-for (const f of ["file-name.ts", "file-type-icons.ts", "dock-icons.ts"]) {
+for (const f of ["file-name.ts", "file-type-icons.ts", "dock-icons.ts", "new-session-draft-options.ts"]) {
   const src = join(sourceRoot, "extensions", "_shared", f);
   if (existsSync(src)) cpSync(src, join(generated, "ext-shared", f));
 }

@@ -74,6 +74,7 @@
     "aiti-ui-env",
     "service-tunnels",
     "aiti-codehub",
+    "aiti-updater",
     "aiti-model-gateway",
     "aiti-session-draft",
     "demo"
