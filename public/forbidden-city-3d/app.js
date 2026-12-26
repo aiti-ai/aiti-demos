@@ -255,6 +255,14 @@ function applyLang() {
 }
 
 const VIDEO_BASE = "https://video.aiti.pw/";
+function syncUrl() {
+  try {
+    const u = new URL(location.href);
+    u.searchParams.set("mode", currentKind);
+    u.searchParams.set("lang", lang);
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+  } catch { /* ignore */ }
+}
 function updateVideoLinks() {
   const prefix = lang === "en" ? "en/" : "";
   const slug = currentKind === "snow" ? "forbidden-city-snow" : "forbidden-city-3d";
@@ -471,6 +479,7 @@ btnLabels.addEventListener("click", () => {
 document.getElementById("btnLang").addEventListener("click", () => {
   lang = lang === "zh" ? "en" : "zh";
   applyLang();
+  syncUrl();
 });
 document.getElementById("btnReset").addEventListener("click", () => {
   selectedId = null;
@@ -498,6 +507,7 @@ async function setMode(kind) {
   btnDusk.classList.toggle("active", kind === "dusk");
   btnSnow.classList.toggle("active", kind === "snow");
   updateVideoLinks();
+  syncUrl();
   loadingEl.classList.add("hide");
 }
 btnDusk.addEventListener("click", () => { void setMode("dusk"); });
@@ -555,7 +565,18 @@ function frame(now) {
 }
 
 // ── boot ─────────────────────────────────────────────────────────────────────
-world = getWorld("dusk");
+{
+  const params = new URLSearchParams(location.search);
+  const qLang = params.get("lang");
+  const qMode = params.get("mode");
+  if (qLang === "zh" || qLang === "en") lang = qLang;
+  if (qMode === "dusk" || qMode === "snow") currentKind = qMode;
+  if (lang === "en") document.getElementById("loadingText").textContent = STR.en.loading;
+  renderer.toneMappingExposure = currentKind === "snow" ? 1.04 : 1.08;
+  btnDusk.classList.toggle("active", currentKind === "dusk");
+  btnSnow.classList.toggle("active", currentKind === "snow");
+}
+world = getWorld(currentKind);
 landmarks = buildLandmarks(world.landmarks);
 buildMarkers();
 copyView(view, PRESETS[0].orbit);
