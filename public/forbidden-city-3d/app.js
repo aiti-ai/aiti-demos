@@ -19,6 +19,8 @@ const STR = {
     loadingSnow: "正在降雪…",
     cardKicker: "地标 · LANDMARK",
     cardGo: "前往此处",
+    watchFilm: "▶ 观看成片视频",
+    allVideos: "全部演示视频 ↗",
     docTitle: "紫禁城 · 3D 探索",
   },
   en: {
@@ -37,6 +39,8 @@ const STR = {
     loadingSnow: "Letting it snow…",
     cardKicker: "LANDMARK · 地标",
     cardGo: "Fly here",
+    watchFilm: "▶ Watch the film",
+    allVideos: "All demo videos ↗",
     docTitle: "Forbidden City · 3D Explorer",
   },
 };
@@ -238,6 +242,7 @@ function applyLang() {
   set("loadingText", currentKind === "snow" ? t("loadingSnow") : t("loading"));
   set("cardKicker", t("cardKicker"));
   set("cardGo", t("cardGo"));
+  updateVideoLinks();
   for (const p of PRESETS) {
     const b = presetButtons.get(p.key);
     if (b) b.textContent = lang === "zh" ? p.zh : p.en;
@@ -247,6 +252,16 @@ function applyLang() {
     if (label) label.textContent = lang === "zh" ? m.lm.zh : m.lm.en;
   }
   renderCard();
+}
+
+const VIDEO_BASE = "https://video.aiti.pw/";
+function updateVideoLinks() {
+  const prefix = lang === "en" ? "en/" : "";
+  const slug = currentKind === "snow" ? "forbidden-city-snow" : "forbidden-city-3d";
+  const film = document.getElementById("linkFilm");
+  const all = document.getElementById("linkAll");
+  if (film) { film.href = `${VIDEO_BASE}${prefix}${slug}/`; film.textContent = t("watchFilm"); }
+  if (all) { all.href = `${VIDEO_BASE}${prefix}`; all.textContent = t("allVideos"); }
 }
 
 // ── landmarks & markers ──────────────────────────────────────────────────────
@@ -482,6 +497,7 @@ async function setMode(kind) {
   renderer.toneMappingExposure = kind === "snow" ? 1.04 : 1.08;
   btnDusk.classList.toggle("active", kind === "dusk");
   btnSnow.classList.toggle("active", kind === "snow");
+  updateVideoLinks();
   loadingEl.classList.add("hide");
 }
 btnDusk.addEventListener("click", () => { void setMode("dusk"); });

@@ -31,6 +31,14 @@
   .brand h1 { margin: 2px 0 2px; font-size: 34px; line-height: 1.05; letter-spacing: 0.08em; font-weight: 700;
     font-family: "Noto Serif CJK SC", "Songti SC", "SimSun", serif; color: #fff6e6; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55); }
   .brand-sub { font-size: 13px; color: var(--muted); letter-spacing: 0.04em; }
+  .brand-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+  .link-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; line-height: 1;
+    padding: 5px 11px; border-radius: 999px; text-decoration: none; font-weight: 600;
+    color: #1a130a; background: linear-gradient(180deg, #d2a450, #ad7f2d); border: 1px solid #ecc888;
+    transition: filter 0.15s, background 0.15s; }
+  .link-pill:hover { filter: brightness(1.08); }
+  .link-pill.ghost { background: rgba(255, 236, 205, 0.08); color: #e8dcc6; border: 1px solid var(--panel-line); font-weight: 500; }
+  .link-pill.ghost:hover { background: rgba(255, 236, 205, 0.16); }
   .controls { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: 70vw; }
   button { font: inherit; color: var(--cream); background: var(--panel); border: 1px solid var(--panel-line);
     padding: 8px 14px; border-radius: 999px; cursor: pointer; font-size: 13px; letter-spacing: 0.03em;
@@ -96,6 +104,10 @@
     <div class="brand-kicker">FORBIDDEN CITY · 3D</div>
     <h1 id="brandTitle">紫禁城</h1>
     <div class="brand-sub" id="brandSub">程序化建模 · 自由视角 · 点击地标</div>
+    <div class="brand-links">
+      <a id="linkFilm" class="link-pill" href="https://video.aiti.pw/forbidden-city-3d/" target="_blank" rel="noopener">▶ 观看成片视频</a>
+      <a id="linkAll" class="link-pill ghost" href="https://video.aiti.pw/" target="_blank" rel="noopener">全部演示视频 ↗</a>
+    </div>
   </div>
   <div class="controls">
     <div class="seg" role="group">
