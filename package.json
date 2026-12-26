@@ -33,9 +33,9 @@
     "perf": "node scripts/perf.mjs"
   },
   "dependencies": {
-    "@earendil-works/pi-agent-core": "1.11.0",
-    "@earendil-works/pi-ai": "1.11.0",
-    "@earendil-works/pi-coding-agent": "1.11.0",
+    "@earendil-works/pi-agent-core": "1.12.0",
+    "@earendil-works/pi-ai": "1.12.0",
+    "@earendil-works/pi-coding-agent": "1.12.0",
     "@xterm/addon-fit": "0.11.0",
     "@xterm/xterm": "6.0.0",
     "ansi_up": "^6.0.6",
@@ -76,7 +76,7 @@
   "overrides": {
     "eslint-plugin-react-hooks": "7.1.1",
     "@earendil-works/pi-coding-agent": {
-      "minimatch": "11.0.23",
+      "minimatch": "11.0.24",
       "semver": "7.8.6"
     },
     "is-bun-module": {
