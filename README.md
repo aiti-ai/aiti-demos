@@ -107,6 +107,16 @@ hashed build output for a year and gives the recorded `/api/*` and `/demo-files/
 TTL, so a reload reuses ~30 extension assets instead of revalidating them. GitHub Pages ignores those
 headers and pins its own (10 minutes).
 
+### SEO and AI discoverability
+
+The exported site ships full metadata (`canonical`, Open Graph, Twitter card, robots), JSON-LD
+(`WebApplication` + `WebSite` + `Organization` on the home page, `AboutPage` on `/about/`) and a
+1200×630 share image (`public/og-image.png`). Because the workbench itself is client-rendered, the
+build also provides text-first entry points for crawlers and AI readers: a static bilingual
+`/about/` page, a `<noscript>` summary in the home page HTML, and metadata on
+`public/forbidden-city-3d/`. `scripts/build-seo.mjs` runs after `next build` and writes
+`robots.txt` (AI crawlers allowed), `sitemap.xml`, `llms.txt` and `llms-full.txt` into `out/`.
+
 ## How it is built
 
 ```text
@@ -120,7 +130,7 @@ mock/                    the in-browser backend
   boot-seed.ts           demo folders, heavy-chunk warm-up
   analytics.ts           Baidu Analytics + Counterscale (DEMO_ANALYTICS=off disables)
 capture/                 the recorder (Playwright + CDP) and the compiler that sanitizes captures
-scripts/                 sync, extension tier, audit, coverage, tour, deploy
+scripts/                 sync, extension tier, audit, coverage, tour, deploy, SEO output
 ```
 
 The recorder drives a **real, isolated instance** (its own agent dir, project and ports), captures every `/api/*` response plus SSE frames and extension assets, then `capture/compile.mjs` normalizes paths and identifiers, scrubs credentials, and writes the mock model. `capture/raw/` never leaves the machine; only sanitized fixtures are committed.

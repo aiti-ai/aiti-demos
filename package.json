@@ -11,7 +11,7 @@
     "predev": "npm run sync && npm run sync:meta && npm run extensions && npm run prepare:files",
     "dev": "next dev -H 127.0.0.1 -p 30146",
     "prebuild": "npm run sync && npm run sync:meta && npm run extensions && npm run prepare:files",
-    "build": "next build",
+    "build": "next build && node scripts/build-seo.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "capture": "node capture/run.mjs",

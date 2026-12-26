@@ -4,7 +4,14 @@ import { join } from "node:path";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import { demoAssetPath } from "@demo/mock/base-path";
 import { analyticsBootScript } from "@demo/mock/analytics";
-import { BootSkeleton } from "./BootSkeleton";
+import {
+  APP_JSON_LD,
+  OG_IMAGE,
+  SHARED_KEYWORDS,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "./seo";
 import "katex/dist/katex.min.css";
 import "./demo.css";
 
@@ -13,9 +20,42 @@ import "./demo.css";
 const notoSansMono = { variable: "--font-noto-mono" };
 
 export const metadata: Metadata = {
-  title: "Pi Web · aiti-ai demo (mock data)",
-  description: "Static aiti-ai demo: the real Pi Web UI and extension host, backed by recorded mock data (no server, no model calls)",
-  applicationName: "Pi Web · aiti-ai demo",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Pi Web · aiti-ai demo (mock data)",
+    template: "%s · Pi Web · aiti-ai demo",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: SHARED_KEYWORDS,
+  authors: [{ name: "aiti-ai", url: "https://aiti.pw" }],
+  creator: "aiti-ai",
+  publisher: "aiti-ai",
+  robots: { index: true, follow: true },
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    title: "Pi Web · aiti-ai demo (mock data)",
+    description: SITE_DESCRIPTION,
+    url: "/",
+    locale: "en_US",
+    alternateLocale: ["zh_CN"],
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Pi Web · aiti-ai demo workbench with session list, chat and extension host",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pi Web · aiti-ai demo (mock data)",
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
   icons: {
     icon: [
       {
@@ -115,6 +155,14 @@ export default function RootLayout({
     <html lang="en" translate="no" className={`${notoSansMono.variable} notranslate`} suppressHydrationWarning>
       <head>
         <meta name="google" content="notranslate" />
+        <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" title="LLMs full text" href="/llms-full.txt" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(APP_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: THEME_INIT_SCRIPT,
@@ -130,8 +178,6 @@ export default function RootLayout({
       </head>
       <body translate="no" className="notranslate" suppressHydrationWarning>
         {children}
-        {/* Static chrome: paints with the HTML, removed by the app on mount. */}
-        <BootSkeleton />
       </body>
     </html>
   );

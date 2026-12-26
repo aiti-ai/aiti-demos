@@ -123,7 +123,9 @@ jobs:
       - name: Prune oversize extensions
         run: node scripts/prune-oversize-extensions.mjs --limit-mb 25
       - name: Rebuild pruned site
-        run: npx next build
+        run: |
+          npx next build
+          node scripts/build-seo.mjs
       - name: Normalize .mjs to .js (pruned copy)
         run: node scripts/normalize-mjs.mjs out
       - name: Serve the app shell for unknown paths (pruned copy)

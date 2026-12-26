@@ -94,6 +94,15 @@ CI 构建的两点说明：扩展 client bundle 取自 npm 已发布 tarball（`
 对 `/api/*`、`/demo-files/*` 这两个静态 mock 树设 10 分钟 TTL，刷新时约 30 个扩展资源直接复用而
 不再逐个复验。GitHub Pages 会忽略这些头，用它自己的 10 分钟缓存。
 
+### SEO 与 AI 可发现性
+
+导出的静态站带完整 metadata（`canonical`、Open Graph、Twitter 卡片、robots）与 JSON-LD（首页
+`WebApplication` + `WebSite` + `Organization`，`/about/` 为 `AboutPage`），另有 1200×630 分享图
+`public/og-image.png`。由于工作台主体是客户端渲染，构建还提供面向爬虫与 AI 的可读入口：静态双语
+`/about/` 页、首页 HTML 中的 `<noscript>` 摘要，以及 `public/forbidden-city-3d/` 的元数据。
+`scripts/build-seo.mjs` 在 `next build` 之后运行，向 `out/` 写出 `robots.txt`（允许 AI 爬虫）、
+`sitemap.xml`、`llms.txt` 与 `llms-full.txt`。
+
 ## 实现方式
 
 ```text
@@ -107,7 +116,7 @@ mock/                    浏览器内后端
   boot-seed.ts           演示用文件夹、重 chunk 预热
   analytics.ts           百度统计 + Counterscale（DEMO_ANALYTICS=off 可关）
 capture/                 录制器（Playwright + CDP）与编译脱敏脚本
-scripts/                 同步、扩展层、审计、覆盖检查、tour、部署
+scripts/                 同步、扩展层、审计、覆盖检查、tour、部署、SEO 产物生成
 ```
 
 录制器驱动一个**真实且隔离的实例**（独立 agent 目录、项目目录与端口），抓取每个 `/api/*` 响应、SSE 帧和扩展资源；`capture/compile.mjs` 再统一归一化路径与标识、清洗凭据，产出 mock 模型。`capture/raw/` 从不离开本机，只有脱敏后的 fixture 会提交。
