@@ -493,7 +493,7 @@ if (fullMode) {
   const skipIds = new Set([
     "demo-lazy",
     // experimental extensions, not part of the public aiti-ai tree
-    "aiti-bridge-probe", "aiti-plan-review", "aiti-video-studio",
+    "aiti-bridge-probe", "aiti-plan-review",
   ]);
   // Settings takeovers that still need more recorded APIs: catalog only.
   const skipClients = new Set();
@@ -704,14 +704,31 @@ if (fullMode) {
   // capture refresh, so the demo's boot matches the source tree: the provider
   // shells stay out of boot and materialize in the first idle window instead.
   const OFFICE_LAZY = new Set(["aiti-sheet-univer", "aiti-word-superdoc", "aiti-word-docx-preview"]);
-  const entries = (captured.graph?.entries ?? []).filter((row) => available.has(row.id)).map((row) => ({
-    ...row,
-    ...(OFFICE_LAZY.has(row.id) ? { immediately: false } : {}),
-    ...(row.bundleExcluded ? { bundleExcluded: true } : {}),
-  }));
+  // Heavy interactive panels stay out of the eager boot bundle: video studio's
+  // client is ~1.7MB, so materialize it on first toolbar click like the other
+  // lazy extensions (its static toolbar declaration forwards the click).
+  const DEMO_LAZY = new Set([...OFFICE_LAZY, "aiti-video-studio"]);
+  // Recorded graph rows can lag behind the synced catalog metadata: aiti-ui-env
+  // declares ui.clientImmediately:true upstream, but the capture still had
+  // immediately:false, leaving its toolbar entry (and dialogs) unreachable.
+  // Restore the metadata eagerness for this 144KB client (service-tunnels has the
+  // same recorded drift but is 777KB, so it stays lazy in the demo for now).
+  const DEMO_EAGER = new Set(["aiti-ui-env"]);
+  const entries = (captured.graph?.entries ?? []).filter((row) => available.has(row.id)).map((row) => {
+    const next = {
+      ...row,
+      ...(DEMO_LAZY.has(row.id) ? { immediately: false } : {}),
+      ...(row.bundleExcluded ? { bundleExcluded: true } : {}),
+    };
+    if (DEMO_EAGER.has(row.id)) delete next.immediately;
+    return next;
+  });
   for (const ext of extensions) {
     if (OFFICE_LAZY.has(ext.id) && ext.ui && !ext.ui.prefetchOnIdle) {
       ext.ui.prefetchOnIdle = true;
+    }
+    if (ext.id === "aiti-video-studio" && ext.ui) {
+      ext.ui.clientImmediately = false;
     }
   }
   const manifest = {

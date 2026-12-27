@@ -19,7 +19,9 @@
 演示里可以直接点开的内容：
 
 - **会话**：16 条教程对话（中英双语），覆盖界面速览、文件与 `@` 引用、模型与推理强度、分支、队列、Worktree、多 Agent 后端、密钥管理与页面调试。
-- **扩展**：真实的完整扩展层——目录里 79 个扩展、65 个真实 client bundle 由真实扩展宿主加载（应用中心、停靠面板、设置接管、工具条）。
+- **扩展**：真实的完整扩展层——目录里 87 个扩展、74 个真实 client bundle 由真实扩展宿主加载（应用中心、停靠面板、设置接管、工具条）。
+- **视频工作室（Video Studio）**：真实扩展面板（按需加载），**运行时直连** [video.aiti.pw](https://video.aiti.pw/)（无本地快照）：工作区与 12 个工程、中英双语 `scene.json`、步骤/资产/导出/产物面板；海报/字幕/成片均直链远端，report/timeline 在浏览器现场生成；录制/预演/合成与写入为浏览器内模拟（刷新复原）；原生媒体请求由 Service Worker 重定向到远端。
+- **PPT 导出（aiti-ppt）**：真实扩展面板——示例 deck 库、分页懒加载预览、单页源码编辑（内存态）与模拟 PPTX 导出/下载。
 - **文件**：真实的文件树，Monaco 编辑、`⇋ HEAD` 差异对比、Markdown 预览、Git 变更状态——已暂存/未暂存双桶、分支 ahead/behind、`examples/` 下的嵌套仓库，以及 Git 历史页（提交 / 文件历史 / blame / 版本对比 / reflog，数据走共享 git-ops 引擎 mock）。
 - **设置**：模型向导（含启用/禁用卡片）、模型健康检查、MCP、服务商、配额、扩展管理器。
 - **新建会话**：工具栏「新建」默认打开**浮动草稿垫**——先写提示、附图片/文件、粘贴截图、调聊天选项、定时发送；「关闭」保留草稿，「最小化」收进角落条，刷新页面草稿也不丢。草稿垫的「回首页」进入全页新会话：后端列表（模型选择器风格）列出扩展注册的 agent（ACP claude-code / codex / gemini / cursor / opencode、pi 子进程、Oh My Pi、ZCode、attach、echo），另有一个未安装示例与重新扫描入口；每个后端有各自的模型目录。引导卡的内置 demo 项目（第 6 步）可点「查找或释放」，两个示例工程落在 `~/Documents/aiti-projects`（演示语义：首次点击为释放，之后为复用）。
@@ -32,9 +34,9 @@
 |---|---|
 | 工作台界面（`app/`、`components/`、`hooks/`、`lib/`） | **真** —— 从 aiti-ai 源仓同步 |
 | 扩展宿主、插槽、client loader、服务 | **真** |
-| 扩展 client bundle（64 个来自 aiti-ai + 1 个本仓） | **真** —— 逐个从各包 `dist/` 原样复制 |
+| 扩展 client bundle（73 个来自 aiti-ai + 1 个本仓） | **真** —— 逐个从各包 `dist/` 原样复制 |
 | `extensions/demo-banner/`（本仓） | **真扩展，仅演示用** —— 指向 aiti.pw 的安装入口，由同一个宿主加载 |
-| `/api/*` 响应 | **mock** —— 从真实实例录制、脱敏后在浏览器内回放 |
+| `/api/*` 响应 | **mock** —— 从真实实例录制、脱敏后在浏览器内回放；Video Studio / PPT / UI Env 等新面板由手写 mock 提供（部分写入仅内存态） |
 | Agent 回合、模型调用、终端、桥 | **不执行** —— 用脚本或录制帧表达 |
 
 扩展的服务端逻辑不在这里运行。需要它的面板显示录制快照或降级；演示里的「能力图谱」会标明哪些是真实交互、哪些只是展示。
@@ -117,6 +119,7 @@ mock/                    浏览器内后端
   analytics.ts           百度统计 + Counterscale（DEMO_ANALYTICS=off 可关）
 capture/                 录制器（Playwright + CDP）与编译脱敏脚本
 scripts/                 同步、扩展层、审计、覆盖检查、tour、部署、SEO 产物生成
+public/demo-video-sw.js   Video Studio 原生媒体请求重定向 Worker（直连 video.aiti.pw）
 ```
 
 录制器驱动一个**真实且隔离的实例**（独立 agent 目录、项目目录与端口），抓取每个 `/api/*` 响应、SSE 帧和扩展资源；`capture/compile.mjs` 再统一归一化路径与标识、清洗凭据，产出 mock 模型。`capture/raw/` 从不离开本机，只有脱敏后的 fixture 会提交。

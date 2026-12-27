@@ -96,6 +96,18 @@ if (typeof window !== "undefined" && !window.__piWebDemoInstalled) {
   const primeLater = () => window.setTimeout(() => warmDemoAssets(), 9_000);
   if (document.readyState === "complete") primeLater();
   else window.addEventListener("load", primeLater, { once: true });
+
+  // Video Studio native media requests bypass window.fetch: register the
+  // root-scoped redirect worker from public/demo-video-sw.js (no-op when unsupported).
+  try {
+    if ("serviceWorker" in navigator) {
+      const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+      void navigator.serviceWorker.register(`${base}/demo-video-sw.js`, {
+        scope: `${base}/`,
+        updateViaCache: "none",
+      }).catch(() => { /* worker unsupported or blocked */ });
+    }
+  } catch { /* service workers unavailable */ }
 }
 
 export {};

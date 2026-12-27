@@ -14,6 +14,7 @@ import { gitDiff, gitStatus } from "./git";
 import { agentState, attachAgentStream, createRuntimeSession, runAgentCommand, runningSessionIds } from "./agent";
 import { attachRunningStream, runningSnapshot } from "./running";
 import { attachEventBusStream } from "./event-bus";
+import { attachPptDeckStream } from "./ppt";
 import {
   allSessions,
   buildContext,
@@ -372,7 +373,9 @@ const ROUTES: Record<string, Handler> = {
   git: async (request) => {
     // POST /api/git/status and /api/git/diff carry { cwd } / { path } in the body;
     // the GET aliases keep the query strings older callers used.
-    const body = request.method === "POST" ? await request.json<any>().catch(() => ({})) : {};
+    const body = request.method === "POST"
+      ? await request.json<{ cwd?: string; path?: string }>().catch(() => ({} as { cwd?: string; path?: string }))
+      : {};
     const cwd = request.query("cwd") ?? body?.cwd ?? "";
     if (request.segments[2] === "diff") return json(await gitDiff(request.query("path") ?? body?.path ?? ""));
     return json(await gitStatus(cwd));
@@ -420,6 +423,18 @@ export function resolveApiStream(url: URL) {
   // real bus client opens it for subscribe/heartbeat and topic frames.
   if (segments[1] === "extensions" && segments[2] === "aiti-event-bus" && segments[3] === "events") {
     return (source: MockEventSource) => attachEventBusStream(source);
+  }
+  // PPT deck watch SSE (one-shot metadata frame; real extension pushes fs.watch updates).
+  if (segments[1] === "extensions" && segments[2] === "aiti-ppt" && segments[3] === "deck" && segments[4] === "events") {
+    return (source: MockEventSource) => attachPptDeckStream(source);
+  }
+  // aiti-ai-speek local TTS prepare progress: report the mock service ready.
+  if (segments[1] === "extensions" && segments[2] === "aiti-ai-speek" && segments[3] === "tts" && segments[4] === "progress") {
+    return (source: MockEventSource) => {
+      source.send({ phase: "ready", percent: 100, message: "static demo" }, "prepare");
+      const timer = setTimeout(() => source.close(), 60);
+      return () => clearTimeout(timer);
+    };
   }
   if (segments[1] === "agent" && segments[3] === "events") {
     const id = segments[2];

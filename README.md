@@ -19,7 +19,9 @@ This project is part of the **aiti** ecosystem — a personal AI development wor
 What you can click in the demo:
 
 - **Sessions** — 16 tutorial conversations (English / 简体中文) covering the interface, files and `@` mentions, models, branching, queues, worktrees, multi-agent backends, secrets and page debugging.
-- **Extensions** — the real full tier: 79 extensions in the catalog, 65 real client bundles loaded by the real extension host (app center, docks, settings takeovers, toolbars).
+- **Extensions** — the real full tier: 87 extensions in the catalog, 74 real client bundles loaded by the real extension host (app center, docks, settings takeovers, toolbars).
+- **Video Studio** — the real extension panel (lazy-loaded) reading [video.aiti.pw](https://video.aiti.pw/) live at runtime (no local snapshot): workspaces with 12 projects, bilingual `scene.json` scenes, steps/assets/export/runs tabs; posters, subtitles and published MP4s are linked directly from video.aiti.pw, while report/timeline text is generated in the browser; record/dry-run/compose and edits are simulated in memory (reset on reload); native media requests redirect to the remote assets through a service worker.
+- **PPT Export (aiti-ppt)** — the real extension panel: sample deck library, lazy paged preview, single-slide source editing (in memory) and a simulated PPTX export/download.
 - **Files** — a real file tree with Monaco editing, `⇋ HEAD` diffs, Markdown preview and Git status: a staged + unstaged worktree, branch ahead/behind, a nested repository under `examples/`, and the Git History page (commits, file history, blame, compare, reflog) over the shared git-ops engine mock.
 - **Settings** — the model wizard (including the enable/disable card), model health check, MCP, providers, quotas, extension manager.
 - **New session** — the toolbar New opens the **floating draft pad** (write the prompt, attach images/files, paste, pick chat options, schedule a delayed send; Close parks the draft, Minimize docks it to a corner bar, and the pad survives a page refresh). The pad's Home action opens the full new-session page, where the backend picker (model-selector style) lists the extension-registered agents (ACP claude-code / codex / gemini / cursor / opencode, pi spawn, Oh My Pi, ZCode, attach, echo) plus a not-installed row and the rescan entry; each backend answers with its own model catalog. The onboarding guide's built-in demo projects (step 6) find-or-release reports both sample projects in `~/Documents/aiti-projects` (simulated: the first click releases, later clicks reuse them).
@@ -32,9 +34,9 @@ What you can click in the demo:
 |---|---|
 | Workbench UI (`app/`, `components/`, `hooks/`, `lib/`) | **Real** — synced from the aiti-ai source tree |
 | Extension host, slots, client loader, services | **Real** |
-| Extension client bundles (64 from aiti-ai + 1 local) | **Real** — copied verbatim from each package's `dist/` |
+| Extension client bundles (73 from aiti-ai + 1 local) | **Real** — copied verbatim from each package's `dist/` |
 | `extensions/demo-banner/` (this repo) | **Real extension, demo-only** — a floating install entry pointing at aiti.pw, loaded by the same host |
-| `/api/*` responses | **Mocked** — recorded from a real instance, sanitized, then replayed in the browser |
+| `/api/*` responses | **Mocked** — recorded from a real instance, sanitized, then replayed in the browser; newer panels (Video Studio / PPT / UI Env) use hand-written mocks (some writes are in-memory only) |
 | Agent turns, model calls, terminals, bridges | **Not executed** — canned scripts or recorded frames |
 
 Server-side extension logic does not run here. Panels that need it show recorded snapshots or degrade; the "capability map" in the demo says which is which.
@@ -131,6 +133,7 @@ mock/                    the in-browser backend
   analytics.ts           Baidu Analytics + Counterscale (DEMO_ANALYTICS=off disables)
 capture/                 the recorder (Playwright + CDP) and the compiler that sanitizes captures
 scripts/                 sync, extension tier, audit, coverage, tour, deploy, SEO output
+public/demo-video-sw.js  service worker redirecting native Video Studio media requests to video.aiti.pw
 ```
 
 The recorder drives a **real, isolated instance** (its own agent dir, project and ports), captures every `/api/*` response plus SSE frames and extension assets, then `capture/compile.mjs` normalizes paths and identifiers, scrubs credentials, and writes the mock model. `capture/raw/` never leaves the machine; only sanitized fixtures are committed.

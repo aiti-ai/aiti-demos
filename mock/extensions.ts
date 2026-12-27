@@ -33,6 +33,9 @@ import { aitiHelperRoute } from "./aiti-helper";
 import { quickstartRoute } from "./quickstart";
 import { folderNestedGitRoute, gitOpsRoute } from "./git-ops";
 import { featureMocksRoute } from "./feature-mocks";
+import { videoStudioRoute } from "./video-studio";
+import { pptRoute } from "./ppt";
+import { uiEnvRoute } from "./ui-env";
 import { cmdRoute } from "./cmd";
 import { demoOnlyMessage } from "./unavailable";
 
@@ -218,6 +221,46 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
       polyphoneRulesAt = Date.now();
       return json({ ok: true, rules: polyphoneRules, updatedAt: polyphoneRulesAt });
     }
+    const sub = request.segments[3];
+    const leaf = request.segments[4];
+    if (sub === "engine-status" && request.method === "GET") {
+      return json({
+        ok: true,
+        edge: { available: true, featureOn: true, version: "6.1.0" },
+        local: {
+          featureOn: true, up: false, status: "stopped", provider: "hojo-40m", providerLabel: "Hojo 40M",
+          baseUrl: "http://127.0.0.1:8768/v1", prepare: null, autoStart: false,
+        },
+      });
+    }
+    if (sub === "features" && request.method === "GET") {
+      return json({
+        ok: true, process: true, steer: true, edge: true, edgeBin: "",
+        local: true, localProvider: "hojo-40m", localBaseUrl: "http://127.0.0.1:8768/v1", localVoice: "",
+        localAutoStart: false, localIdleTimeout: 600,
+      });
+    }
+    if (sub === "feature" && request.method === "POST") {
+      const body = await request.json<{ id?: string; enabled?: boolean; value?: unknown }>();
+      if (!body.id) return json({ ok: false, error: "need id" }, 400);
+      return json(typeof body.value === "string" ? { ok: true, id: body.id, value: body.value } : { ok: true, id: body.id, enabled: body.enabled !== false });
+    }
+    if (sub === "tts" && leaf === "voices" && request.method === "GET") {
+      return json({
+        ok: true, running: false, provider: "hojo-40m", model: request.query("model") || "hojo-40m",
+        models: [], supportsClone: false, voices: [], custom: 0,
+        voicesJson: "/Users/demo/.pi/web/data/aiti-ai-speek/cache/tts/voices.json",
+      });
+    }
+    if (sub === "tts" && leaf === "control" && request.method === "POST") {
+      return json({ ok: true, running: true, prepare: { phase: "ready", percent: 100, message: "static demo tts ready" } });
+    }
+    if (sub === "tts" && leaf === "ensure" && request.method === "POST") {
+      return json({ ok: true, running: true, starting: false, prepare: { phase: "ready", percent: 100 } });
+    }
+    if (sub === "tts" && !leaf && request.method === "POST") {
+      return json({ ok: false, error: "TTS synthesis is not available in the static demo" }, 200);
+    }
     // Speech generation / voices need a real host: acknowledge, then refuse
     // with the demo notice so the UI shows its normal unavailable state.
     return json({ ok: false, error: demoOnlyMessage() }, 200);
@@ -248,6 +291,18 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
       return json({ items: [{ id: "h1", text: "Static mock humor item." }], enabled: true });
     }
     return json({ ok: true });
+  }
+  if (action === "aiti-video-studio") {
+    const handled = await videoStudioRoute(request);
+    if (handled) return handled;
+  }
+  if (action === "aiti-ppt") {
+    const handled = await pptRoute(request);
+    if (handled) return handled;
+  }
+  if (action === "aiti-ui-env") {
+    const handled = await uiEnvRoute(request);
+    if (handled) return handled;
   }
   // Feature panels whose owner APIs have no recorded response (hand-written,
   // sanitized fixtures in feature-mocks.ts).

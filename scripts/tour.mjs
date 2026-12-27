@@ -387,6 +387,155 @@ try {
     }
   });
 
+  await check("video-studio-ppt", async () => {
+    // 0.25 train: Video Studio over the live video.aiti.pw catalog
+    // (lazy client, service-worker media redirect) + the aiti-ppt deck library
+    // and simulated export. Also smoke the aiti-ui-env mock used by VNC.
+    await go(base);
+    await page.waitForFunction(async () => {
+      if (!("serviceWorker" in navigator)) return true;
+      try { await navigator.serviceWorker.ready; } catch { return true; }
+      return Boolean(navigator.serviceWorker.controller);
+    }, undefined, { timeout: 20_000 }).catch(() => {});
+    await page.evaluate(() => {
+      const store = globalThis.__piWebExtUI ?? {};
+      const item = (store.staticItems?.toolbar ?? []).find((it) => it.id === "aiti-video-studio:aiti-video-studio-open");
+      item?.meta?.onClick?.({});
+    });
+    await page.waitForSelector("[data-vs-panel]", { timeout: 30_000 });
+    await page.waitForFunction(
+      () => document.querySelectorAll("[data-vs-project]").length >= 10,
+      undefined,
+      { timeout: 30_000 },
+    );
+    const projectIds = await page.evaluate(() => [...document.querySelectorAll("[data-vs-project]")].map((el) => el.getAttribute("data-vs-project")));
+    if (!projectIds.includes("feature-tour-showcase") || !projectIds.some((id) => String(id).startsWith("w-aitivideos/"))) {
+      throw new Error(`video-studio projects incomplete: ${JSON.stringify(projectIds.slice(0, 8))}`);
+    }
+    // Scene tab: the bilingual scene comes from video.aiti.pw.
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("[data-vs-tabs] button")].find((b) => /^Scene/.test((b.innerText || "").trim()));
+      btn?.click();
+    });
+    await page.waitForFunction(
+      () => {
+        const panel = document.querySelector("[data-vs-panel]");
+        return Boolean(panel?.querySelector(".cm-editor")) && /11\s+steps/i.test(panel?.innerText || "");
+      },
+      undefined,
+      { timeout: 20_000 },
+    );
+    const sceneProbe = await page.evaluate(async () => {
+      const res = await fetch("/api/extensions/aiti-video-studio/scene?project=feature-tour-showcase");
+      const data = await res.json();
+      return JSON.stringify(data.scene || {});
+    });
+    if (!sceneProbe.includes("This part is real browser replay")) {
+      throw new Error("video-studio scene mock missing video.aiti.pw narration");
+    }
+    // Assets tab: the poster thumbnail loads through the service worker redirect.
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("[data-vs-tabs] button")].find((b) => /^Assets/.test((b.innerText || "").trim()));
+      btn?.click();
+    });
+    await page.waitForFunction(
+      () => [...document.querySelectorAll("[data-vs-panel] img")].some((img) => img.complete && img.naturalWidth > 0),
+      undefined,
+      { timeout: 20_000 },
+    );
+    // Runs tab: play the published video.aiti.pw final.mp4 through the mock artifact URL.
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("[data-vs-tabs] button")].find((b) => /^Runs/.test((b.innerText || "").trim()));
+      btn?.click();
+    });
+    await page.waitForTimeout(300);
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("[data-vs-panel] button")].find((b) => /Final video|成片/.test(b.innerText || ""));
+      btn?.click();
+    });
+    await page.waitForFunction(
+      () => {
+        const video = document.querySelector("[data-vs-panel] video");
+        return Boolean(video) && video.readyState >= 1 && video.videoWidth > 0;
+      },
+      undefined,
+      { timeout: 30_000 },
+    );
+    // Simulated record job: starts, emits event-bus frames and ends done.
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("[data-vs-panel] button")].find((b) => /Record \+ compose|录制\+合成/.test(b.innerText || ""));
+      btn?.click();
+    });
+    await page.waitForFunction(
+      () => /done/.test(document.querySelector("[data-vs-panel]")?.innerText || ""),
+      undefined,
+      { timeout: 15_000 },
+    );
+    await page.evaluate(() => {
+      const panel = document.querySelector("[data-vs-panel]");
+      const btn = [...(panel?.querySelectorAll("button") ?? [])].find((b) => /^✕$/.test((b.innerText || "").trim()));
+      btn?.click();
+    });
+    await page.waitForTimeout(250);
+    // aiti-ppt: open through the pages item, load the demo deck, export a sample download.
+    await page.evaluate(() => {
+      const store = globalThis.__piWebExtUI ?? {};
+      const item = (store.items?.pages ?? []).find((it) => it.id === "aiti-ppt:aiti-ppt-panel");
+      item?.meta?.open?.();
+    });
+    await page.waitForSelector(".ppt-mask", { timeout: 30_000 });
+    await page.waitForFunction(() => document.querySelectorAll(".ppt-lib-item").length >= 2, undefined, { timeout: 20_000 });
+    await page.evaluate(() => document.querySelector(".ppt-lib-item")?.click());
+    await page.waitForFunction(
+      () => {
+        const frame = document.querySelector(".ppt-mask iframe");
+        const text = frame?.contentDocument?.body?.textContent || "";
+        return /HTML|演示|Product|AI/.test(text);
+      },
+      undefined,
+      { timeout: 20_000 },
+    );
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll(".ppt-mask button")].find((b) => /^导出 PPTX$/.test((b.innerText || "").trim()));
+      btn?.click();
+    });
+    await page.waitForFunction(
+      () => /已导出|Download/.test(document.querySelector(".ppt-mask")?.textContent || ""),
+      undefined,
+      { timeout: 20_000 },
+    );
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll(".ppt-mask button")].find((b) => /^✕$/.test((b.innerText || "").trim()));
+      btn?.click();
+    });
+    // aiti-ui-env: graph eagerness aligned with metadata (clientImmediately:true),
+    // so its toolbar entry is present and the panel opens over the mock API.
+    await page.evaluate(() => {
+      const store = globalThis.__piWebExtUI ?? {};
+      const item = (store.items?.toolbar ?? []).find((it) => it.extId === "aiti-ui-env");
+      item?.meta?.onClick?.({});
+    });
+    await page.waitForFunction(
+      () => /Display environment|显示环境/.test(document.body.innerText)
+        && /Virtual displays|虚拟屏|虚拟 VNC/.test(document.body.innerText),
+      undefined,
+      { timeout: 20_000 },
+    );
+    await page.evaluate(() => {
+      for (const el of [...document.querySelectorAll("[data-ext-float]")].reverse()) {
+        const btn = [...el.querySelectorAll("button")].find((b) => /^(✕|×)$/.test((b.innerText || "").trim()));
+        if (btn) { btn.click(); return; }
+      }
+    });
+    const uienv = await page.evaluate(async () => {
+      const res = await fetch("/api/extensions/aiti-ui-env/status");
+      return res.json();
+    });
+    if (!Array.isArray(uienv?.modes) || !uienv?.displayConfig) {
+      throw new Error(`ui-env mock incomplete: ${JSON.stringify(uienv).slice(0, 160)}`);
+    }
+  });
+
   await check("git-history", async () => {
     // The git-history page reads the engine's history / branches / compare
     // surfaces; it is lazy, so open it through the app center card (the real
