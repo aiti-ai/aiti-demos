@@ -70,6 +70,10 @@ for (const path of tracked.sort()) {
 // checkout, so they are merged into the snapshot from this repo's fixtures/.
 const FIXTURE_FILES = [
   { source: join(demoDir, "fixtures", "quarterly-report.docx"), path: "quarterly-report.docx" },
+  { source: join(demoDir, "fixtures", "drawio-flowchart.drawio"), path: "drawio-flowchart.drawio" },
+  { source: join(demoDir, "fixtures", "drawio-architecture.drawio"), path: "drawio-architecture.drawio" },
+  { source: join(demoDir, "fixtures", "drawio-multipage.drawio"), path: "drawio-multipage.drawio" },
+  { source: join(demoDir, "fixtures", "drawio-incident.drawio"), path: "drawio-incident.drawio" },
 ];
 for (const fixture of FIXTURE_FILES) {
   if (!existsSync(fixture.source)) continue;
