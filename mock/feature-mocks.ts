@@ -14,15 +14,42 @@ const DEMO_HOME = "/Users/demo";
 const DEMO_PAGE_INSTANCE_ID = "ai-demo0host";
 const DEMO_PAGE_ID = `${DEMO_PAGE_INSTANCE_ID}/host`;
 
+type PairFileMeta = { fileId: string; name: string; size: number; mime: string };
+
 type PairInboxEntry = {
   id: string;
-  type: "text";
+  type: "text" | "file";
   from: { id: string; kind: string; name: string };
   to: string;
-  text: string;
+  text?: string;
+  file?: PairFileMeta;
   ts: number;
   notify?: boolean;
 };
+
+/** Static demo file id for every pair upload. It is also the fixture filename:
+ *  the bubble's download link navigates to .../bridge/pair/file/<fileId>, which
+ *  scripts/build-seo.mjs backs with a static copy of fixtures/pair-handoff.txt. */
+const PAIR_DEMO_FILE_ID = "pair-handoff.txt";
+
+/** In-flight uploads keyed by fileId. The demo never stores uploaded bytes; it
+ *  only counts them so chunk/complete follow the real bridge protocol. */
+type PairUploadState = { pageId: string; to: string; name: string; size: number; mime: string; received: number };
+const pairUploads = new Map<string, PairUploadState>();
+
+/** Byte length of a mock request body: chunk uploads are Blobs (see pair-client
+ *  sendFile) while JSON bodies are strings. MockRequest keeps its raw body
+ *  private, so read it from the runtime field without re-parsing the Blob. */
+async function pairBodyBytes(request: MockRequest): Promise<number> {
+  const raw = (request as unknown as { rawBody?: BodyInit | null }).rawBody;
+  if (!raw) return 0;
+  if (typeof raw === "string") return new TextEncoder().encode(raw).byteLength;
+  if (raw instanceof Blob) return (await raw.arrayBuffer()).byteLength;
+  if (raw instanceof ArrayBuffer) return raw.byteLength;
+  if (ArrayBuffer.isView(raw)) return raw.byteLength;
+  if (raw instanceof URLSearchParams) return new TextEncoder().encode(raw.toString()).byteLength;
+  return 0;
+}
 
 /** The three canned messages every visit starts with, localized per request. */
 function pairSeedMessages(zh: boolean): PairInboxEntry[] {
@@ -163,6 +190,47 @@ export async function featureMocksRoute(request: MockRequest): Promise<Response 
       };
       pairSentMessages.push(env);
       return json({ ok: true, seq: pairSeedMessages(zh).length + pairSentMessages.length, id: env.id });
+    }
+    // Chunked file uploads: every upload in the static demo gets the same fixed
+    // fileId (the download fixture). Chunks are counted, not kept; complete
+    // appends a file entry to the same in-memory inbox as text messages.
+    if (sub === "bridge/pair/file/init" && request.method === "POST") {
+      const body = await request.json<{ pageId?: string; to?: string; name?: string; size?: number; mime?: string }>();
+      const size = Number(body.size ?? 0);
+      if (!Number.isFinite(size) || size < 0) return json({ ok: false, error: "bad request (invalid size)" }, 400);
+      pairUploads.set(PAIR_DEMO_FILE_ID, {
+        pageId: body.pageId || DEMO_PAGE_ID,
+        to: body.to || "all",
+        name: String(body.name ?? PAIR_DEMO_FILE_ID),
+        size,
+        mime: String(body.mime || "application/octet-stream"),
+        received: 0,
+      });
+      return json({ ok: true, fileId: PAIR_DEMO_FILE_ID });
+    }
+    if (sub.startsWith("bridge/pair/file/chunk/") && request.method === "POST") {
+      const fileId = sub.slice("bridge/pair/file/chunk/".length);
+      const upload = pairUploads.get(fileId);
+      if (!upload) return json({ error: "unknown file" }, 404);
+      upload.received += await pairBodyBytes(request);
+      return json({ ok: true, bytes: upload.received });
+    }
+    if (sub.startsWith("bridge/pair/file/complete/") && request.method === "POST") {
+      const fileId = sub.slice("bridge/pair/file/complete/".length);
+      const upload = pairUploads.get(fileId);
+      if (!upload) return json({ ok: false, error: "unknown file" }, 404);
+      if (upload.received !== upload.size) return json({ ok: false, error: "incomplete upload" }, 400);
+      pairUploads.delete(fileId);
+      const env: PairInboxEntry = {
+        id: `f_demo_${String(pairSeedMessages(zh).length + pairSentMessages.length + 1).padStart(2, "0")}`,
+        type: "file",
+        from: { id: upload.pageId, kind: "page", name: zh ? "工作台（本页）" : "Workbench (this page)" },
+        to: upload.to,
+        file: { fileId, name: upload.name, size: upload.size, mime: upload.mime },
+        ts: Date.now(),
+      };
+      pairSentMessages.push(env);
+      return json({ ok: true });
     }
   }
 

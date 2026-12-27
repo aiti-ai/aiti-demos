@@ -6,7 +6,7 @@
  * Usage: node scripts/build-seo.mjs [outDir=out]
  * Runs after `next build` (and after the pruned rebuild in CI).
  */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -173,3 +173,19 @@ writeFileSync(join(outDir, "sitemap.xml"), sitemap, "utf8");
 writeFileSync(join(outDir, "llms.txt"), llmsTxt, "utf8");
 writeFileSync(join(outDir, "llms-full.txt"), llmsFull, "utf8");
 console.log("[seo] wrote robots.txt, sitemap.xml, llms.txt, llms-full.txt");
+
+// aiti-pair file download: the static demo answers every upload with the fixed
+// fileId `pair-handoff.txt` and never stores upload bytes, so the download link
+// resolves to this small fixture. Copy it into public/ (next dev) and out/ (the
+// current export; next build already copied public/ before this script runs).
+const PAIR_FIXTURE_SRC = join(demoDir, "fixtures", "pair-handoff.txt");
+const PAIR_FILE_REL = "api/extensions/aiti-devtools/mcp/bridge/pair/file/pair-handoff.txt";
+if (existsSync(PAIR_FIXTURE_SRC)) {
+  for (const target of [join(demoDir, "public", PAIR_FILE_REL), join(outDir, PAIR_FILE_REL)]) {
+    mkdirSync(dirname(target), { recursive: true });
+    copyFileSync(PAIR_FIXTURE_SRC, target);
+  }
+  console.log(`[seo] copied pair file fixture to ${PAIR_FILE_REL}`);
+} else {
+  console.warn(`[seo] missing ${PAIR_FIXTURE_SRC}; pair file downloads will 404`);
+}
