@@ -21,6 +21,7 @@ import { msgShareRoute } from "./msg-share";
 import { modelCheckRoute } from "./model-check";
 import { extmanRoute } from "./extman";
 import { providerUsageRoute } from "./provider-usage";
+import { aiUsageRoute } from "./ai-usage";
 import { procTreeRoute } from "./proc-tree";
 import { containersRoute } from "./containers";
 import { secretVaultRoute } from "./secret-vault";
@@ -200,6 +201,10 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
   if (action === "aiti-model-wizard") return modelWizardRoute(request);
   if (action === "aiti-extman") return extmanRoute(request);
   if (action === "aiti-provider-usage") return providerUsageRoute(request);
+  if (action === "aiti-ai-usage") {
+    const handled = await aiUsageRoute(request);
+    if (handled) return handled;
+  }
   if (action === "aiti-proc-tree") return procTreeRoute(request);
   if (action === "aiti-containers") return containersRoute(request);
   if (action === "aiti-secret-vault") return secretVaultRoute(request);
