@@ -12,6 +12,8 @@ import { usageReport } from "./settings-routes";
 declare global {
   interface Window {
     __piWebDemoInstalled?: boolean;
+    /** Page identity read by the aiti-pair widget (published by aiti-devtools' bridge-client in production). */
+    __aitiBridgeIdentity?: { instanceId: string; secret: string };
   }
 }
 
@@ -61,11 +63,23 @@ function seedGitHistoryRepo(): void {
   }
 }
 
+/**
+ * Pin the page identity the aiti-pair widget reads from window.__aitiBridgeIdentity.
+ * In production aiti-devtools' bridge-client publishes it after connecting to the
+ * bridge; the static demo has no bridge, so this matches the demo workbench row in
+ * mock/feature-mocks.ts. The secret is a demo placeholder, not a credential.
+ */
+function seedBridgeIdentity(): void {
+  if (window.__aitiBridgeIdentity?.instanceId) return;
+  window.__aitiBridgeIdentity = { instanceId: "ai-demo0host", secret: "demo-secret" };
+}
+
 if (typeof window !== "undefined" && !window.__piWebDemoInstalled) {
   window.__piWebDemoInstalled = true;
   openWelcomeSessionOnFirstVisit();
   seedProviderUsage();
   seedGitHistoryRepo();
+  seedBridgeIdentity();
   const realFetch = window.fetch.bind(window);
   setRealFetch(realFetch);
 

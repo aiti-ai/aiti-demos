@@ -122,6 +122,9 @@ function backendInfoFor(sessionId: string): { backendSource: string; usage: Back
 
 const streams = new Map<string, Set<MockEventSource>>();
 
+/** Interaction requests awaiting a respond_interaction command, keyed by session. */
+const pendingInteractions = new Map<string, string>();
+
 function emit(sessionId: string, event: Record<string, unknown>): void {
   for (const source of streams.get(sessionId) ?? []) source.send(event);
 }
@@ -150,11 +153,12 @@ export function attachAgentStream(sessionId: string, source: MockEventSource): (
  * `interaction_request` event on the agent stream, so this emits the same event
  * mid-run and leaves the turn open.
  */
-function maybeEmitDemoInteraction(session: MockSession, text: string): boolean {
+function maybeEmitDemoInteraction(session: MockSession, text: string): string | null {
   let show = false;
   try { show = typeof localStorage !== "undefined" && localStorage.getItem("demo-show-session-card") === "1"; } catch { /* storage blocked */ }
-  if (!show || session.id !== SESSION_IDS.safety || !text.trim()) return false;
+  if (!show || session.id !== SESSION_IDS.safety || !text.trim()) return null;
   const zh = currentDemoLocale() === "zh";
+  const requestId = "req_demo_auth_1";
   const message = assistantShell(session);
   message.content = [{
     type: "text",
@@ -167,7 +171,7 @@ function maybeEmitDemoInteraction(session: MockSession, text: string): boolean {
   emit(session.id, { type: "message_end", message });
   emit(session.id, {
     type: "interaction_request",
-    requestId: "req_demo_auth_1",
+    requestId,
     kind: "tool_auth",
     toolName: "Edit",
     prompt: zh
@@ -185,7 +189,7 @@ function maybeEmitDemoInteraction(session: MockSession, text: string): boolean {
       description: zh ? "回退默认模型" : "Restore the default model",
     },
   });
-  return true;
+  return requestId;
 }
 
 // ---------------------------------------------------------------------------
@@ -422,6 +426,19 @@ async function resolvePlanToolResult(session: MockSession, plan: ReplyPlan): Pro
 
 let toolCallCounter = 0;
 
+/** Close a turn the same way the end of runPrompt does: emit the settled frames
+ *  and release the running registry so the sidebar/composer return to idle. */
+async function finishRun(session: MockSession): Promise<void> {
+  const live = ensureLive(session);
+  live.running = false;
+  live.streamingMessage = null;
+  endRealRun(session.id);
+  emit(session.id, { type: "agent_end" });
+  await delay(30);
+  emit(session.id, { type: "agent_settled" });
+  emit(session.id, { type: "prompt_done" });
+}
+
 async function runPrompt(session: MockSession, text: string): Promise<void> {
   const live = ensureLive(session);
   live.running = true;
@@ -436,10 +453,12 @@ async function runPrompt(session: MockSession, text: string): Promise<void> {
     emit(session.id, { type: "message_end", message: user });
     await delay(500);
 
-    if (maybeEmitDemoInteraction(session, text)) {
+    const interactionRequestId = maybeEmitDemoInteraction(session, text);
+    if (interactionRequestId) {
       // The card owns the turn now: the agent waits for the answer, so no
       // agent_end is emitted until the request is answered.
       pendingInteraction = true;
+      pendingInteractions.set(session.id, interactionRequestId);
       return;
     }
 
@@ -470,16 +489,37 @@ async function runPrompt(session: MockSession, text: string): Promise<void> {
       await streamAssistant(session, { thinking: plan.thinking, text: plan.text }, contextTokens);
     }
   } finally {
-    if (!pendingInteraction) {
-      live.running = false;
-      live.streamingMessage = null;
-      endRealRun(session.id);
-      emit(session.id, { type: "agent_end" });
-      await delay(30);
-      emit(session.id, { type: "agent_settled" });
-      emit(session.id, { type: "prompt_done" });
-    }
+    if (!pendingInteraction) await finishRun(session);
   }
+}
+
+/** Resolve the demo tool-authorization card: clear the pending request, stream a
+ *  short follow-up reply for the chosen action, then settle the turn. */
+async function respondToDemoInteraction(session: MockSession, command: Record<string, unknown>): Promise<void> {
+  const requestId = String(command.requestId ?? "");
+  const pendingRequestId = pendingInteractions.get(session.id);
+  if (!pendingRequestId || pendingRequestId !== requestId) return;
+  pendingInteractions.delete(session.id);
+  const action = command.action === "decline" ? "decline" : "accept";
+  const optionId = String(command.optionId ?? "");
+  const zh = currentDemoLocale() === "zh";
+  emit(session.id, { type: "interaction_expired", requestId });
+  let text: string;
+  if (action === "decline") {
+    text = zh
+      ? "好的，我不改设置文件；需要时再告诉我下一步怎么处理。"
+      : "Understood — I will leave the settings file untouched. Tell me how you want to proceed.";
+  } else if (optionId === "allow_always") {
+    text = zh
+      ? "已记住本会话的授权，并把默认模型改回上一个版本；工作台现在可以正常启动了。"
+      : "Saved the authorization for this session and restored the previous default model; the workbench can start normally now.";
+  } else {
+    text = zh
+      ? "已把默认模型改回上一个版本；工作台现在可以正常启动了。"
+      : "Restored the previous default model; the workbench can start normally now.";
+  }
+  await streamAssistant(session, { text }, (lastAssistantUsage(session) ?? 9_400) + estimateTokens(text));
+  await finishRun(session);
 }
 
 // ---------------------------------------------------------------------------
@@ -500,6 +540,9 @@ export async function runAgentCommand(session: MockSession, command: Record<stri
       void runPrompt(session, message);
       return ok(null);
     }
+    case "respond_interaction":
+      await respondToDemoInteraction(session, command);
+      return ok(null);
     case "steer":
     case "follow_up":
       return ok(null);

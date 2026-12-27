@@ -9,6 +9,34 @@ import { currentDemoLocale } from "./locale";
 
 const DEMO_HOME = "/Users/demo";
 
+/** Page identity the demo workbench advertises in the pair device list (and the
+ *  page identity seeded onto window.__aitiBridgeIdentity by mock/install.ts). */
+const DEMO_PAGE_INSTANCE_ID = "ai-demo0host";
+const DEMO_PAGE_ID = `${DEMO_PAGE_INSTANCE_ID}/host`;
+
+type PairInboxEntry = {
+  id: string;
+  type: "text";
+  from: { id: string; kind: string; name: string };
+  to: string;
+  text: string;
+  ts: number;
+  notify?: boolean;
+};
+
+/** The three canned messages every visit starts with, localized per request. */
+function pairSeedMessages(zh: boolean): PairInboxEntry[] {
+  return [
+    { id: "m_demo_01", type: "text", from: { id: "ai-phone72/host", kind: "page", name: "Pixel 9 · Chrome" }, to: "all", text: zh ? "手机端连上了，截图准备好就发过来。" : "Phone is connected; send the screenshot when it is ready.", ts: Date.UTC(2026, 11, 19, 2, 40) },
+    { id: "m_demo_02", type: "text", from: { id: "agent-zcode-docs", kind: "agent", name: "zcode · docs" }, to: DEMO_PAGE_ID, text: zh ? "docs 构建已通过：367 页，0 个死链。" : "Docs build passed: 367 pages, 0 dead links.", ts: Date.UTC(2026, 11, 19, 2, 42) },
+    { id: "m_demo_03", type: "text", from: { id: DEMO_PAGE_ID, kind: "page", name: zh ? "工作台（本页）" : "Workbench (this page)" }, to: "all", text: zh ? "图片门禁也绿了，中英各一对。" : "Image gate is green too, one zh/en pair each.", ts: Date.UTC(2026, 11, 19, 2, 44) },
+  ];
+}
+
+/** Messages sent from this demo page in the current tab. In-memory only: a page
+ *  reload resets the inbox, mirroring the real bridge's volatile page inbox. */
+const pairSentMessages: PairInboxEntry[] = [];
+
 const ACP_AGENTS = [
   { name: "claude-code", bin: "claude-code-acp", args: [], agentKey: "claude", registered: true },
   { name: "gemini-cli", bin: "gemini", args: ["--experimental-acp"], agentKey: "gemini", registered: true },
@@ -88,7 +116,7 @@ export async function featureMocksRoute(request: MockRequest): Promise<Response 
         ok: true,
         devices: [
           {
-            kind: "page", id: "ai-demo0host/host", instanceId: "ai-demo0host", name: zh ? "工作台（本页）" : "Workbench (this page)",
+            kind: "page", id: DEMO_PAGE_ID, instanceId: DEMO_PAGE_INSTANCE_ID, name: zh ? "工作台（本页）" : "Workbench (this page)",
             online: true, cwd: `${DEMO_HOME}/code/pi-web`, deviceLabel: "Chrome 131 · Linux",
             device: { deviceType: "desktop", os: "Linux", browser: "Chrome 131", screen: "2560×1440", viewport: "1440×900", hw: "16 cores · 32 GB" },
           },
@@ -110,15 +138,31 @@ export async function featureMocksRoute(request: MockRequest): Promise<Response 
       });
     }
     if (sub === "bridge/pair/inbox" && request.method === "GET") {
-      const items = [
-        { id: "m_demo_01", type: "text", from: { id: "ai-phone72/host", kind: "page", name: "Pixel 9 · Chrome" }, to: "all", text: zh ? "手机端连上了，截图准备好就发过来。" : "Phone is connected; send the screenshot when it is ready.", ts: Date.UTC(2026, 11, 19, 2, 40) },
-        { id: "m_demo_02", type: "text", from: { id: "agent-zcode-docs", kind: "agent", name: "zcode · docs" }, to: "ai-demo0host/host", text: zh ? "docs 构建已通过：367 页，0 个死链。" : "Docs build passed: 367 pages, 0 dead links.", ts: Date.UTC(2026, 11, 19, 2, 42) },
-        { id: "m_demo_03", type: "text", from: { id: "ai-demo0host/host", kind: "page", name: zh ? "工作台（本页）" : "Workbench (this page)" }, to: "all", text: zh ? "图片门禁也绿了，中英各一对。" : "Image gate is green too, one zh/en pair each.", ts: Date.UTC(2026, 11, 19, 2, 44) },
-      ];
-      return json({ ok: true, seq: items.length, items: items.map((env) => ({ env })) });
+      const since = Number(request.query("since") ?? 0) || 0;
+      const items = [...pairSeedMessages(zh), ...pairSentMessages].map((env, index) => ({ seq: index + 1, env }));
+      // pair-client echoes a sent message locally (sendText) and only dedupes by id;
+      // an incremental pull (since > 0, same panel instance) must therefore skip this
+      // page's own messages, or every send would show up twice after the next poll.
+      // A fresh panel mount pulls with since=0 and receives the full history, which
+      // is how messages sent earlier in the page session reappear after reopening.
+      const incoming = items.filter((item) => item.seq > since && (since === 0 || item.env.from.id !== DEMO_PAGE_ID));
+      return json({ ok: true, seq: items.length, items: incoming });
     }
     if (sub === "bridge/pair/message" && request.method === "POST") {
-      return json({ ok: true, seq: 4 });
+      const body = await request.json<{ pageId?: string; to?: string; text?: string; notify?: boolean }>();
+      const text = String(body.text ?? "");
+      if (!text.trim()) return json({ ok: false, error: "bad request (text required)" }, 400);
+      const env: PairInboxEntry = {
+        id: `m_demo_${String(pairSeedMessages(zh).length + pairSentMessages.length + 1).padStart(2, "0")}`,
+        type: "text",
+        from: { id: body.pageId || DEMO_PAGE_ID, kind: "page", name: zh ? "工作台（本页）" : "Workbench (this page)" },
+        to: body.to || "all",
+        text,
+        ts: Date.now(),
+        ...(body.notify ? { notify: true } : {}),
+      };
+      pairSentMessages.push(env);
+      return json({ ok: true, seq: pairSeedMessages(zh).length + pairSentMessages.length, id: env.id });
     }
   }
 
