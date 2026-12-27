@@ -178,8 +178,40 @@ export async function serviceTunnelsRoute(request: MockRequest): Promise<Respons
       ],
     });
   }
+  if (action === "detect") {
+    return json({ ok: true, port: Number(request.query("port")) || 0, protocol: "http", label: "Demo service" });
+  }
+  if (action === "local-ips") {
+    return json({ ok: true, ips: [{ address: "192.0.2.10", iface: "eth0" }, { address: "127.0.0.1", iface: "lo" }] });
+  }
+  if (action === "port-label") {
+    const body = request.method === "POST" ? await request.json<{ port?: number; label?: string }>().catch(() => ({} as { port?: number; label?: string })) : {};
+    return json({ ok: true, port: Number(body.port) || 0, label: body.label || "" });
+  }
+  if (action === "portmap-probe") {
+    return json({ ok: true, ipClass: "private", upnp: { ok: false, error: "static demo" }, pcp: { ok: false, error: "static demo" }, gateway: request.query("gateway") || null });
+  }
+  if (action === "ddns-providers") {
+    return json({ ok: true, providers: ["cloudflare", "alidns", "duckdns", "noip"] });
+  }
+  if (action === "ddns-registry") {
+    if (request.method === "POST") return json({ ok: true });
+    return json({ ok: true, providerProfiles: {}, profiles: {}, entries: [] });
+  }
+  if (action === "login-status") {
+    return json({ ok: true, installed: true, loggedIn: true, target: request.query("target") || "cloudflared", user: "demo@example.com", detail: "logged in (static demo)", login: null });
+  }
+  if (action === "login-start" && request.method === "POST") {
+    return json({ ok: true, started: true, state: { status: "success", user: "demo@example.com", detail: "logged in (static demo)" } });
+  }
+  if (action === "login-poll") {
+    return json({ ok: true, status: "success", state: { status: "success", user: "demo@example.com", detail: "logged in (static demo)" } });
+  }
+  if (action === "doctor-start" && request.method === "POST") return json({ ok: true, started: true, mock: true });
+  if (action === "doctor-stop" && request.method === "POST") return json({ ok: true, stopped: true });
   if (action === "ddns") return json({ providers: [], records: [] });
   if (action === "users") return json({ users: [{ name: "demo", role: "owner" }] });
   if (action === "tunnels") return json({ ok: true, tunnels: TUNNELS });
+  if (action === "face-assets") return json({ ok: false, error: "face assets not bundled in the static demo" }, 404);
   return json({ ok: true });
 }

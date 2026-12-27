@@ -794,12 +794,196 @@ const STATE: {
 
 /* ── router ─────────────────────────────────────────────────────────────── */
 
+const DEFAULT_COMMIT_RULE = {
+  enabled: false,
+  mode: "off",
+  template: "{type} {ref}: {title}",
+  layout: "auto",
+  pattern: "",
+  skipSources: [] as string[],
+  requireNeedsSession: false,
+};
+
+const commitRules = new Map<string, { scope: string; kind: string; rule: Record<string, unknown> }>();
+const sessionBindings = new Map<string, { sessionId: string; cwd: string; items: Array<Record<string, unknown>>; repos: string[]; updatedAt: number }>();
+
+function commitRuleFor(scope: string): { scope: string; kind: string; rule: Record<string, unknown> } {
+  const existing = commitRules.get(scope);
+  if (existing) return existing;
+  const row = { scope, kind: "repo", rule: { ...DEFAULT_COMMIT_RULE } };
+  commitRules.set(scope, row);
+  return row;
+}
+
+function bindingFor(sessionId: string, cwd = ""): { sessionId: string; cwd: string; items: Array<Record<string, unknown>>; repos: string[]; updatedAt: number } {
+  let row = sessionBindings.get(sessionId);
+  if (!row) {
+    row = { sessionId, cwd, items: [], repos: cwd ? [cwd] : [], updatedAt: Date.now() };
+    sessionBindings.set(sessionId, row);
+  }
+  if (cwd && !row.cwd) row.cwd = cwd;
+  return row;
+}
+
+function resolveRuleFor(cwd: string, sessionId: string) {
+  const rule = commitRuleFor(cwd || "demo").rule;
+  const binding = sessionId ? bindingFor(sessionId, cwd) : null;
+  return {
+    repoKey: cwd || "demo-labs/pi-web-demo",
+    resolvedFrom: "repo",
+    chain: cwd ? [cwd] : [],
+    kind: "repo",
+    rule,
+    items: binding?.items ?? [],
+    hasSession: !!sessionId,
+  };
+}
+
 export async function codehubRoute(request: MockRequest): Promise<Response> {
   const seg = request.segments; // api / extensions / aiti-codehub / <head> / <sub> / <leaf>
   const head = seg[3] ?? "";
   const sub = seg[4] ?? "";
   const leaf = seg[5] ?? "";
   const method = request.method;
+
+  /* ── commit policy / session work-item binding (used by the folder commit dialog and rule panel) ── */
+  if (head === "session-workitems") {
+    if (method === "GET") {
+      const sessionId = request.query("sessionId") ?? "";
+      if (!sessionId) return json({ ok: false, error: "sessionId is required" }, 400);
+      return json({ ok: true, binding: bindingFor(sessionId) });
+    }
+    if (method === "POST") {
+      const body = await jsonBody(request);
+      const sessionId = String(body.sessionId ?? "");
+      if (!sessionId) return json({ ok: false, error: "sessionId is required" }, 400);
+      const binding = bindingFor(sessionId, String(body.cwd ?? ""));
+      if (Array.isArray(body.add)) {
+        for (const raw of body.add) {
+          if (!raw || typeof raw !== "object") continue;
+          const item = raw as Record<string, unknown>;
+          const key = String(item.key ?? item.id ?? "");
+          if (!key) continue;
+          const ref = `#${key}`;
+          if (!binding.items.some((it) => it.ref === ref)) {
+            binding.items.push({
+              ref,
+              key,
+              title: String(item.title ?? ""),
+              type: item.type ? String(item.type) : undefined,
+              status: item.status ? String(item.status) : undefined,
+              provider: item.provider ? String(item.provider) : undefined,
+              url: item.url ? String(item.url) : undefined,
+              scope: item.scope,
+              boundAt: Date.now(),
+            });
+          }
+        }
+      }
+      if (Array.isArray(body.remove)) {
+        const remove = new Set(body.remove.map(String));
+        binding.items = binding.items.filter((it) => !remove.has(String(it.ref)) && !remove.has(String(it.key ?? "")));
+      }
+      if (Array.isArray(body.order)) {
+        const order = body.order.map(String);
+        binding.items.sort((a, b) => {
+          const ai = order.indexOf(String(a.ref));
+          const bi = order.indexOf(String(b.ref));
+          return (ai < 0 ? 999 : ai) - (bi < 0 ? 999 : bi);
+        });
+      }
+      if (body.touchRepo && !binding.repos.includes(String(body.touchRepo))) binding.repos.push(String(body.touchRepo));
+      binding.updatedAt = Date.now();
+      return json({ ok: true, binding });
+    }
+  }
+
+  if (head === "commit-rule") {
+    const scope = request.query("scope") ?? "";
+    if (method === "GET" && request.query("list") === "1") {
+      if (!commitRules.has(scope || "demo")) commitRuleFor(scope || "demo");
+      return json({ ok: true, rules: [...commitRules.values()] });
+    }
+    if (method === "GET") {
+      if (!scope) return json({ ok: false, error: "scope is required" }, 400);
+      return json({ ok: true, rule: commitRuleFor(scope) });
+    }
+    if (method === "POST") {
+      const body = await jsonBody(request);
+      const scopeKey = String(body.scope ?? "");
+      if (!scopeKey) return json({ ok: false, error: "scope is required" }, 400);
+      const existing = commitRuleFor(scopeKey);
+      const nextRule = body.rule && typeof body.rule === "object" ? body.rule as Record<string, unknown> : {};
+      const saved = { scope: scopeKey, kind: body.kind === "meta" || body.kind === "workspace" ? String(body.kind) : existing.kind, rule: { ...existing.rule, ...nextRule } };
+      commitRules.set(scopeKey, saved);
+      return json({ ok: true, rule: saved });
+    }
+    if (method === "DELETE") {
+      return json({ ok: true, removed: !!commitRules.delete(scope) });
+    }
+  }
+
+  if (head === "commit-policy" && method === "POST") {
+    const body = await jsonBody(request);
+    const action = String(body.action ?? sub ?? "");
+    const cwd = String(body.cwd ?? "");
+    const sessionId = String(body.sessionId ?? "");
+    if (action === "resolve") return json({ ok: true, resolved: resolveRuleFor(cwd, sessionId) });
+    if (action === "prepare") {
+      const resolved = resolveRuleFor(cwd, sessionId);
+      return json({ ok: true, result: { changed: false, message: String(body.message ?? ""), items: resolved.items, rule: resolved.rule } });
+    }
+    if (action === "validate") return json({ ok: true, result: { blocked: false, reason: "", items: sessionId ? bindingFor(sessionId).items : [] } });
+    if (action === "preview") return json({ ok: true, result: { message: String(body.message ?? ""), valid: true, layout: "auto" } });
+    if (action === "get-rule") return json({ ok: true, rule: commitRuleFor(String(body.scope ?? cwd ?? "demo")) });
+    if (action === "set-rule") {
+      const scope = String(body.scope ?? cwd ?? "demo");
+      const existing = commitRuleFor(scope);
+      const nextRule = body.rule && typeof body.rule === "object" ? body.rule as Record<string, unknown> : {};
+      const saved = { ...existing, rule: { ...existing.rule, ...nextRule } };
+      commitRules.set(scope, saved);
+      return json({ ok: true, rule: saved });
+    }
+    return json({ ok: false, error: `unknown commit-policy action: ${action}` }, 404);
+  }
+
+  if (head === "commit-prepare" && method === "POST") {
+    const body = await jsonBody(request);
+    const resolved = resolveRuleFor(String(body.cwd ?? ""), String(body.sessionId ?? ""));
+    return json({ ok: true, result: { changed: false, message: String(body.message ?? ""), items: resolved.items, rule: resolved.rule } });
+  }
+  if (head === "commit-validate" && method === "POST") {
+    const body = await jsonBody(request);
+    const items = body.sessionId ? bindingFor(String(body.sessionId)).items : [];
+    return json({ ok: true, result: { blocked: false, reason: "", items } });
+  }
+  if (head === "commit-preview" && method === "POST") {
+    const body = await jsonBody(request);
+    return json({ ok: true, result: { message: String(body.message ?? ""), valid: true, layout: "auto" } });
+  }
+  if (head === "project-settings" && method === "POST") {
+    const body = await jsonBody(request);
+    const cwd = String(body.cwd ?? "");
+    const sessionId = String(body.sessionId ?? "");
+    const resolved = resolveRuleFor(cwd, sessionId);
+    const binding = sessionId ? bindingFor(sessionId, cwd) : null;
+    return json({
+      ok: true,
+      cwd,
+      repoKey: resolved.repoKey,
+      watch: { available: false, reason: demoOnlyMessage(), repos: [] },
+      hooks: [],
+      rule: { resolvedFrom: resolved.resolvedFrom, chain: resolved.chain, kind: resolved.kind, rule: resolved.rule },
+      pending: [],
+      session: sessionId ? { sessionId, items: binding?.items ?? [], repos: binding?.repos ?? [] } : null,
+      hasSession: !!sessionId,
+    });
+  }
+  if (head === "note" && method === "POST") {
+    const body = await jsonBody(request);
+    const id = String(body.id ?? "note").replace(/[^a-zA-Z0-9._-]/g, "-");
+    return json({ ok: true, relPath: `notes/demo-${id}.md`, path: `${String(body.cwd ?? "demo")}/notes/demo-${id}.md` });
+  }
 
   if (method === "GET" && head === "providers") return json({ ok: true, providers: DESCRIPTORS });
   if (method === "GET" && head === "config") return json(CONFIG_PAYLOAD);

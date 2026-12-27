@@ -197,19 +197,76 @@ function withLoaded(body: Record<string, unknown> | null): Record<string, unknow
   };
 }
 
-export async function aiInputRoute(request: MockRequest): Promise<Response> {
+let userHotwords: string[] = ["Pi Web", "aiti-demos", "video-studio"];
+
+export async function aiInputRoute(request: MockRequest): Promise<Response | null> {
   const sub = request.segments[3];
+  const leaf = request.segments[4];
   if (sub === "asr") {
-    const leaf = request.segments[4];
     if (leaf === "info") return json(withLoaded(await loadRecordedBody("GET /api/extensions/aiti-ai-input/asr/info")));
     if (leaf === "config") {
       const body = await loadRecordedBody("GET /api/extensions/aiti-ai-input/asr/config");
+      if (request.method === "POST") {
+        const patch = await request.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
+        return json({ ...(body ?? { ok: true }), ok: true, ...(patch.provider ? { provider: String(patch.provider) } : {}) });
+      }
       return json({ ...(body ?? {}), ok: true });
+    }
+    if (leaf === "usage" && request.method === "GET") {
+      return json((await loadRecordedBody("GET /api/extensions/aiti-ai-input/asr/usage")) ?? { ok: true, today: "2026-12-27", todayRows: {}, totals: {}, price: {}, lastAt: {} });
+    }
+    if (leaf === "usage" && request.method === "POST") return json({ ok: true });
+    if (leaf === "usage" && request.segments[5] === "series" && request.method === "GET") {
+      return json((await loadRecordedBody("GET /api/extensions/aiti-ai-input/asr/usage/series?days=30"))
+        ?? { ok: true, days: 30, series: [], totals: {}, byEngine: {} });
+    }
+    if (leaf === "usage" && request.segments[5] === "series" && request.method === "POST") return json({ ok: true });
+    if (leaf === "user-hotwords") {
+      if (request.method === "PUT") {
+        const body = await request.json<{ words?: unknown[] }>().catch(() => ({} as { words?: unknown[] }));
+        if (Array.isArray(body.words)) userHotwords = body.words.map(String).map((w) => w.trim()).filter(Boolean).slice(0, 500);
+        return json({ ok: true, words: userHotwords, max: 500 });
+      }
+      const recorded = await loadRecordedBody("GET /api/extensions/aiti-ai-input/asr/user-hotwords");
+      return json({ ...(recorded ?? {}), ok: true, words: userHotwords, max: 500 });
+    }
+    if (leaf === "effective-hotwords") {
+      const recorded = await loadRecordedBody("GET /api/extensions/aiti-ai-input/asr/effective-hotwords");
+      return json(recorded ?? { ok: true, words: userHotwords, workspace: "/Users/demo/code/pi-web" });
+    }
+    if (leaf === "env") {
+      if (request.method === "PUT" || request.method === "POST") {
+        const body = await request.json<{ env?: Record<string, string> }>().catch(() => ({} as { env?: Record<string, string> }));
+        return json({ ok: true, env: body.env ?? {} });
+      }
+      return json({ ok: true, env: {} });
+    }
+    if (leaf === "test" && request.method === "POST") {
+      return json({ ok: true, provider: "builtin", model: "iic/SenseVoiceSmall", ms: 420, text: "这是一段静态演示的测试识别结果。", bytes: 32044 });
+    }
+    if (leaf === "control" && request.method === "POST") {
+      return json({ ok: true, running: true, starting: false, status: "running", provider: "builtin" });
+    }
+    if (leaf === "set-feature" && request.method === "POST") {
+      const body = await request.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
+      return json({ ok: true, featureId: body.featureId || body.id || "", enabled: body.enabled !== false });
+    }
+    if (leaf === "ensure" && request.method === "POST") {
+      return json({ ok: true, ready: true, running: true, starting: false, provider: "builtin", wsPath: "/aiti-ai-input/asr/ws/stream" });
     }
   }
   if (sub === "features") {
+    if (request.method === "POST") return json({ ok: true });
     return json((await loadRecordedBody("GET /api/extensions/aiti-ai-input/features")) ?? { ok: true });
   }
+  if (sub === "quick-prompts" && leaf === "enabled" && request.method === "POST") {
+    const body = await request.json<{ enabled?: boolean }>().catch(() => ({} as { enabled?: boolean }));
+    return json({ ok: true, enabled: body.enabled !== false });
+  }
+  if ((sub === "voice-asr2" || sub === "voice-quick") && request.method === "POST") {
+    return json({ ok: true, text: "这是一段示例语音输入（静态演示）。", engine: "demo", mode: sub === "voice-quick" ? "quick" : "final" });
+  }
+  if (sub === "complete" && request.method === "GET") return null;
   if (sub === "complete" && request.method === "POST") {
     const body = await request.json<{ mode?: unknown; input?: unknown }>();
     const input = typeof body.input === "string" ? body.input : "";

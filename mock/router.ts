@@ -428,6 +428,34 @@ export function resolveApiStream(url: URL) {
   if (segments[1] === "extensions" && segments[2] === "aiti-ppt" && segments[3] === "deck" && segments[4] === "events") {
     return (source: MockEventSource) => attachPptDeckStream(source);
   }
+  // doc-center events: one ready frame; the client stays subscribed for updates.
+  if (segments[1] === "extensions" && segments[2] === "aiti-doc-center" && segments[3] === "events") {
+    return (source: MockEventSource) => {
+      source.send({ type: "ready" });
+      return () => { /* nothing to clean up */ };
+    };
+  }
+  // subagents fleet events: keep the stream open with a quiet heartbeat.
+  if (segments[1] === "extensions" && segments[2] === "aiti-subagents" && segments[3] === "fleet" && segments[4] === "events") {
+    return (source: MockEventSource) => {
+      source.send("heartbeat");
+      return () => { /* nothing to clean up */ };
+    };
+  }
+  // service-tunnels CLI login stream: report an already-completed login.
+  if (segments[1] === "extensions" && segments[2] === "service-tunnels" && segments[3] === "login-events") {
+    return (source: MockEventSource) => {
+      source.send({ type: "done", state: { status: "success", user: "demo@example.com", detail: "logged in (static demo)" } });
+      return () => { /* one-shot */ };
+    };
+  }
+  // service-tunnels doctor stream: emit a finished summary.
+  if (segments[1] === "extensions" && segments[2] === "service-tunnels" && segments[3] === "doctor-events") {
+    return (source: MockEventSource) => {
+      source.send({ type: "done", text: "Static demo: all checks passed.", markdown: "## Checks\n\n- demo environment OK\n" });
+      return () => { /* one-shot */ };
+    };
+  }
   // aiti-ai-speek local TTS prepare progress: report the mock service ready.
   if (segments[1] === "extensions" && segments[2] === "aiti-ai-speek" && segments[3] === "tts" && segments[4] === "progress") {
     return (source: MockEventSource) => {

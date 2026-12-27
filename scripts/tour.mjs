@@ -536,6 +536,109 @@ try {
     }
   });
 
+  await check("extension-mocks", async () => {
+    // Extension modules added after the last capture (mail/configs/doc-center/
+    // schedule/prompts/subagents/testagent-native) plus newer endpoints in
+    // ai-input/editor/service-tunnels/folder/session-manager. Exercise them via
+    // the same mock API surface the panels use; HTTP failures fail the tour.
+    await go(base);
+    const result = await page.evaluate(async () => {
+      const call = async (method, path, body) => {
+        const res = await fetch("/api/extensions/" + path, {
+          method,
+          headers: body !== undefined ? { "content-type": "application/json" } : undefined,
+          body: body !== undefined ? JSON.stringify(body) : undefined,
+        });
+        const data = await res.json().catch(() => null);
+        return { status: res.status, ok: res.ok, data };
+      };
+      const checks = [];
+      const add = (name, row) => checks.push({ name, ok: row.ok, status: row.status, data: row.data });
+      add("mail-config", await call("GET", "aiti-mail/config"));
+      add("mail-log", await call("GET", "aiti-mail/log?limit=5"));
+      add("mail-save", await call("POST", "aiti-mail/config", { host: "smtp.example.com", port: 465, secure: true, user: "demo@example.com" }));
+      add("mail-test", await call("POST", "aiti-mail/test", { to: "you@example.com" }));
+      add("configs-status", await call("GET", "aiti-configs/status"));
+      add("configs-log", await call("GET", "aiti-configs/log?n=5"));
+      add("configs-config", await call("GET", "aiti-configs/config"));
+      add("configs-selfcheck", await call("GET", "aiti-configs/selfcheck"));
+      add("doc-center-docs", await call("GET", "aiti-doc-center/docs?limit=10&sort=smart"));
+      add("doc-center-tags", await call("GET", "aiti-doc-center/tags"));
+      add("doc-center-stats", await call("GET", "aiti-doc-center/stats"));
+      add("doc-center-workspaces", await call("GET", "aiti-doc-center/workspaces"));
+      add("doc-center-sessions", await call("GET", "aiti-doc-center/sessions-view"));
+      add("doc-center-detail", await call("GET", "aiti-doc-center/docs/1"));
+      add("schedule-plans", await call("GET", "aiti-ai-schedule/plans"));
+      add("schedule-config", await call("GET", "aiti-ai-schedule/config"));
+      add("schedule-runs", await call("GET", "aiti-ai-schedule/runs?limit=10"));
+      add("schedule-sessions", await call("GET", "aiti-ai-schedule/sessions?limit=10"));
+      add("prompts-list", await call("GET", "aiti-prompts/prompts"));
+      add("prompts-sessions", await call("GET", "aiti-prompts/sessions"));
+      add("subagents-agents", await call("GET", "aiti-subagents/agents"));
+      add("subagents-config", await call("GET", "aiti-subagents/config"));
+      add("subagents-fleet", await call("GET", "aiti-subagents/fleet/status"));
+      add("subagents-launch", await call("GET", "aiti-subagents/launch/available"));
+      add("testagent-health", await call("GET", "aiti-testagent-native/health"));
+      add("testagent-sessions", await call("GET", "aiti-testagent-native/sessions"));
+      add("testagent-processes", await call("GET", "aiti-testagent-native/processes?query="));
+      add("ai-input-info", await call("GET", "aiti-ai-input/asr/info"));
+      add("ai-input-config", await call("GET", "aiti-ai-input/asr/config"));
+      add("ai-input-usage", await call("GET", "aiti-ai-input/asr/usage"));
+      add("ai-input-hotwords", await call("GET", "aiti-ai-input/asr/user-hotwords"));
+      add("editor-prefs", await call("GET", "aiti-editor/prefs?t=1"));
+      add("editor-ocr", await call("GET", "aiti-editor/ocr/status"));
+      add("editor-session-files", await call("GET", "aiti-editor/session-files?sessionId=demo&t=1"));
+      add("service-tunnels-ips", await call("GET", "service-tunnels/local-ips"));
+      add("service-tunnels-detect", await call("GET", "service-tunnels/detect?port=5173"));
+      add("service-tunnels-login", await call("GET", "service-tunnels/login-status?target=cloudflared"));
+      add("service-tunnels-ddns", await call("GET", "service-tunnels/ddns-registry"));
+      add("folder-create", await call("POST", "aiti-folder/create-file", { dir: "/Users/demo/code/pi-web", name: "tour-demo.txt" }));
+      add("folder-search", await call("POST", "aiti-folder/content-search", { root: "/Users/demo/code/pi-web", q: "mock" }));
+      add("session-manager-collapse", await call("GET", "session-manager/branch-collapse"));
+      add("session-manager-docs", await call("GET", "session-manager/doc-list"));
+      add("msg-smart-roots", await call("POST", "aiti-msg-smart/resolve-roots", { cwd: "/Users/demo/code/pi-web" }));
+      add("ai-usage-sync", await call("POST", "aiti-ai-usage/sync"));
+      add("search-history", await call("GET", "aiti-search-everywhere/prompt-history?scope=current&q=hello"));
+      add("speek-voices", await call("GET", "aiti-ai-speek/voices"));
+      add("speek-tts-info", await call("GET", "aiti-ai-speek/tts/info"));
+      add("updater-run-status", await call("GET", "aiti-updater/run-status"));
+      add("updater-last-launch", await call("GET", "aiti-updater/last-launch"));
+      add("updater-assistant-urls", await call("GET", "aiti-updater/assistant-urls"));
+      add("updater-bootlog", await call("GET", "aiti-updater/bootlog?tail=20"));
+      add("updater-preflight", await call("GET", "aiti-updater/preflight"));
+      add("updater-register-preflight", await call("GET", "aiti-updater/register-preflight"));
+      add("updater-plan", await call("POST", "aiti-updater/plan", { action: "restart" }));
+      add("codehub-session-workitems", await call("GET", "aiti-codehub/session-workitems?sessionId=demo-welcome"));
+      add("codehub-bind", await call("POST", "aiti-codehub/session-workitems", { sessionId: "demo-welcome", cwd: "/Users/demo/code/pi-web", add: [{ key: "1041", title: "Demo work item", provider: "github", type: "issue", status: "open" }] }));
+      add("codehub-rule", await call("GET", "aiti-codehub/commit-rule?scope=/Users/demo/code/pi-web"));
+      add("codehub-policy-resolve", await call("POST", "aiti-codehub/commit-policy", { action: "resolve", cwd: "/Users/demo/code/pi-web", sessionId: "demo-welcome" }));
+      add("codehub-commit-prepare", await call("POST", "aiti-codehub/commit-prepare", { cwd: "/Users/demo/code/pi-web", sessionId: "demo-welcome", message: "feat: demo" }));
+      add("codehub-commit-validate", await call("POST", "aiti-codehub/commit-validate", { cwd: "/Users/demo/code/pi-web", sessionId: "demo-welcome", message: "feat: demo" }));
+      add("codehub-project-settings", await call("POST", "aiti-codehub/project-settings", { cwd: "/Users/demo/code/pi-web", sessionId: "demo-welcome" }));
+      add("codehub-note", await call("POST", "aiti-codehub/note", { provider: "github", cwd: "/Users/demo/code/pi-web", id: "1041", title: "Demo", text: "demo note", files: [] }));
+      return checks;
+    });
+    const failed = result.filter((row) => !row.ok);
+    if (failed.length) throw new Error(`extension mock API failures: ${failed.map((x) => `${x.name}(${x.status})`).join(", ")}`);
+    if (!result.find((x) => x.name === "doc-center-docs")?.data?.items?.length) throw new Error("doc-center docs fixture empty");
+    if (!result.find((x) => x.name === "subagents-agents")?.data?.length) throw new Error("subagents agents fixture empty");
+    if (!result.find((x) => x.name === "prompts-list")?.data?.prompts?.length) throw new Error("prompts fixture empty");
+    if (result.find((x) => x.name === "updater-run-status")?.data?.form !== "manual") throw new Error("updater run-status shape mismatch");
+    if (!Array.isArray(result.find((x) => x.name === "codehub-policy-resolve")?.data?.resolved?.items)) throw new Error("codehub commit policy resolve shape mismatch");
+    // UI smoke: the doc-center panel renders the fixture list through the real client.
+    await page.evaluate(() => {
+      const store = globalThis.__piWebExtUI ?? {};
+      const item = (store.staticItems?.toolbar ?? []).find((it) => it.extId === "aiti-doc-center");
+      item?.meta?.onClick?.({});
+    });
+    await page.waitForFunction(
+      () => /Demo maintenance guide/.test(document.body.innerText),
+      undefined,
+      { timeout: 20_000 },
+    );
+    await page.evaluate(() => { window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); });
+  });
+
   await check("git-history", async () => {
     // The git-history page reads the engine's history / branches / compare
     // surfaces; it is lazy, so open it through the app center card (the real

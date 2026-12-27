@@ -196,6 +196,15 @@ export async function featureMocksRoute(request: MockRequest): Promise<Response 
     return null;
   }
 
+  if (ext === "aiti-msg-smart" && path === "resolve-roots" && request.method === "POST") {
+    return json({ ok: true, traceOk: true, stores: [], watchPaths: [] });
+  }
+  if (ext === "aiti-ai-usage" && path === "sync" && request.method === "POST") {
+    return json({ ok: true, synced: 0, files: 0, message: "static demo" });
+  }
+  if (ext === "aiti-search-everywhere" && path === "prompt-history" && request.method === "GET") {
+    return json({ ok: true, items: [] });
+  }
   if (ext === "aiti-custom-agent" && path === "agents" && request.method === "GET") {
     return json({
       agents: CUSTOM_AGENTS,

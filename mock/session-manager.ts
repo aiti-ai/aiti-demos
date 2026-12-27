@@ -144,6 +144,51 @@ export async function sessionManagerRoute(request: MockRequest): Promise<Respons
     publishBusFrame("sm:tags-changed", { version: result.data.version });
     return json({ ok: true, data: result.data });
   }
+  // Recent archive/move/document endpoints added after the capture; return
+  // safe demo shapes so the sidebar actions never hit a raw 404.
+  if (sub === "pending-archive") return json({ ok: true, pending: [] });
+  if (sub === "archive" && request.segments[4] === "cache") {
+    return json({ ok: true, bytes: 0, entries: 0, cleared: request.query("clear") === "1" });
+  }
+  if (sub === "archive" && request.segments[4] === "session" && request.segments[5]) {
+    return json({ ok: true, sessionId: request.segments[5], messages: [], total: 0, offset: 0, partial: false, roleCounts: {} });
+  }
+  if (sub === "archive" && request.segments[4] === "run" && request.method === "POST") {
+    return json({ ok: true, started: true, archived: 0, skipped: 0, skippedIds: [] });
+  }
+  if (sub === "archive" && ["delete", "restore", "ext", "ext-run", "ext-restore"].includes(request.segments[4] || "")) {
+    return json({ ok: true, archived: 0, restored: 0 });
+  }
+  if (sub === "rename-ext" || sub === "move" || sub === "git-ops-stash-interactive") {
+    return json({ ok: true, moved: 0, updated: 0 });
+  }
+  if (sub === "session-cwd") {
+    return json({ current: "/Users/demo/code/pi-web", candidates: [{ root: "/Users/demo/code/pi-web", count: 2, weighted: 2 }], suggest: "/Users/demo/code/pi-web" });
+  }
+  if (sub === "open-live") {
+    const body = await request.json<{ id?: string }>().catch(() => ({} as { id?: string }));
+    return json({ ok: false, reason: "no_provider", error: `static demo: cannot resume ${body.id || "session"} live` });
+  }
+  if (sub === "move-batch") return json({ ok: true, movedCount: 0, skippedCount: 0 });
+  if (sub === "import") {
+    const body = await request.json<{ id?: string }>().catch(() => ({} as { id?: string }));
+    return json({ ok: true, sessionId: body.id || "demo-welcome", imported: 1, skipped: 0 });
+  }
+  if (sub === "export-json") return json({ ok: true, sessions: [], exportedAt: new Date().toISOString() });
+  if (sub === "branch-collapse") {
+    if (request.method === "GET") return json({ ok: true, collapsed: [] });
+    return json({ ok: true });
+  }
+  if (sub === "doc-list") return json({ ok: true, docs: [], total: 0 });
+  if (sub === "doc-sessions") return json({ ok: true, sessions: [] });
+  if (sub === "related-docs") return json({ ok: true, docs: [] });
+  if (sub === "session-ext") return json({ ok: true, ext: null, sessionId: request.query("id") || "" });
+  if (sub === "workspace" && request.segments[4] === "capabilities") {
+    return json({ ok: true, upload: true, maxBytes: 100 * 1024 * 1024, archive: true });
+  }
+  if (sub === "workspace" && request.segments[4] === "upload") {
+    return json({ ok: true, path: "/Users/demo/code/pi-web", files: 0 });
+  }
   // Unknown sub-resource: 404 so the router falls through to the recorded
   // replay layer (sources, archive/status, git-ops-capabilities, ...). A wrong
   // -shaped 200 here crashes the client (e.g. tagData without favoriteIds).

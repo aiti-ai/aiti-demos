@@ -36,6 +36,15 @@ import { featureMocksRoute } from "./feature-mocks";
 import { videoStudioRoute } from "./video-studio";
 import { pptRoute } from "./ppt";
 import { uiEnvRoute } from "./ui-env";
+import { mailRoute } from "./mail";
+import { configsRoute } from "./configs";
+import { docCenterRoute } from "./doc-center";
+import { aiScheduleRoute } from "./ai-schedule";
+import { promptsRoute } from "./prompts";
+import { subagentsRoute } from "./subagents";
+import { testagentNativeRoute } from "./testagent-native";
+import { folderRoute } from "./folder";
+import { loadRecordedBody } from "./replay-tables";
 import { cmdRoute } from "./cmd";
 import { demoOnlyMessage } from "./unavailable";
 
@@ -180,7 +189,10 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
   if (action === "session-manager") return sessionManagerRoute(request);
   if (action === "aiti-cmd-log") return cmdLogRoute(request);
   if (action === "aiti-git-review") return gitReviewRoute(request);
-  if (action === "aiti-ai-input") return aiInputRoute(request);
+  if (action === "aiti-ai-input") {
+    const handled = await aiInputRoute(request);
+    if (handled) return handled;
+  }
   if (action === "aiti-sysmon") return sysmonRoute(request);
   if (action === "service-tunnels") return serviceTunnelsRoute(request);
   if (action === "aiti-msg-share") return msgShareRoute(request);
@@ -261,6 +273,23 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
     if (sub === "tts" && !leaf && request.method === "POST") {
       return json({ ok: false, error: "TTS synthesis is not available in the static demo" }, 200);
     }
+    if (sub === "voices" && request.method === "GET") {
+      const recorded = await loadRecordedBody("GET /api/extensions/aiti-ai-speek/voices");
+      return json(recorded ?? { ok: true, voices: [
+        { id: "zh-CN-XiaoxiaoNeural", name: "Xiaoxiao", locale: "zh-CN" },
+        { id: "en-US-AriaNeural", name: "Aria", locale: "en-US" },
+      ] });
+    }
+    if (sub === "tts" && leaf === "info" && request.method === "GET") {
+      const recorded = await loadRecordedBody("GET /api/extensions/aiti-ai-speek/tts/info");
+      return json(recorded ?? { ok: true, edge: { available: true }, local: { up: false, status: "stopped" } });
+    }
+    if (sub === "tts-batch" && request.method === "POST") {
+      return json({ ok: true, items: [], keys: [], cached: 0, error: null });
+    }
+    if (sub === "messages-content" && request.method === "POST") {
+      return json({ ok: true, messages: [] });
+    }
     // Speech generation / voices need a real host: acknowledge, then refuse
     // with the demo notice so the UI shows its normal unavailable state.
     return json({ ok: false, error: demoOnlyMessage() }, 200);
@@ -302,6 +331,21 @@ export async function extensionsRoute(request: MockRequest): Promise<Response> {
   }
   if (action === "aiti-ui-env") {
     const handled = await uiEnvRoute(request);
+    if (handled) return handled;
+  }
+  const dedicated: Array<[string, (request: MockRequest) => Promise<Response | null>]> = [
+    ["aiti-mail", mailRoute],
+    ["aiti-configs", configsRoute],
+    ["aiti-doc-center", docCenterRoute],
+    ["aiti-ai-schedule", aiScheduleRoute],
+    ["aiti-prompts", promptsRoute],
+    ["aiti-subagents", subagentsRoute],
+    ["aiti-testagent-native", testagentNativeRoute],
+    ["aiti-folder", folderRoute],
+  ];
+  for (const [id, handler] of dedicated) {
+    if (action !== id) continue;
+    const handled = await handler(request);
     if (handled) return handled;
   }
   // Feature panels whose owner APIs have no recorded response (hand-written,

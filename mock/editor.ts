@@ -91,6 +91,8 @@ async function servePreview(ticket: string, rel: string[]): Promise<Response> {
   return new Response(text, { headers: { "content-type": previewMime(target), "cache-control": "no-store" } });
 }
 
+const editorPrefs: Record<string, unknown> = {};
+
 export async function editorRoute(request: MockRequest): Promise<Response> {
   const parts = request.segments.slice(3);
   // GET /preview/<ticket>/<rel…>: the HTML preview iframe and every resource it
@@ -106,6 +108,38 @@ export async function editorRoute(request: MockRequest): Promise<Response> {
     const found = await lookup(body.filePath);
     if (!found || found.kind !== "file") return error(currentDemoLocale() === "zh" ? "路径不在白名单内" : "path not in the allowed list", 400);
     return json({ ok: true, ticket: encodeTicket(body.filePath), expiresIn: 3600 });
+  }
+  // Panel-level endpoints that are not ticket-scoped.
+  if (parts[0] === "prefs") {
+    if (request.method === "PUT") {
+      const body = await request.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>));
+      Object.assign(editorPrefs, body && typeof body === "object" ? body : {});
+    }
+    return json({ ok: true, prefs: editorPrefs });
+  }
+  if (parts[0] === "ocr") {
+    if (parts[1] === "status" && request.method === "GET") {
+      return json({ ok: true, available: false, provider: "none", langs: [], mcpConfigured: false, maxBytes: 0, degraded: "static demo" });
+    }
+    if (parts[1] === "install" && request.method === "POST") {
+      const body = "{\"type\":\"log\",\"message\":\"OCR install is not available in the static demo\"}\n{\"type\":\"done\",\"ok\":false,\"error\":\"static demo\"}\n";
+      return new Response(body, { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" } });
+    }
+    if (request.method === "POST") return json({ ok: false, error: "OCR is not available in the static demo" });
+    return json({ ok: false, error: "not found" }, 404);
+  }
+  if (parts[0] === "session-files") {
+    if (request.method === "POST") return json({ ok: true });
+    return json({ ok: true, files: [], sessionId: request.query("sessionId") || "demo" });
+  }
+  if (["cache-write", "cache-delete", "watch-stop", "notes", "save", "convert-saveas", "save-binary", "fetch-image", "rename", "move", "archive-extract"].includes(parts[0] || "")) {
+    if (parts[0] === "notes" && parts[1] !== "save" && request.method === "GET") return json({ ok: true, notes: [] });
+    if (parts[0] === "move") {
+      const body = await request.json<{ filePath?: string; targetDir?: string }>().catch(() => ({} as { filePath?: string; targetDir?: string }));
+      const name = String(body.filePath || "").split("/").pop() || "file";
+      return json({ ok: true, path: `${String(body.targetDir || "/Users/demo").replace(/\/+$/, "")}/${name}` });
+    }
+    return json({ ok: true });
   }
   const ticketPath = parts[0] === "t" ? decodeTicket(parts[1] ?? "") : null;
   if (!ticketPath) return error(currentDemoLocale() === "zh" ? "ticket 无效或已过期" : "invalid or expired ticket", 403);
@@ -162,6 +196,28 @@ export async function editorRoute(request: MockRequest): Promise<Response> {
   }
   if (endpoint === "prefs") {
     return json({ ok: true, prefs: {} });
+  }
+  if (endpoint === "siblings") {
+    return json({ ok: true, files: [] });
+  }
+  if (endpoint === "ts-siblings") {
+    return json({ ok: true, files: [] });
+  }
+  if (endpoint === "cache-read") {
+    return json({ ok: true, content: overrides.get(ticketPath) ?? "", original: await readProjectFile(ticketPath) ?? "", strategy: "content" });
+  }
+  if (endpoint === "text-window") {
+    const content = overrides.get(ticketPath) ?? await readProjectFile(ticketPath) ?? "";
+    const offset = Number(request.query("offset")) || 0;
+    const max = Number(request.query("maxBytes")) || 200_000;
+    return json({ ok: true, content: content.slice(offset, offset + max), startOffset: offset, nextOffset: Math.min(content.length, offset + max), lines: content.slice(offset, offset + max).split("\n").length, eof: offset + max >= content.length });
+  }
+  if (endpoint === "line-count") {
+    const content = overrides.get(ticketPath) ?? await readProjectFile(ticketPath) ?? "";
+    return json({ ok: true, lines: content ? content.split("\n").length : 0 });
+  }
+  if (endpoint === "doc-pdf") {
+    return error("PDF export is not available in the static demo", 404);
   }
   return json({ ok: true });
 }

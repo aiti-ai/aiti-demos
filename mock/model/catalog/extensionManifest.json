@@ -6471,7 +6471,7 @@
     {
       "id": "aiti-doc-center",
       "name": "文档中心",
-      "version": "0.1.26",
+      "version": "0.1.27",
       "client": "dist/aiti-doc-center-client.mjs",
       "clientUrl": "/api/extensions/aiti-doc-center/assets/dist/aiti-doc-center-client.mjs?v=b8396d63e710",
       "ui": {
@@ -6808,7 +6808,7 @@
     {
       "id": "aiti-editor",
       "name": "aiti-editor",
-      "version": "1.0.39",
+      "version": "1.0.40",
       "client": "dist/aiti-editor-client.mjs",
       "clientUrl": "/api/extensions/aiti-editor/assets/dist/aiti-editor-client.mjs?v=c6332b37bb35",
       "ui": {
@@ -8768,7 +8768,7 @@
     {
       "id": "aiti-folder",
       "name": "aiti-folder",
-      "version": "0.1.36",
+      "version": "0.1.37",
       "client": "dist/aiti-folder-client.mjs",
       "clientUrl": "/api/extensions/aiti-folder/assets/dist/aiti-folder-client.mjs?v=2895d43aa2a4",
       "ui": {
@@ -9233,7 +9233,7 @@
     {
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
-      "version": "0.2.32",
+      "version": "0.2.33",
       "client": "dist/aiti-git-trace-client.mjs",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
@@ -14155,7 +14155,7 @@
     {
       "id": "aiti-msg-smart",
       "name": "消息智能（段落点击识别）",
-      "version": "0.1.28",
+      "version": "0.1.29",
       "client": "dist/aiti-msg-smart-client.mjs",
       "clientUrl": "/api/extensions/aiti-msg-smart/assets/dist/aiti-msg-smart-client.mjs?v=a0dc9ad12e35",
       "ui": {
@@ -20156,7 +20156,7 @@
     {
       "id": "session-manager",
       "name": "Session Manager",
-      "version": "0.2.45",
+      "version": "0.2.46",
       "client": "dist/session-manager.mjs",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
