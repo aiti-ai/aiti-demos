@@ -495,8 +495,20 @@ try {
       undefined,
       { timeout: 20_000 },
     );
+    // Export opens a dialog first (stage-first UX); click Export there.
     await page.evaluate(() => {
-      const btn = [...document.querySelectorAll(".ppt-mask button")].find((b) => /^导出 PPTX$/.test((b.innerText || "").trim()));
+      const mask = document.querySelector(".ppt-mask");
+      const btn = [...(mask?.querySelectorAll("button") ?? [])].find((b) => /^导出$/.test((b.innerText || "").trim()));
+      btn?.click();
+    });
+    await page.waitForFunction(
+      () => /导出演示|Export deck/.test(document.body.innerText),
+      undefined,
+      { timeout: 10_000 },
+    );
+    await page.evaluate(() => {
+      const scope = document.querySelector('[role="dialog"]') ?? document.querySelector(".ppt-mask");
+      const btn = [...(scope?.querySelectorAll("button") ?? [])].find((b) => /^导出 PPTX$/.test((b.innerText || "").trim()));
       btn?.click();
     });
     await page.waitForFunction(
@@ -504,6 +516,12 @@ try {
       undefined,
       { timeout: 20_000 },
     );
+    await page.evaluate(() => {
+      const dialog = document.querySelector('[role="dialog"]');
+      const cancel = [...(dialog?.querySelectorAll("button") ?? [])].find((b) => /^取消$|^Cancel$/.test((b.innerText || "").trim()));
+      cancel?.click();
+    });
+    await page.waitForTimeout(150);
     await page.evaluate(() => {
       const btn = [...document.querySelectorAll(".ppt-mask button")].find((b) => /^✕$/.test((b.innerText || "").trim()));
       btn?.click();
