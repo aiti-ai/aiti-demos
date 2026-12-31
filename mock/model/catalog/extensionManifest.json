@@ -3,7 +3,7 @@
     {
       "id": "aiti-acp-agent",
       "name": "ACP Agents (通用 ACP 驱动)",
-      "version": "0.3.31",
+      "version": "0.3.32",
       "client": "dist/acp-manager.mjs",
       "clientUrl": "/api/extensions/aiti-acp-agent/assets/dist/acp-manager.mjs?v=22849844cf8f",
       "ui": {
@@ -159,7 +159,7 @@
     {
       "id": "aiti-agent-badge",
       "name": "Agent Badge",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "client": "dist/aiti-agent-badge.mjs",
       "clientUrl": "/api/extensions/aiti-agent-badge/assets/dist/aiti-agent-badge.mjs?v=ebade4ed7e3d",
       "ui": {
@@ -435,7 +435,7 @@
     {
       "id": "aiti-agent-manager",
       "name": "Agent 管理界面",
-      "version": "0.2.21",
+      "version": "0.2.22",
       "client": "dist/agent-manager-client.mjs",
       "clientUrl": "/api/extensions/aiti-agent-manager/assets/dist/agent-manager-client.mjs?v=921fae03b2b8",
       "ui": {
@@ -708,7 +708,7 @@
     {
       "id": "aiti-ai-input",
       "name": "AI input",
-      "version": "0.4.33",
+      "version": "0.4.34",
       "client": "dist/aiti-ai-input-client.mjs",
       "clientUrl": "/api/extensions/aiti-ai-input/assets/dist/aiti-ai-input-client.mjs?v=77d4349f9875",
       "ui": {
@@ -1206,7 +1206,7 @@
     {
       "id": "aiti-ai-schedule",
       "name": "AI 自调度（计划管理）",
-      "version": "0.4.27",
+      "version": "0.4.28",
       "client": "dist/aiti-ai-schedule.mjs",
       "clientUrl": "/api/extensions/aiti-ai-schedule/assets/dist/aiti-ai-schedule.mjs?v=4d779f472ee6",
       "ui": {
@@ -2398,7 +2398,7 @@
     {
       "id": "aiti-ai-usage",
       "name": "AI Usage",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "client": "dist/aiti-ai-usage.mjs",
       "clientUrl": "/api/extensions/aiti-ai-usage/assets/dist/aiti-ai-usage.mjs?v=6578d082340c",
       "ui": {
@@ -2761,7 +2761,7 @@
     {
       "id": "aiti-app-center",
       "name": "应用中心",
-      "version": "0.2.28",
+      "version": "0.2.29",
       "client": "dist/aiti-app-center-client.mjs",
       "clientUrl": "/api/extensions/aiti-app-center/assets/dist/aiti-app-center-client.mjs?v=1a01108b993c",
       "ui": {
@@ -2772,6 +2772,7 @@
             "app.search": "搜索应用…",
             "app.searchToggles": "搜索开关…",
             "app.searchClear": "清除搜索",
+            "app.searchKeys": "↑↓←→ 选择 · Enter 打开 · Esc 关闭 · 任意输入搜索",
             "app.pinned": "常用",
             "app.more": "更多",
             "app.all": "全部",
@@ -2831,6 +2832,7 @@
             "app.search": "Search apps…",
             "app.searchToggles": "Search toggles…",
             "app.searchClear": "Clear search",
+            "app.searchKeys": "↑↓←→ select · Enter open · Esc close · type to search",
             "app.pinned": "Pinned",
             "app.more": "More",
             "app.all": "All",
@@ -2912,12 +2914,14 @@
       "client": "dist/aiti-append-system-client.mjs",
       "clientUrl": "/api/extensions/aiti-append-system/assets/dist/aiti-append-system-client.mjs?v=e2f47eee953f",
       "ui": {
+        "clientImmediately": false,
         "toolbar": [
           {
             "id": "aiti-append-system-open",
             "label": "i18n:ap.open.label",
             "title": "i18n:ap.open.title",
-            "icon": "icons/pen-line.svg"
+            "icon": "icons/pen-line.svg",
+            "feature": "behavior.showToolbar"
           }
         ],
         "i18n": {
@@ -3047,7 +3051,7 @@
     {
       "id": "aiti-channels",
       "name": "IM 渠道（cc-connect 大前端）",
-      "version": "0.1.28",
+      "version": "0.1.29",
       "client": "dist/aiti-channels-client.mjs",
       "clientUrl": "/api/extensions/aiti-channels/assets/dist/aiti-channels-client.mjs?v=eb0ef06c5640",
       "ui": {
@@ -4279,7 +4283,7 @@
     {
       "id": "aiti-claude-code-agent",
       "name": "Claude Code (resume)",
-      "version": "0.1.26",
+      "version": "0.1.27",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5520,7 +5524,7 @@
     {
       "id": "aiti-codex-agent",
       "name": "Codex CLI",
-      "version": "0.1.27",
+      "version": "0.1.28",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5581,7 +5585,7 @@
     {
       "id": "aiti-configs",
       "name": "配置版本化 + 崩溃自检（安全网）",
-      "version": "0.1.24",
+      "version": "0.1.25",
       "client": "dist/aiti-configs-client.mjs",
       "clientUrl": "/api/extensions/aiti-configs/assets/dist/aiti-configs-client.mjs?v=e235509a34d3",
       "ui": {
@@ -5781,7 +5785,7 @@
     {
       "id": "aiti-cpu-meter",
       "name": "主线程流畅度检测器（读秒 + 0-100 分 + 可注入任意站点）",
-      "version": "0.2.22",
+      "version": "0.2.23",
       "client": "dist/aiti-cpu-meter-client.mjs",
       "clientUrl": "/api/extensions/aiti-cpu-meter/assets/dist/aiti-cpu-meter-client.mjs?v=8b389c20965c",
       "ui": {
@@ -5870,7 +5874,7 @@
     {
       "id": "aiti-ctx-meter",
       "name": "上下文圆环（context %）",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "client": "dist/aiti-ctx-meter-client.mjs",
       "clientUrl": "/api/extensions/aiti-ctx-meter/assets/dist/aiti-ctx-meter-client.mjs?v=234fef3e3114",
       "ui": {
@@ -5902,7 +5906,7 @@
     {
       "id": "aiti-cursor-agent",
       "name": "Cursor Agent",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -5963,10 +5967,19 @@
     {
       "id": "aiti-custom-agent",
       "name": "自定义 Agent",
-      "version": "0.1.24",
+      "version": "0.1.25",
       "client": "dist/custom-agent-client.mjs",
       "clientUrl": "/api/extensions/aiti-custom-agent/assets/dist/custom-agent-client.mjs?v=1d7f11ea2d8a",
       "ui": {
+        "clientImmediately": false,
+        "toolbar": [
+          {
+            "id": "aiti-custom-agent-panel",
+            "label": "i18n:it.panel.label",
+            "title": "i18n:it.panel.title",
+            "icon": "icons/bot.svg"
+          }
+        ],
         "i18n": {
           "zh-CN": {
             "（副本）": "（副本）",
@@ -6195,7 +6208,7 @@
     {
       "id": "aiti-debug-inject",
       "name": "AITI 远程调试注入（可配置目标 pi-web）",
-      "version": "0.3.19",
+      "version": "0.3.20",
       "client": "dist/aiti-debug-inject-client.mjs",
       "clientUrl": "/api/extensions/aiti-debug-inject/assets/dist/aiti-debug-inject-client.mjs?v=42862a200407",
       "ui": {
@@ -6471,7 +6484,7 @@
     {
       "id": "aiti-doc-center",
       "name": "文档中心",
-      "version": "0.1.27",
+      "version": "0.1.28",
       "client": "dist/aiti-doc-center-client.mjs",
       "clientUrl": "/api/extensions/aiti-doc-center/assets/dist/aiti-doc-center-client.mjs?v=b8396d63e710",
       "ui": {
@@ -6776,7 +6789,7 @@
     {
       "id": "aiti-draft-keeper",
       "name": "Draft Keeper",
-      "version": "0.1.20",
+      "version": "0.1.21",
       "client": "dist/aiti-draft-keeper-client.mjs",
       "clientUrl": "/api/extensions/aiti-draft-keeper/assets/dist/aiti-draft-keeper-client.mjs?v=03ad013935fa",
       "ui": null,
@@ -6808,12 +6821,11 @@
     {
       "id": "aiti-editor",
       "name": "aiti-editor",
-      "version": "1.0.41",
+      "version": "1.0.42",
       "client": "dist/aiti-editor-client.mjs",
       "clientUrl": "/api/extensions/aiti-editor/assets/dist/aiti-editor-client.mjs?v=c6332b37bb35",
       "ui": {
         "clientImmediately": false,
-        "prefetchOnIdle": true,
         "fileViewer": [
           {
             "id": "aiti-editor",
@@ -8097,7 +8109,7 @@
     {
       "id": "aiti-event-bus",
       "name": "页面事件总线",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "client": "dist/aiti-event-bus-client.mjs",
       "clientUrl": "/api/extensions/aiti-event-bus/assets/dist/aiti-event-bus-client.mjs?v=dbb0bede9788",
       "ui": {
@@ -8118,7 +8130,7 @@
     {
       "id": "aiti-extman",
       "name": "aiti 扩展管理器",
-      "version": "0.1.33",
+      "version": "0.1.34",
       "client": "dist/aiti-extman-client.mjs",
       "clientUrl": "/api/extensions/aiti-extman/assets/dist/aiti-extman-client.mjs?v=86ee81a5a0c4",
       "ui": {
@@ -8632,7 +8644,7 @@
     {
       "id": "aiti-feedback",
       "name": "报告问题",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "client": "dist/aiti-feedback-client.mjs",
       "clientUrl": "/api/extensions/aiti-feedback/assets/dist/aiti-feedback-client.mjs?v=3614a021eeb1",
       "ui": {
@@ -8747,7 +8759,7 @@
     {
       "id": "aiti-float",
       "name": "弹窗浮动增强",
-      "version": "0.5.25",
+      "version": "0.5.26",
       "client": "dist/aiti-float-client.mjs",
       "clientUrl": "/api/extensions/aiti-float/assets/dist/aiti-float-client.mjs?v=13a4da7f2946",
       "ui": {
@@ -9104,7 +9116,7 @@
     {
       "id": "aiti-git-review",
       "name": "Git 代码审核",
-      "version": "0.2.26",
+      "version": "0.2.27",
       "client": "dist/aiti-git-review-client.mjs",
       "clientUrl": "/api/extensions/aiti-git-review/assets/dist/aiti-git-review-client.mjs?v=31c50dabf1a2",
       "ui": {
@@ -9233,7 +9245,7 @@
     {
       "id": "aiti-git-trace",
       "name": "AI 变更追踪",
-      "version": "0.2.33",
+      "version": "0.2.34",
       "client": "dist/aiti-git-trace-client.mjs",
       "clientUrl": "/api/extensions/aiti-git-trace/assets/dist/aiti-git-trace-client.mjs?v=0c05cae09b97",
       "ui": {
@@ -9922,7 +9934,7 @@
     {
       "id": "aiti-helper",
       "name": "AI Helper（扩展的一句话 AI 能力）",
-      "version": "0.5.26",
+      "version": "0.5.27",
       "client": "dist/aiti-helper-client.mjs",
       "clientUrl": "/api/extensions/aiti-helper/assets/dist/aiti-helper-client.mjs?v=09ca23bbda64",
       "ui": {
@@ -10200,7 +10212,7 @@
     {
       "id": "aiti-mail",
       "name": "邮件发送",
-      "version": "0.1.21",
+      "version": "0.1.22",
       "client": "dist/aiti-mail-client.mjs",
       "clientUrl": "/api/extensions/aiti-mail/assets/dist/aiti-mail-client.mjs?v=606b227fff02",
       "ui": {
@@ -10328,7 +10340,7 @@
     {
       "id": "aiti-model-check",
       "name": "模型可用性管理（探测 / 429 限流识别）",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "client": "dist/aiti-model-check-client.mjs",
       "clientUrl": "/api/extensions/aiti-model-check/assets/dist/aiti-model-check-client.mjs?v=26f69f442501",
       "ui": {
@@ -11008,7 +11020,7 @@
     {
       "id": "aiti-model-recent",
       "name": "Model Recent",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "client": "dist/aiti-model-recent.mjs",
       "clientUrl": "/api/extensions/aiti-model-recent/assets/dist/aiti-model-recent.mjs?v=a9117c0ec923",
       "ui": {
@@ -11034,7 +11046,7 @@
     {
       "id": "aiti-model-wizard",
       "name": "模型添加向导（目录搜索 / 反向匹配 / 自动探测）",
-      "version": "0.1.39",
+      "version": "0.1.40",
       "client": "dist/aiti-model-wizard-client.mjs",
       "clientUrl": "/api/extensions/aiti-model-wizard/assets/dist/aiti-model-wizard-client.mjs?v=ec0d5c801b52",
       "ui": {
@@ -13371,10 +13383,11 @@
     {
       "id": "aiti-models-import",
       "name": "模型配置导入（从其他 agent）",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "client": "dist/aiti-models-import.mjs",
       "clientUrl": "/api/extensions/aiti-models-import/assets/dist/aiti-models-import.mjs?v=224c27fafdcf",
       "ui": {
+        "clientImmediately": false,
         "toolbar": [
           {
             "id": "aiti-models-import-open",
@@ -13688,7 +13701,7 @@
     {
       "id": "aiti-msg-anchor",
       "name": "消息锚点横幅",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "client": "dist/aiti-msg-anchor-client.mjs",
       "clientUrl": "/api/extensions/aiti-msg-anchor/assets/dist/aiti-msg-anchor-client.mjs?v=6d99678aa30f",
       "ui": {
@@ -13783,7 +13796,7 @@
     {
       "id": "aiti-msg-nav",
       "name": "消息滚动导航",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "client": "dist/aiti-msg-nav-client.mjs",
       "clientUrl": "/api/extensions/aiti-msg-nav/assets/dist/aiti-msg-nav-client.mjs?v=d41b04eeb972",
       "ui": {
@@ -13834,7 +13847,7 @@
     {
       "id": "aiti-msg-share",
       "name": "消息分享",
-      "version": "0.1.24",
+      "version": "0.1.25",
       "client": "dist/aiti-msg-share-client.mjs",
       "clientUrl": "/api/extensions/aiti-msg-share/assets/dist/aiti-msg-share-client.mjs?v=6d0285979b9e",
       "ui": {
@@ -14155,7 +14168,7 @@
     {
       "id": "aiti-msg-smart",
       "name": "消息智能（段落点击识别）",
-      "version": "0.1.29",
+      "version": "0.1.30",
       "client": "dist/aiti-msg-smart-client.mjs",
       "clientUrl": "/api/extensions/aiti-msg-smart/assets/dist/aiti-msg-smart-client.mjs?v=a0dc9ad12e35",
       "ui": {
@@ -14426,7 +14439,7 @@
     {
       "id": "aiti-onlyoffice",
       "name": "aiti-onlyoffice",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "client": "dist/aiti-onlyoffice-client.mjs",
       "clientUrl": "/api/extensions/aiti-onlyoffice/assets/dist/aiti-onlyoffice-client.mjs?v=a34e9d6c4a54",
       "ui": {
@@ -14529,10 +14542,11 @@
     {
       "id": "aiti-pair",
       "name": "设备互连（临时聊天 / 互传文件）",
-      "version": "0.1.17",
+      "version": "0.1.18",
       "client": "dist/aiti-pair-client.mjs",
       "clientUrl": "/api/extensions/aiti-pair/assets/dist/aiti-pair-client.mjs?v=b537929a5d65",
       "ui": {
+        "clientImmediately": false,
         "rightFileDock": [
           {
             "id": "pair",
@@ -14542,7 +14556,9 @@
         "toolbar": [
           {
             "id": "pair",
-            "label": "i18n:it.pair.label"
+            "label": "i18n:it.pair.label",
+            "title": "i18n:it.pair.title",
+            "icon": "icon.svg"
           }
         ],
         "i18n": {
@@ -14584,7 +14600,7 @@
     {
       "id": "aiti-pi-agent",
       "name": "Pi Spawn (子进程后端)",
-      "version": "0.1.31",
+      "version": "0.1.32",
       "clientUrl": null,
       "ui": {
         "i18n": {
@@ -14649,7 +14665,7 @@
     {
       "id": "aiti-plan-first",
       "name": "方案先行",
-      "version": "0.2.10",
+      "version": "0.2.11",
       "client": "dist/aiti-plan-first-client.mjs",
       "clientUrl": "/api/extensions/aiti-plan-first/assets/dist/aiti-plan-first-client.mjs?v=69ba9682efe8",
       "ui": {
@@ -15110,7 +15126,7 @@
     {
       "id": "aiti-prompts",
       "name": "aiti prompt 片段收藏库",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "client": "dist/aiti-prompts-client.mjs",
       "clientUrl": "/api/extensions/aiti-prompts/assets/dist/aiti-prompts-client.mjs?v=9914912d2038",
       "ui": {
@@ -15512,7 +15528,7 @@
     {
       "id": "aiti-provider-usage",
       "name": "Provider Usage",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "client": "dist/aiti-provider-usage.mjs",
       "clientUrl": "/api/extensions/aiti-provider-usage/assets/dist/aiti-provider-usage.mjs?v=d53ffde1dad1",
       "ui": {
@@ -15536,7 +15552,6 @@
             "providerUsage.notQueried": "尚未查询",
             "providerUsage.limit": "限额",
             "providerUsage.exhausted": "已耗尽",
-            "providerUsage.used": "已用",
             "providerUsage.stateRateLimited": "限流",
             "providerUsage.stateExhausted": "已用满",
             "providerUsage.updated": "更新于 {time}",
@@ -15573,7 +15588,6 @@
             "providerUsage.notQueried": "尚未查詢",
             "providerUsage.limit": "限額",
             "providerUsage.exhausted": "已耗盡",
-            "providerUsage.used": "已用",
             "providerUsage.stateRateLimited": "限流",
             "providerUsage.stateExhausted": "已用滿",
             "providerUsage.updated": "更新於 {time}",
@@ -15613,7 +15627,6 @@
             "providerUsage.notQueried": "Not queried",
             "providerUsage.limit": "limit",
             "providerUsage.exhausted": "exhausted",
-            "providerUsage.used": "used",
             "providerUsage.stateRateLimited": "rate limited",
             "providerUsage.stateExhausted": "used up",
             "providerUsage.updated": "Updated {time}",
@@ -15668,7 +15681,7 @@
     {
       "id": "aiti-qoder-agent",
       "name": "Qoder CLI (国际/CN 独立 CLI·非 IDE)",
-      "version": "0.4.32",
+      "version": "0.4.33",
       "client": "dist/qoder-client.mjs",
       "clientUrl": "/api/extensions/aiti-qoder-agent/assets/dist/qoder-client.mjs?v=2026c01f2817",
       "ui": {
@@ -15795,7 +15808,7 @@
     {
       "id": "aiti-queue-keeper",
       "name": "Queue Keeper",
-      "version": "0.1.24",
+      "version": "0.1.25",
       "client": "dist/aiti-queue-keeper.mjs",
       "clientUrl": "/api/extensions/aiti-queue-keeper/assets/dist/aiti-queue-keeper.mjs?v=6763af5f8bc7",
       "ui": {
@@ -15976,7 +15989,7 @@
     {
       "id": "aiti-quickstart",
       "name": "快速上手",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "client": "dist/aiti-quickstart-client.mjs",
       "clientUrl": "/api/extensions/aiti-quickstart/assets/dist/aiti-quickstart-client.mjs?v=2a068a8ac3d0",
       "ui": {
@@ -15993,6 +16006,7 @@
               "defaultArea": "top",
               "w": 8,
               "h": 1,
+              "minH": 168,
               "priority": -1
             }
           },
@@ -16007,6 +16021,7 @@
               "defaultArea": "top",
               "w": 8,
               "h": 1,
+              "minH": 98,
               "priority": 10
             }
           },
@@ -16021,6 +16036,7 @@
               "defaultArea": "top",
               "w": 8,
               "h": 1,
+              "minH": 120,
               "priority": 15
             }
           },
@@ -16035,6 +16051,7 @@
               "defaultArea": "bottom",
               "w": 8,
               "h": 1,
+              "minH": 104,
               "priority": 20
             }
           }
@@ -16375,7 +16392,7 @@
     {
       "id": "aiti-recovery",
       "name": "Recovery",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "client": "dist/aiti-recovery.mjs",
       "clientUrl": "/api/extensions/aiti-recovery/assets/dist/aiti-recovery.mjs?v=6a1e0254c6ed",
       "ui": {
@@ -16592,7 +16609,7 @@
     {
       "id": "aiti-session-cards",
       "name": "会话请求卡（审批/问答/授权）",
-      "version": "0.1.28",
+      "version": "0.1.29",
       "client": "dist/aiti-session-cards.mjs",
       "clientUrl": "/api/extensions/aiti-session-cards/assets/dist/aiti-session-cards.mjs?v=4c228dff1688",
       "ui": {
@@ -16619,7 +16636,7 @@
     {
       "id": "aiti-sheet-univer",
       "name": "aiti-sheet-univer",
-      "version": "0.1.21",
+      "version": "0.1.22",
       "client": "dist/aiti-sheet-univer-client.mjs",
       "clientUrl": "/api/extensions/aiti-sheet-univer/assets/dist/aiti-sheet-univer-client.mjs?v=0ae1a7581bc9",
       "ui": {
@@ -16652,7 +16669,7 @@
     {
       "id": "aiti-subagents",
       "name": "子代理（ai 委托 · 多 agent 协作）",
-      "version": "0.4.27",
+      "version": "0.4.29",
       "client": "dist/aiti-subagents-client.mjs",
       "clientUrl": "/api/extensions/aiti-subagents/assets/dist/aiti-subagents-client.mjs?v=21bed8633810",
       "ui": {
@@ -17068,7 +17085,7 @@
     {
       "id": "aiti-sysmon",
       "name": "系统状态（服务器 CPU/内存/磁盘/网络/温度）",
-      "version": "0.2.9",
+      "version": "0.2.10",
       "client": "dist/aiti-sysmon-client.mjs",
       "clientUrl": "/api/extensions/aiti-sysmon/assets/dist/aiti-sysmon-client.mjs?v=3bba6ccc6e08",
       "ui": {
@@ -17120,12 +17137,14 @@
             "打开配置指南": "打开配置指南"
           },
           "en": {
-            "feat.interval": "Polling interval (seconds)",
-            "feat.interval.desc": "Snapshot polling interval in seconds while the panel is expanded (default 3; invalid values fall back to the default). Nothing is sampled while the panel is collapsed or the page is hidden — zero idle server cost.",
+            "feat.interval": "Snapshot polling interval (seconds)",
+            "feat.interval.desc": "Snapshot polling interval in seconds while the panel is expanded (default 5; invalid values fall back to the default). Nothing is sampled while the panel is collapsed or the page is hidden — zero idle server cost.",
+            "feat.briefInterval": "Top-bar brief push interval (seconds)",
+            "feat.briefInterval.desc": "Push interval for the top-bar CPU/memory chips over the event-bus SSE topic sysmon:brief (default 10; only while at least one page is subscribed; invalid values fall back to default).",
             "feat.showSensors": "Show CPU temperature",
             "feat.showSensors.desc": "Shows CPU temperature (Linux needs lm-sensors; when unreadable it shows N/A with a link to the setup guide).",
             "feat.topbarChips": "Show CPU/memory in the top-bar session info",
-            "feat.topbarChips.desc": "Keeps the server CPU load and memory percentage at the end of the top-bar session info (on by default; off means zero rendering and zero sampling, switchable from the extension manager). Wide layouts only — hidden automatically on narrow screens; samples at the same interval as \"Polling interval\".",
+            "feat.topbarChips.desc": "Keeps the server CPU load and memory percentage at the end of the top-bar session info (on by default; off means zero rendering and zero sampling, switchable from the extension manager). Wide layouts only — hidden automatically on narrow screens; pushed over the event bus at the 'Top-bar brief push interval' (10s default).",
             "sy.panel.label": "System Status",
             "sy.toolbar.label": "System Status",
             "sy.toolbar.title": "Open the system status panel",
@@ -17159,10 +17178,19 @@
           "id": "interval",
           "type": "string",
           "label": "轮询间隔（秒）",
-          "description": "面板展开时的快照轮询间隔秒数（默认 3；非法值回退默认）。面板折叠或页面隐藏时不采样，服务端零常驻开销。",
-          "placeholder": "3",
+          "description": "面板展开时的快照轮询间隔秒数（默认 5；非法值回退默认）。面板折叠或页面隐藏时不采样，服务端零常驻开销。",
+          "placeholder": "5",
           "enabled": true,
           "value": "3"
+        },
+        {
+          "id": "briefInterval",
+          "type": "string",
+          "label": "顶栏摘要推送间隔（秒）",
+          "description": "顶栏 CPU/内存摘要经 event-bus SSE 主题 sysmon:brief 推送的间隔秒数（默认 10；仅在有页面订阅时采样，非法值回退默认）。",
+          "placeholder": "10",
+          "enabled": true,
+          "value": "10"
         },
         {
           "id": "showSensors",
@@ -17175,7 +17203,7 @@
           "id": "topbarChips",
           "type": "boolean",
           "label": "顶栏会话信息显示 CPU/内存",
-          "description": "在顶部会话信息尾部常驻显示服务器 CPU 负载与内存占用百分比（默认开；关闭即零渲染零采样，可在扩展管理里切换）。仅宽屏档显示，窄屏自动隐藏；采样间隔同「轮询间隔」。",
+          "description": "在顶部会话信息尾部常驻显示服务器 CPU 负载与内存占用百分比（默认开；关闭即零渲染零采样，可在扩展管理里切换）。仅宽屏档显示，窄屏自动隐藏；经 event-bus SSE 按「顶栏摘要推送间隔」（默认 10s）推送。",
           "enabled": true
         }
       ]
@@ -17183,7 +17211,7 @@
     {
       "id": "aiti-testagent",
       "name": "TestAgent 连桥（Java 进程扫描 / Attach）",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "client": "dist/aiti-testagent-client.mjs",
       "clientUrl": "/api/extensions/aiti-testagent/assets/dist/aiti-testagent-client.mjs?v=546fa5a33ac7",
       "ui": {
@@ -17270,7 +17298,7 @@
     {
       "id": "aiti-testagent-native",
       "name": "testagent-native（Windows API/COM 追踪面板）",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "client": "dist/aiti-testagent-native-client.mjs",
       "clientUrl": "/api/extensions/aiti-testagent-native/assets/dist/aiti-testagent-native-client.mjs?v=0d69e2442d4f",
       "ui": {
@@ -17340,7 +17368,7 @@
     {
       "id": "aiti-ui-env",
       "name": "UI 环境（桌面/无头虚拟屏）",
-      "version": "0.1.25",
+      "version": "0.1.26",
       "client": "dist/aiti-ui-env-client.mjs",
       "clientUrl": "/api/extensions/aiti-ui-env/assets/dist/aiti-ui-env-client.mjs?v=9783ed4eb84a",
       "ui": {
@@ -17714,6 +17742,11 @@
             "系统桌面": "System desktop",
             "系统桌面不可用": "System desktop unavailable",
             "子进程/跨重启会话：重启后生效": "Subprocess/detached session: takes effect after a restart",
+            "停止进程以应用新环境？": "Stop the process to apply the new environment?",
+            "子进程会话的环境在进程启动时固定；已保存的设置需停止当前进程，下次使用时以新环境重启后生效。运行中的回合将被放弃。": "A subprocess session's environment is fixed when the process starts; the saved settings take effect only after the current process is stopped — the next use respawns with the new environment. A running turn is abandoned.",
+            "稍后再说": "Later",
+            "停止进程": "Stop process",
+            "停止中…": "Stopping…",
             "启动": "Start",
             "默认": "default",
             "每块屏独立 Xvfb + WM + AT-SPI；「新建」按池号段取下一个空号。VNC 每屏一个实例。": "Each screen has its own Xvfb + WM + AT-SPI; New takes the next free number from the pool. One VNC instance per screen.",
@@ -17723,7 +17756,80 @@
             "未启动": "not running",
             "处理中…": "Working…",
             "+ 新建虚拟屏": "+ New virtual display",
-            "对之后启动的 bash / MCP 生效；已打开的浏览器不迁移": "Applies to bash / MCP started afterwards; open browsers are not moved",
+            "会话环境": "Session environment",
+            "浏览器": "Browser",
+            "当前会话不支持会话级浏览器覆盖；请在弹窗修改全局默认或在新会话选择": "This session does not support a per-session browser override; change the global default in the dialog or pick one for a new session",
+            "⚙ 自定义 / 下载浏览器…": "⚙ Custom / download browsers…",
+            "对之后启动的 bash / MCP / 录制 / 导出生效；已打开的浏览器不迁移": "Applies to bash / MCP / recording / exports started afterwards; open browsers are not moved",
+            "自动（优先系统 Edge/Chrome）": "Auto (system Edge/Chrome first)",
+            "Chromium（Playwright）": "Chromium (Playwright)",
+            "Firefox（Playwright）": "Firefox (Playwright)",
+            "浏览器设置与下载": "Browser settings & downloads",
+            "关闭": "Close",
+            "当前会话浏览器": "Current session browser",
+            "跟随全局默认": "Follow global default",
+            "全局默认浏览器": "Global default browser",
+            "浏览器清单": "Browsers",
+            "全局默认": "Global default",
+            "下载": "Download",
+            "前往官网下载": "Download from official site",
+            "设为全局默认": "Set as global default",
+            "下载中…": "Downloading…",
+            "正在读取浏览器清单…": "Loading browser list…",
+            "自定义浏览器": "Custom browser",
+            "名称（可选）": "Label (optional)",
+            "自动识别": "Auto-detect",
+            "可执行文件绝对路径": "Absolute executable path",
+            "添加": "Add",
+            "删除": "Delete",
+            "修改对之后启动的进程 / 任务生效；已连接的 MCP 需重连，已运行的浏览器不迁移。": "Changes apply to processes / jobs started afterwards; connected MCP servers need a reconnect, running browsers are not migrated.",
+            "浏览器窗口显示": "Browser window",
+            "显示浏览器窗口（调试用 / headed）": "Show browser window (debug / headed)",
+            "关闭 = 无头（默认）；开启后 Playwright / MCP 会弹出可见窗口，便于观察调试过程。仅对之后启动的进程生效；Linux 无桌面需配合虚拟屏/VNC。": "Off = headless (default). On opens a visible Playwright / MCP browser window so you can watch the run while debugging. Applies to processes started afterwards; on Linux without a desktop combine it with the virtual display / VNC.",
+            "当前会话显示窗口": "Show browser window for this session",
+            "新会话显示窗口": "Show browser window for the new session",
+            "跟随全局": "Follow global",
+            "显示窗口": "Show window",
+            "无头": "Headless",
+            "显示窗口（Headed）": "Show window (Headed)",
+            "后台运行（Headless）": "Run in background (Headless)",
+            "版本 {version} 低于最低支持版本 {required}，请升级到 {required} 或使用 Playwright Chromium。": "Version {version} is below the supported minimum ({required}). Upgrade to {required} or use Playwright Chromium.",
+            "无法检测浏览器版本，请确认所选路径是可运行的浏览器。": "Could not detect the browser version; make sure the selected path is a runnable browser.",
+            "尚未安装所需 Chromium {required}，请点击“下载”安装。": "Required Chromium {required} is not installed. Click Download to install it.",
+            "已安装的 Chromium 与要求版本 {required} 不一致，请点击“下载”升级。": "Installed Chromium does not match the required version {required}. Click Download to upgrade.",
+            "尚未安装所需 Firefox {required}，请点击“下载”安装。": "Required Firefox {required} is not installed. Click Download to install it.",
+            "Playwright MCP 需要 Firefox {required}，请点击“下载”安装/升级。": "Playwright MCP requires Firefox {required}. Click Download to install/upgrade it.",
+            "Playwright 需要补丁版 Firefox（对应版本 {required}）；系统/自定义 Firefox 不兼容，请点击“下载”安装匹配版本。": "Playwright requires its patched Firefox build (version {required}); system/custom Firefox is incompatible. Click Download to install the matching build.",
+            "WebKit 需要与 Playwright 版本匹配的构建，系统/自定义 WebKit 可能无法用于自动化。": "WebKit requires a build matching the Playwright version; system/custom WebKit may not work for automation.",
+            "保存的可执行文件路径不存在。": "The saved executable path does not exist.",
+            "请填写或选择浏览器路径": "Enter or pick a browser path",
+            "未识别到浏览器": "No browser recognized",
+            "该目录中检测到多个浏览器，请选择一个：": "Multiple browsers found in this directory; pick one:",
+            "无法读取目录": "Could not read the directory",
+            "要求版本": "Required version",
+            "升级 / 修复": "Upgrade / Repair",
+            "前往官网升级": "Upgrade from official site",
+            "其他已检测到的系统浏览器": "Other detected system browsers",
+            "添加为自定义": "Add as custom",
+            "编辑自定义浏览器": "Edit custom browser",
+            "版本（可修改）": "Version (editable)",
+            "选择目录…": "Pick directory…",
+            "识别中…": "Detecting…",
+            "识别": "Detect",
+            "检测到": "Detected",
+            "选择浏览器所在目录或可执行文件": "Pick the browser directory or executable",
+            "前往": "Go",
+            "上一级": "Up",
+            "筛选文件夹/文件…": "Filter folders/files…",
+            "使用当前目录识别": "Use this directory",
+            "关闭选择器": "Close picker",
+            "读取目录中…": "Reading directory…",
+            "浏览器候选": "browser candidate",
+            "没有匹配的文件夹或可执行文件": "No matching folders or executables",
+            "条目较多，已截断显示；可直接输入路径。": "Many entries; list truncated — type a path directly.",
+            "保存修改": "Save changes",
+            "取消编辑": "Cancel edit",
+            "编辑": "Edit",
             "取消": "Cancel",
             "可用": "available",
             "在跑": "running",
@@ -17974,6 +18080,11 @@
             "系统桌面": "系统桌面",
             "系统桌面不可用": "系统桌面不可用",
             "子进程/跨重启会话：重启后生效": "子进程/跨重启会话：重启后生效",
+            "停止进程以应用新环境？": "停止进程以应用新环境？",
+            "子进程会话的环境在进程启动时固定；已保存的设置需停止当前进程，下次使用时以新环境重启后生效。运行中的回合将被放弃。": "子进程会话的环境在进程启动时固定；已保存的设置需停止当前进程，下次使用时以新环境重启后生效。运行中的回合将被放弃。",
+            "稍后再说": "稍后再说",
+            "停止进程": "停止进程",
+            "停止中…": "停止中…",
             "启动": "启动",
             "默认": "默认",
             "每块屏独立 Xvfb + WM + AT-SPI；「新建」按池号段取下一个空号。VNC 每屏一个实例。": "每块屏独立 Xvfb + WM + AT-SPI；「新建」按池号段取下一个空号。VNC 每屏一个实例。",
@@ -17983,7 +18094,78 @@
             "未启动": "未启动",
             "处理中…": "处理中…",
             "+ 新建虚拟屏": "+ 新建虚拟屏",
-            "对之后启动的 bash / MCP 生效；已打开的浏览器不迁移": "对之后启动的 bash / MCP 生效；已打开的浏览器不迁移",
+            "会话环境": "会话环境",
+            "浏览器": "浏览器",
+            "当前会话不支持会话级浏览器覆盖；请在弹窗修改全局默认或在新会话选择": "当前会话不支持会话级浏览器覆盖；请在弹窗修改全局默认或在新会话选择",
+            "⚙ 自定义 / 下载浏览器…": "⚙ 自定义 / 下载浏览器…",
+            "对之后启动的 bash / MCP / 录制 / 导出生效；已打开的浏览器不迁移": "对之后启动的 bash / MCP / 录制 / 导出生效；已打开的浏览器不迁移",
+            "自动（优先系统 Edge/Chrome）": "自动（优先系统 Edge/Chrome）",
+            "浏览器设置与下载": "浏览器设置与下载",
+            "关闭": "关闭",
+            "当前会话浏览器": "当前会话浏览器",
+            "跟随全局默认": "跟随全局默认",
+            "全局默认浏览器": "全局默认浏览器",
+            "浏览器清单": "浏览器清单",
+            "全局默认": "全局默认",
+            "下载": "下载",
+            "前往官网下载": "前往官网下载",
+            "设为全局默认": "设为全局默认",
+            "下载中…": "下载中…",
+            "正在读取浏览器清单…": "正在读取浏览器清单…",
+            "自定义浏览器": "自定义浏览器",
+            "名称（可选）": "名称（可选）",
+            "自动识别": "自动识别",
+            "可执行文件绝对路径": "可执行文件绝对路径",
+            "添加": "添加",
+            "删除": "删除",
+            "修改对之后启动的进程 / 任务生效；已连接的 MCP 需重连，已运行的浏览器不迁移。": "修改对之后启动的进程 / 任务生效；已连接的 MCP 需重连，已运行的浏览器不迁移。",
+            "浏览器窗口显示": "浏览器窗口显示",
+            "显示浏览器窗口（调试用 / headed）": "显示浏览器窗口（调试用 / headed）",
+            "关闭 = 无头（默认）；开启后 Playwright / MCP 会弹出可见窗口，便于观察调试过程。仅对之后启动的进程生效；Linux 无桌面需配合虚拟屏/VNC。": "关闭 = 无头（默认）；开启后 Playwright / MCP 会弹出可见窗口，便于观察调试过程。仅对之后启动的进程生效；Linux 无桌面需配合虚拟屏/VNC。",
+            "当前会话显示窗口": "当前会话显示窗口",
+            "新会话显示窗口": "新会话显示窗口",
+            "跟随全局": "跟随全局",
+            "显示窗口": "显示窗口",
+            "无头": "无头",
+            "显示窗口（Headed）": "显示窗口（Headed）",
+            "后台运行（Headless）": "后台运行（Headless）",
+            "版本 {version} 低于最低支持版本 {required}，请升级到 {required} 或使用 Playwright Chromium。": "版本 {version} 低于最低支持版本 {required}，请升级到 {required} 或使用 Playwright Chromium。",
+            "无法检测浏览器版本，请确认所选路径是可运行的浏览器。": "无法检测浏览器版本，请确认所选路径是可运行的浏览器。",
+            "尚未安装所需 Chromium {required}，请点击“下载”安装。": "尚未安装所需 Chromium {required}，请点击“下载”安装。",
+            "已安装的 Chromium 与要求版本 {required} 不一致，请点击“下载”升级。": "已安装的 Chromium 与要求版本 {required} 不一致，请点击“下载”升级。",
+            "尚未安装所需 Firefox {required}，请点击“下载”安装。": "尚未安装所需 Firefox {required}，请点击“下载”安装。",
+            "Playwright MCP 需要 Firefox {required}，请点击“下载”安装/升级。": "Playwright MCP 需要 Firefox {required}，请点击“下载”安装/升级。",
+            "Playwright 需要补丁版 Firefox（对应版本 {required}）；系统/自定义 Firefox 不兼容，请点击“下载”安装匹配版本。": "Playwright 需要补丁版 Firefox（对应版本 {required}）；系统/自定义 Firefox 不兼容，请点击“下载”安装匹配版本。",
+            "WebKit 需要与 Playwright 版本匹配的构建，系统/自定义 WebKit 可能无法用于自动化。": "WebKit 需要与 Playwright 版本匹配的构建，系统/自定义 WebKit 可能无法用于自动化。",
+            "保存的可执行文件路径不存在。": "保存的可执行文件路径不存在。",
+            "请填写或选择浏览器路径": "请填写或选择浏览器路径",
+            "未识别到浏览器": "未识别到浏览器",
+            "该目录中检测到多个浏览器，请选择一个：": "该目录中检测到多个浏览器，请选择一个：",
+            "无法读取目录": "无法读取目录",
+            "要求版本": "要求版本",
+            "升级 / 修复": "升级 / 修复",
+            "前往官网升级": "前往官网升级",
+            "其他已检测到的系统浏览器": "其他已检测到的系统浏览器",
+            "添加为自定义": "添加为自定义",
+            "编辑自定义浏览器": "编辑自定义浏览器",
+            "版本（可修改）": "版本（可修改）",
+            "选择目录…": "选择目录…",
+            "识别中…": "识别中…",
+            "识别": "识别",
+            "检测到": "检测到",
+            "选择浏览器所在目录或可执行文件": "选择浏览器所在目录或可执行文件",
+            "前往": "前往",
+            "上一级": "上一级",
+            "筛选文件夹/文件…": "筛选文件夹/文件…",
+            "使用当前目录识别": "使用当前目录识别",
+            "关闭选择器": "关闭选择器",
+            "读取目录中…": "读取目录中…",
+            "浏览器候选": "浏览器候选",
+            "没有匹配的文件夹或可执行文件": "没有匹配的文件夹或可执行文件",
+            "条目较多，已截断显示；可直接输入路径。": "条目较多，已截断显示；可直接输入路径。",
+            "保存修改": "保存修改",
+            "取消编辑": "取消编辑",
+            "编辑": "编辑",
             "取消": "取消",
             "可用": "可用",
             "在跑": "在跑",
@@ -18298,6 +18480,8 @@
             "srv.pwd.note-win-registry": "写 HKLM 注册表（UltraVNC 用其专有 DES 钥匙 / TightVNC 用标准钥匙），需管理员权限；重启该服务后生效",
             "srv.pwd.note-win-self": "本扩展自管的便携 winvnc：重设会重写 ultravnc.ini 并自动重启",
             "srv.rdp.host-required": "start 需要 host（RDP 目标主机）",
+            "Chromium（Playwright）": "Chromium（Playwright）",
+            "Firefox（Playwright）": "Firefox（Playwright）",
             "srv.common.unknown-error": "未知错误",
             "srv.pwd.applied-file": "{file}（{how}）",
             "srv.winpwd.admin-hint": "（需管理员权限）",
@@ -18611,7 +18795,7 @@
     {
       "id": "aiti-word-docx-preview",
       "name": "aiti-word-docx-preview",
-      "version": "0.1.23",
+      "version": "0.1.24",
       "client": "dist/aiti-word-docx-preview-client.mjs",
       "clientUrl": "/api/extensions/aiti-word-docx-preview/assets/dist/aiti-word-docx-preview-client.mjs?v=35b387bf922d",
       "ui": {
@@ -18634,7 +18818,7 @@
     {
       "id": "aiti-word-superdoc",
       "name": "aiti-word-superdoc",
-      "version": "0.1.22",
+      "version": "0.1.23",
       "client": "dist/aiti-word-superdoc-client.mjs",
       "clientUrl": "/api/extensions/aiti-word-superdoc/assets/dist/aiti-word-superdoc-client.mjs?v=a8f887f2b6ae",
       "ui": {
@@ -18667,7 +18851,7 @@
     {
       "id": "aiti-zcode-agent",
       "name": "ZCode CLI",
-      "version": "0.1.27",
+      "version": "0.1.28",
       "client": "dist/aiti-zcode-cards.mjs",
       "clientUrl": "/api/extensions/aiti-zcode-agent/assets/dist/aiti-zcode-cards.mjs?v=37a148244b44",
       "ui": {
@@ -20424,7 +20608,7 @@
     {
       "id": "session-manager",
       "name": "Session Manager",
-      "version": "0.2.46",
+      "version": "0.2.47",
       "client": "dist/session-manager.mjs",
       "clientUrl": "/api/extensions/session-manager/assets/dist/session-manager.mjs?v=dd117eb9b81b",
       "ui": {
@@ -21815,13 +21999,12 @@
     {
       "id": "aiti-codehub",
       "name": "研发平台",
-      "version": "0.2.7",
+      "version": "0.2.8",
       "client": "dist/aiti-codehub-client.mjs",
       "clientUrl": "/api/extensions/aiti-codehub/assets/dist/aiti-codehub-client.mjs?v=28ca187c03e2",
       "ui": {
         "clientImmediately": false,
         "clientLazyVia": "service",
-        "prefetchOnIdle": true,
         "toolbar": [
           {
             "id": "open-workitems",
@@ -24026,10 +24209,11 @@
     {
       "id": "aiti-containers",
       "name": "容器管理（Docker / Podman / nerdctl）",
-      "version": "0.2.6",
+      "version": "0.2.7",
       "client": "dist/aiti-containers-client.mjs",
       "clientUrl": "/api/extensions/aiti-containers/assets/dist/aiti-containers-client.mjs?v=ef20c51ad0d8",
       "ui": {
+        "clientImmediately": false,
         "toolbar": [
           {
             "id": "containers-open",
@@ -24496,7 +24680,7 @@
     {
       "id": "aiti-proc-tree",
       "name": "子进程管理",
-      "version": "0.1.13",
+      "version": "0.1.14",
       "client": "dist/aiti-proc-tree-client.mjs",
       "clientUrl": "/api/extensions/aiti-proc-tree/assets/dist/aiti-proc-tree-client.mjs?v=4716162bf691",
       "ui": {
@@ -24862,7 +25046,7 @@
     {
       "id": "aiti-updater",
       "name": "aiti-updater",
-      "version": "0.1.15",
+      "version": "0.1.16",
       "client": "dist/aiti-updater-client-v2.mjs",
       "clientUrl": "/api/extensions/aiti-updater/assets/dist/aiti-updater-client-v2.mjs?v=c0e8cebb750a",
       "ui": {
@@ -24960,7 +25144,7 @@
     {
       "id": "aiti-model-gateway",
       "name": "Model Gateway",
-      "version": "0.1.9",
+      "version": "0.1.10",
       "client": "dist/aiti-model-gateway-client.mjs",
       "clientUrl": "/api/extensions/aiti-model-gateway/assets/dist/aiti-model-gateway-client.mjs?v=6b74fb5162ea",
       "ui": {
@@ -25163,16 +25347,18 @@
     {
       "id": "aiti-toolbox",
       "name": "Toolbox（工具箱）",
-      "version": "0.2.7",
+      "version": "0.2.8",
       "client": "dist/aiti-toolbox.mjs",
       "clientUrl": "/api/extensions/aiti-toolbox/assets/dist/aiti-toolbox.mjs?v=5d4006dcff49",
       "ui": {
+        "clientImmediately": false,
         "composerTools": [
           {
             "id": "toolbox",
             "label": "i18n:tb.button.title",
             "title": "i18n:tb.button.title",
-            "icon": "icons/wrench.svg"
+            "icon": "icons/wrench.svg",
+            "feature": "toolbox.show"
           }
         ],
         "i18n": {
@@ -25376,7 +25562,7 @@
     {
       "id": "aiti-git-history",
       "name": "Git 历史浏览器",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "client": "dist/aiti-git-history-client.mjs",
       "clientUrl": "/api/extensions/aiti-git-history/assets/dist/aiti-git-history-client.mjs?v=e566a89d9938",
       "ui": {
@@ -25738,10 +25924,42 @@
     {
       "id": "aiti-hotkeys",
       "name": "Keyboard Shortcuts",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "client": "dist/aiti-hotkeys.mjs",
       "clientUrl": "/api/extensions/aiti-hotkeys/assets/dist/aiti-hotkeys.mjs?v=8fcae2ac97f4",
       "ui": {
+        "clientImmediately": false,
+        "toolbar": [
+          {
+            "id": "hotkeys-open",
+            "label": "i18n:ui.open.label",
+            "title": "i18n:ui.open.title",
+            "icon": "icons/key-round.svg"
+          }
+        ],
+        "commands": [
+          {
+            "id": "hotkeys-open",
+            "label": "i18n:ui.open.label",
+            "title": "i18n:ui.open.title",
+            "icon": "icons/key-round.svg",
+            "keywords": [
+              "hotkeys",
+              "keyboard",
+              "shortcuts"
+            ]
+          },
+          {
+            "id": "hotkeys-help",
+            "label": "i18n:ui.help.label",
+            "title": "i18n:ui.help.title",
+            "keywords": [
+              "shortcuts",
+              "hotkeys",
+              "help"
+            ]
+          }
+        ],
         "i18n": {
           "en": {
             "kb.openModelSelector": "Select model",
@@ -25800,7 +26018,7 @@
     {
       "id": "aiti-search-everywhere",
       "name": "Search Everywhere",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "client": "dist/aiti-search-everywhere.mjs",
       "clientUrl": "/api/extensions/aiti-search-everywhere/assets/dist/aiti-search-everywhere.mjs?v=900e6e092d60",
       "ui": {
@@ -26013,7 +26231,7 @@
     {
       "id": "aiti-session-draft",
       "name": "New Session Pad",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "client": "dist/aiti-session-draft.mjs",
       "clientUrl": "/api/extensions/aiti-session-draft/assets/dist/aiti-session-draft.mjs?v=c7f38af283a2",
       "ui": {
@@ -26156,7 +26374,7 @@
     {
       "id": "aiti-drawio-selfhost",
       "name": "aiti-drawio-selfhost",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "client": "dist/aiti-drawio-selfhost-client.mjs",
       "clientUrl": "/api/extensions/aiti-drawio-selfhost/assets/dist/aiti-drawio-selfhost-client.mjs?v=031968c71110",
       "ui": {
@@ -26189,6 +26407,23 @@
           "enabled": true
         }
       ]
+    },
+    {
+      "id": "aiti-mcp-install-source",
+      "name": "MCP 安装源",
+      "version": "0.1.0",
+      "clientUrl": null,
+      "ui": {
+        "i18n": {
+          "en": {
+            "ext.displayName": "MCP Install Source"
+          }
+        }
+      },
+      "source": "user",
+      "icon": "icons/globe.svg",
+      "description": "Install source selection for MCP servers — probes npmmirror/npmjs, picks the faster registry, and injects npm and Playwright CDN env into server entries",
+      "features": null
     }
   ],
   "graph": {
